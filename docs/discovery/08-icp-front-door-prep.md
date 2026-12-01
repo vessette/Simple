@@ -72,6 +72,10 @@ legacy agent safe").
    not by email. That's the route "How to work your agent domain board" (23 November 2026,
    section 5) gives. A builder can't decide their own request. The accountable manager or an
    admin decides it, and since Roselen has no admin login, in practice that's an admin.
+   **Filed** on 2026-12-01 at 12:10 PM CST, domain `sales`, titled "Sales candidate list is
+   empty, so L0-CHOOSE can't be finished". Status: `submitted`, waiting on a decision. The
+   Change Requests page shows no request id, so the title and filing time are how to find it.
+   The request also flags the `ApolloWeeklyEnrollmentAgent` auto-approval (gap 1 above).
 2. Pick one, and write one paragraph on why this one before the other three, in
    `artifacts/capability/{slug}/00-chosen.md`.
 3. Run that candidate past the actual product front door and record `in_app`, `partly`,
