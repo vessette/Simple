@@ -67,8 +67,11 @@ legacy agent safe").
 
 ## What's needed to finish L0-CHOOSE
 
-1. Four candidates on the `sales` list, each labelled with its source. Ask for them on the Tab
-   Board (Enterprise tab), not by email.
+1. Four candidates on the `sales` list, each labelled with its source. Ask for them with a
+   change request against the `sales` domain from the **Change Requests** page in the admin,
+   not by email. That's the route "How to work your agent domain board" (23 November 2026,
+   section 5) gives. A builder can't decide their own request. The accountable manager or an
+   admin decides it, and since Roselen has no admin login, in practice that's an admin.
 2. Pick one, and write one paragraph on why this one before the other three, in
    `artifacts/capability/{slug}/00-chosen.md`.
 3. Run that candidate past the actual product front door and record `in_app`, `partly`,
