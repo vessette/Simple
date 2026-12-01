@@ -1,0 +1,76 @@
+# ICP prospect discovery and program-fit scoring: prep for L0-CHOOSE
+
+**Story:** `sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-CHOOSE` (pick one from the list)
+**Written:** 2026-12-01, session CC-20261201-371f
+**Status:** prep only. **Nothing has been chosen yet**, and none of the three acceptance criteria is met.
+
+## Why this is prep and not the choice
+
+The story says to pick ONE of four candidates on the `sales` candidate list, one from each source:
+research, the manager (Roselen), Ali, and suggested. When this was written the list was empty. The
+platform's own sync in `.colaberry/agent-domain.json` says:
+
+> No candidates have been put on the list yet for sales. An empty list means nobody has proposed
+> anything, not that nothing qualifies. (`candidates.summary.candidates: 0`)
+
+You can't choose one of four from a list of zero. Making up four candidates, and especially
+making up what Roselen or Ali would propose, would be the exact failure the story warns about. So
+`artifacts/capability/{slug}/00-chosen.md` is **deliberately not created**. The platform ticks that
+stage just because the file exists, so creating it now would tick a stage that hasn't been done.
+
+What follows is the groundwork for the third step (the front-door check), so that once the four
+candidates are on the list, the choice and the check go quickly.
+
+## What the product already does in this area (evidence, not the front-door answer)
+
+This is a read of the platform source, not the result of running the product front door. The
+local clone of `ColaberryEnterprise_AI_LeadershipAccelerator` was last pulled on 2026-11-05, so
+anything that has changed on `main` since then won't show up here.
+
+| Step in the capability | What the code does | Where |
+|---|---|---|
+| Read the ICP profile off the campaign | Runs only for `active` campaigns with `campaign_mode: 'autonomous'` that carry ICP profiles | `backend/src/services/agents/apolloLeadIntelligenceAgent.ts:26-33` |
+| Query Apollo within the per-profile cap | `max_leads_per_profile` default 50; Apollo quota is checked first | `apolloLeadIntelligenceAgent.ts:37-41`, `leadIntelligenceService.ts:150-155` |
+| Score program fit and estimate ROI | `calculateProgramFitScore` and `estimateROI`; below `min_program_fit_score` (40) is dropped | `leadIntelligenceService.ts:181-186` |
+| Write a pending recommendation row | `LeadRecommendation.create({ status: 'pending', ... })` | `leadIntelligenceService.ts:189-208` |
+| A human approves or rejects each one | Campaign detail page, **Lead Recommendations** tab (autonomous campaigns only), with approve, reject and bulk approve | `frontend/src/components/campaign/LeadRecommendationsTab.tsx`, `frontend/src/pages/admin/AdminCampaignDetailPage.tsx:393`, routes `campaignRoutes.ts:242-246` |
+| Skip duplicates | Skips existing leads (by email) and existing pending/approved recommendations (by Apollo id) | `leadIntelligenceService.ts:167-179` |
+| Schedule | Every 6 hours | `aiOpsScheduler.ts:225` |
+
+The screen is real: `/admin/campaigns/:id`, Lead Recommendations tab. On that evidence, the
+capability as a whole looks closest to **`in_app`** or **`partly`**. It is **not** `not_built`,
+which is the only branch that calls for a scope sheet.
+
+## Gaps against the capability's own spec
+
+These matter for whichever candidate gets picked, because they decide between `in_app` and `partly`:
+
+1. **The "human approves each one" step is bypassed on Mondays.** `ApolloWeeklyEnrollmentAgent`
+   approves every pending recommendation with fit >= 50 on its own and enrolls up to 300 into
+   Cold Outbound Phase 1 (`apolloLeadIntelligenceAgent.ts:86-180`, `agentRegistrySeed.ts:531-544`).
+   When nothing is pending it goes further: it searches Apollo, imports and enrolls directly
+   without writing a recommendation row at all (`apolloLeadIntelligenceAgent.ts:186-228`).
+2. **A score that can't be computed is never recorded as unknown.** `calculateProgramFitScore`
+   always returns a number, and anything under the minimum is silently dropped. The spec says
+   "record the prospect with score unknown, never a default number".
+3. **Apollo errors are logged, not recorded.** A failure for one profile is caught and written to
+   `console.error`, so the run still reports success (`leadIntelligenceService.ts:210-212`). The
+   spec's "no recommendations written for that profile that run" holds, but nobody would know it
+   happened.
+4. **Roselen can't reach the screen.** The routes sit behind `requireAdmin`, and the capability
+   record says she has no `admin_users` row. The person who's meant to review the queue can't
+   open it.
+
+Gap 1 deserves Ali's attention whatever gets chosen, because it's an approval control that the
+capability's own ceiling reasoning relies on ("the approval step is the control that kept the
+legacy agent safe").
+
+## What's needed to finish L0-CHOOSE
+
+1. Four candidates on the `sales` list, each labelled with its source. Ask for them on the Tab
+   Board (Enterprise tab), not by email.
+2. Pick one, and write one paragraph on why this one before the other three, in
+   `artifacts/capability/{slug}/00-chosen.md`.
+3. Run that candidate past the actual product front door and record `in_app`, `partly`,
+   `api_only` or `not_built`, plus the feature it matched. The table above is the starting
+   point for that, not a replacement for it.

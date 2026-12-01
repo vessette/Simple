@@ -380,10 +380,12 @@
           "passed": false
         }
       ],
-      "files_touched": [],
+      "files_touched": [
+        "docs/discovery/08-icp-front-door-prep.md"
+      ],
       "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "notes": "Prep only, nothing chosen. The sales candidate list is empty (agent-domain.json: 0 candidates), so no choice from four is possible yet. Front-door groundwork is in docs/discovery/08-icp-front-door-prep.md: the code shows a Lead Recommendations tab on the campaign page (likely in_app or partly, not not_built), plus four gaps, including a Monday agent that auto-approves fit >= 50 without a human. 00-chosen.md deliberately not created.",
+      "updated_at": "2026-12-01T17:42:14.976Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
