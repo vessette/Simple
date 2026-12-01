@@ -380,10 +380,12 @@
           "passed": false
         }
       ],
-      "files_touched": [],
+      "files_touched": [
+        "docs/discovery/08-icp-front-door-prep.md"
+      ],
       "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "notes": "Blocked on an empty sales candidate list (0 candidates); change request filed 2026-12-01 12:10 PM CST, status submitted. Front door run on the ICP capability itself: partly, matched to the Apollo list import (leadRoutes.ts leads/apollo-lists, leads/apollo-import). It warns that APOLLO_ENABLED is unset in prod, so searches return empty. Criteria stay false until a candidate is actually chosen. Details in docs/discovery/08-icp-front-door-prep.md.",
+      "updated_at": "2026-12-01T18:14:45.675Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
