@@ -41,6 +41,38 @@ The screen is real: `/admin/campaigns/:id`, Lead Recommendations tab. On that ev
 capability as a whole looks closest to **`in_app`** or **`partly`**. It is **not** `not_built`,
 which is the only branch that calls for a scope sheet.
 
+## The front-door answer: `partly`
+
+Victoria ran the capability through **Check the app first** on `/admin/change-requests` on
+2026-12-01. Text checked: "Find prospects in Apollo that match a campaign's ICP profile, score
+each one's program fit 0-100 with an ROI estimate, and queue them for a human to approve or
+reject".
+
+- **Answer:** `partly`: "The app does this, and whether an agent may is a separate decision".
+- **Feature it matched:** "Pull a list out of the paid Apollo account and bring it in as leads",
+  checked against `backend/src/routes/admin/leadRoutes.ts` (`leads/apollo-lists`,
+  `leads/apollo-import`), last verified 2026-11-18.
+- **The front door's warning:** every call spends paid Apollo quota and brings other people's
+  contact details onto the platform. Whether an agent may draw on it, and how much, is a ruling
+  for Ali. `APOLLO_ENABLED` is unset in the prod container, so a search **returns empty instead
+  of failing**, and an agent would read that as "no such person".
+- **What it says to do next:** go and use the feature, then ask Ali for a ruling on whether the
+  agent may do it unsupervised. It says this isn't a build, so no scope sheet is needed.
+
+Two things to note about the answer:
+
+1. It matched the **sourcing** half (Apollo import), not the scoring-and-approval queue (the Lead
+   Recommendations tab above). So `partly` is fair from either side: the app pulls prospects in,
+   and the catalog didn't credit the fit-score queue.
+2. If `APOLLO_ENABLED` really is unset in prod, the every-6-hours discovery agent is probably
+   writing zero recommendations and still reporting success. That's gap 3 below, with a concrete
+   cause.
+
+**This doesn't satisfy the third criterion yet.** That criterion is about the *chosen candidate*,
+and nothing has been chosen. If the decision on the change request makes this capability the
+pick, the answer above can be cited as is. Following the front door's "go and use it" belongs to a
+later step, so per the ladder it waits until this step is finished.
+
 ## Gaps against the capability's own spec
 
 These matter for whichever candidate gets picked, because they decide between `in_app` and `partly`:
