@@ -1192,7 +1192,17 @@
   },
   "governance": {
     "disclosure": "A filed request grants nothing. Status is what a named human decided, and a pending row means nobody has decided yet.",
-    "requests": [],
+    "requests": [
+      {
+        "id": "d003dd21-2a7d-483d-8cee-ff5e9bb4350c",
+        "kind": "change",
+        "title": "Sales candidate list is empty, so L0-CHOOSE can't be finished",
+        "status": "submitted",
+        "requested_at": "2026-12-01T18:10:49.010Z",
+        "approved_at": null,
+        "declined_reason": null
+      }
+    ],
     "pending": 0
   },
   "verification": {
@@ -1342,15 +1352,14 @@
         "criteria_passed": 0,
         "criteria_total": 3,
         "reasons": [
-          "None of the 3 acceptance criteria are marked as passing yet.",
-          "No commit in the repo names sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-CHOOSE and changes a file. Commit your work with a `Story: sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-CHOOSE` trailer (or sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-CHOOSE in the subject line) and push."
+          "None of the 3 acceptance criteria are marked as passing yet."
         ],
         "outstanding": [
           "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
           "The choice is written down with one paragraph saying why this one before the other three.",
           "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
         ],
-        "commit_sha": null
+        "commit_sha": "3c574bd47cc0a885c1dd17fba3cf2bb7b520da55"
       },
       {
         "story_id": "sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET",
@@ -1673,7 +1682,7 @@
         "criteria_total": 1,
         "reasons": [],
         "outstanding": [],
-        "commit_sha": "1bdf4a9cd30d43000afbfa6c01dad413a8950225"
+        "commit_sha": "d51cbdbe6b0616756f40175fb31f90308d13fdfe"
       },
       {
         "story_id": "sales.CAP.seat_capacity_and_cohort_fill_forecast",
@@ -1868,9 +1877,11 @@
         "verified": true,
         "criteria_passed": 6,
         "criteria_total": 6,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
-        "commit_sha": "26cb50416ee0c7612e93cc1f608991f5025de1ba"
+        "commit_sha": "0f6e8ed3b5a887197f56a2e225dcafc0b126177f"
       }
     ]
   },
