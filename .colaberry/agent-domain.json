@@ -1197,10 +1197,10 @@
         "id": "d003dd21-2a7d-483d-8cee-ff5e9bb4350c",
         "kind": "change",
         "title": "Sales candidate list is empty, so L0-CHOOSE can't be finished",
-        "status": "submitted",
+        "status": "declined",
         "requested_at": "2026-12-01T18:10:49.010Z",
-        "approved_at": null,
-        "declined_reason": null
+        "approved_at": "2026-12-01T22:39:30.421Z",
+        "declined_reason": "I sent an email with the details"
       }
     ],
     "pending": 0
@@ -1887,18 +1887,71 @@
   },
   "candidates": {
     "known": true,
-    "reason": "No candidates have been put on the list yet for sales. An empty list means nobody has proposed anything, not that nothing qualifies.",
+    "reason": "4 candidates across 1 domain you own.",
     "scoped_to_domains": [
       "sales"
     ],
     "summary": {
-      "candidates": 0,
-      "yours_to_move": 0,
+      "candidates": 4,
+      "yours_to_move": 4,
       "waiting_on_the_owner": 0,
       "finished": 0,
       "cleared_the_gate": 0
     },
-    "candidates": []
+    "candidates": [
+      {
+        "id": "60ed0ee5-8eb7-4901-9b0e-60908ce7c324",
+        "domain_key": "sales",
+        "title": "Offer pipeline classification for unrouted leads",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Offer pipeline classification for unrouted leads\" past the front door and record what the app already does about it, in artifacts/capability/offer-pipeline-classification-for-unrouted-leads/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/offer-pipeline-classification-for-unrouted-leads/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "adf8dd9a-1324-481a-a085-3237a2fe8433",
+        "domain_key": "sales",
+        "title": "Outbound enrolment batch prepared for human approval",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Outbound enrolment batch prepared for human approval\" past the front door and record what the app already does about it, in artifacts/capability/outbound-enrolment-batch-prepared-for-human-approval/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/outbound-enrolment-batch-prepared-for-human-approval/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "f9c1d62f-8d7c-434f-9f07-40159566acf9",
+        "domain_key": "sales",
+        "title": "Outbound sequence health watch: detect and propose",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Outbound sequence health watch: detect and propose\" past the front door and record what the app already does about it, in artifacts/capability/outbound-sequence-health-watch-detect-and-propose/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/outbound-sequence-health-watch-detect-and-propose/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "cdf0c0cf-c0d0-42fc-af0c-3035a3add7a4",
+        "domain_key": "sales",
+        "title": "Strategy-call no-show detection and recovery queue",
+        "source": "research",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Strategy-call no-show detection and recovery queue\" past the front door and record what the app already does about it, in artifacts/capability/strategy-call-no-show-detection-and-recovery-queue/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/strategy-call-no-show-detection-and-recovery-queue/00-chosen.md",
+        "proven_by_hand_at": null
+      }
+    ]
   },
   "owed_by_product": {
     "known": true,
