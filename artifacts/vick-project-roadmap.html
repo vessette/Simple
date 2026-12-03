@@ -227,7 +227,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute
     </section>
 
     <section id="timeline">
-      <div class="sec-head"><p class="eyebrow">02</p><h2>Timeline</h2><p class="muted">Phases, dates and where the project stands today. Dates come from the project plan; the order of the three build waves is proposed and depends on the sales manager's answers.</p></div>
+      <div class="sec-head"><p class="eyebrow">02</p><h2>Timeline</h2><p class="muted">Phases, dates and where the project stands today. Dates come from the project plan; the two build waves after the first gate are proposed and depend on which tasks the sales manager picks.</p></div>
       <figure class="box route" style="margin:0" aria-labelledby="route-title">
         <div class="route-head"><h3 id="route-title">The road to Demo Day</h3><span class="small muted" id="route-progress"></span></div>
         <ol class="stations" id="stations"></ol>
@@ -353,6 +353,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute
           <li><b>Request the tool.</b> File the tool or change the agent would need through the portal, for the manager to decide.</li>
           <li><b>The agent does it, watched.</b> The agent does the work, and a person reviews every output before anything leaves.</li>
         </ol>
+        <p class="small muted">From 1 December each capability starts earlier: pick one of four candidates, check whether the app already does it, then write a scope sheet or ask the platform owner for a screen. The first gate (R0) clears when one capability is done by the agent while a person watches.</p>
       </div>
     </section>
 
@@ -460,8 +461,8 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute
 </div>
 
 <script>
-const UPDATED = "Updated 18 November 2026";
-const TODAY = "2026-11-18";
+const UPDATED = "Updated 3 December 2026";
+const TODAY = "2026-12-03";
 const GH = "https://github.com/vessette/Simple/blob/main/";
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -540,6 +541,9 @@ const SETUP = [
   ["Revenue answers", "Reads each figure from the endpoint that serves it and gives the endpoint, field and filter, so anyone can reproduce it. Missing or broken sources are unavailable with the reason; net revenue is unavailable as the platform says; projections are refused as revenue.", "10 tests", [1,1], "capabilities/revenue-reporting/"],
   ["Code-reference check of the sales specs", "A read-only checker for every code reference in the 32 capability specs, at the date they were researched and today, plus a seeded random sample of 50 references checked by hand.", "17 tests", null, "docs/discovery/06-citation-check-sales.md"],
   ["Questions for the sales manager", "One page with every open question by priority, each with what it is about, why it matters and an example. She answers there, and answers are saved with her name and the time. 17 answered on 18 Nov; four follow-ups open.", "17 answered", null, null],
+  ["Prospect discovery front-door prep", "Checked what the app already does before choosing a task: it partly finds prospects, through a paid list import. The choice itself waits for the candidate list.", "Merged 1 Dec", [0,3], "docs/discovery/08-icp-front-door-prep.md"],
+  ["Questions for admissions operations", "Eight questions on one page: the refund terms, a review before a reversal removes access, how sponsors add employees, and the reporting the agent could take over.", "Published 23 Nov", null, null],
+  ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Runs in an isolated sandbox with its own database, answers from 54 approved notes, and can't send anything or change a record.", "Version 0.30", null, null],
   ["Weekly one-pager", "Status page for senior managers, refreshed every weekday by a scheduled job.", "Live page", null, "artifacts/vick-weekly-update.html"],
   ["Capability map", "Interactive map of all 32 capabilities along the customer journey, with ceilings, human decisions, tools and dependencies.", "Built from 32 specs", null, "artifacts/vick-capability-map.html"],
   ["Workflows", "The sales journey with its human gates, how a capability earns autonomy, and how each piece of work is built.", "8 human gates mapped", null, "artifacts/vick-workflows.html"],
@@ -568,6 +572,9 @@ const DECISIONS = [
   ["F17", "The missed-webhook payment job counts Authorized as collected; its shared-customer exclusion covers only one of its two match paths; candidates with no open checkout are counted on every run though they can never match; and its time window depends on a payment date format not confirmed in production.", "The explainer flags each case on the payment it applies to. Six questions put to the program lead and platform owner; the paid rule part is already in the platform builder's spec.", "active"],
   ["F18", "The payments feed serves a 'net' figure while the platform marks net revenue unavailable; 'collected' holds one recorded amount per member, so renewals add nothing; the dashboard and the feed count different credits though the feed says they reconcile exactly; and no revenue endpoint takes a date range.", "Vick reports net revenue as unavailable, names the feed figure 'collected less refunds' and says what collected leaves out. Four questions put to the program lead, platform owner and sales manager.", "active"],
   ["F15", "Many code references in the capability specs point at the wrong place.", "21 of the 100 that name their target are wrong; a hand-checked sample puts about 99 of the other 256 wrong (80 to 127). Two references repeated across nearly every spec are 63 of those. A note for the program lead and platform owner is drafted.", "active"],
+  ["F19", "While the paid list import is switched off in production, a prospect search returns an empty result instead of an error.", "An agent would read empty as \"nobody matches\". Vick treats an empty answer as unknown until the platform reports the switch-off.", "active"],
+  ["F20", "The sales candidate list on the board is empty, and an older agent approves work automatically every Monday.", "Both raised in one change request on 1 Dec through the admin page, as the board guide says. Waiting for an admin decision.", "active"],
+  ["D6", "Each capability starts with a choose step and a check of what the app already does.", "Added to the board on 1 Dec, so the agent isn't built for work the app already does, and the gap is asked for as a screen instead.", "done"],
   ["P1", "Offer routing labels a lead only; it doesn't start outreach.", "Slower first contact, but nobody receives the wrong offer.", "next"],
   ["P2", "Pause re-scoring until a person can override an offer.", "Declined 18 Nov: the sales manager chose to keep re-scoring running.", "done"],
   ["D5", "Keep step-by-step detail of unfixed platform weaknesses out of the public repository.", "The repository must stay public for the platform to read it. Notes keep their summary and tests; the detail goes to the program lead and platform owner privately, and a test stops it coming back.", "done"],
@@ -575,6 +582,8 @@ const DECISIONS = [
 ];
 
 const RISKS = [
+  ["The sales candidate list is empty", "High: the first gate can't start", "Change request filed 1 Dec through the admin page; waiting for an admin decision", "Program lead", "active"],
+  ["An empty prospect search read as \"nobody matches\"", "Medium: real prospects missed", "Vick treats an empty result as unknown while the list import is off", "Platform owner", "active"],
   ["No in-platform place for the manager to approve work", "High: every capability stays draft", "Decision queue is in the backlog; interim review happens at the weekly check-in", "Platform owner", "active"],
   ["Pass marks and rules not yet defined", "High: nothing can be promoted", "Most rules answered 18 Nov; the pass mark and what makes a lead cold are still open", "Sales manager", "active"],
   ["Silent offer switching and double enrollment", "Medium: wrong or duplicate emails to leads", "Sales manager kept re-scoring running (18 Nov); provenance change requested; unsubscribe check flagged", "Sales manager, platform owner", "active"],
@@ -587,7 +596,7 @@ const RISKS = [
   ["Capability specs cite the wrong code", "Medium: reviewers judging evidence are sent to the wrong place", "Checker and sample review published; corrections listed per spec; a second reviewer to confirm the sample", "Program lead, platform owner", "active"],
   ["Two platform weaknesses not yet fixed", "High: seat codes and repeated payment notices can be misused", "Detail kept out of the public notes (17 Nov); fixes proposed: a seat-code attempt limit and a record of handled payment notices. The earlier text is still in the repository history, so the fixes are the real answer", "Program lead, platform owner", "active"],
   ["Legacy jobs with no owner", "Low: stale automation keeps running", "Each has one named question and a named person to answer it", "Sales and marketing managers", "active"],
-  ["Plan dates compress into the build window", "Medium: 30 capabilities in 7 weeks", "Build the three proposed tasks first; demo the strongest end-to-end path", "Architect", "next"],
+  ["Plan dates compress into the build window", "Medium: every capability now passes its own gate, with 7 weeks to Demo Day", "Get one task through the first gate first; demo the strongest end-to-end path", "Architect", "next"],
 ];
 
 const RACI = [
@@ -600,16 +609,22 @@ const RACI = [
 ];
 
 const NOW = [
+  ["First task: the choose step", "Prospect discovery is prepared: the app's own check says it partly does this already, through a paid list import. Choosing a task waits for the sales candidate list, requested on 1 Dec."],
+  ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Since 3 Dec it runs only in an isolated sandbox with its own database, and answers from 54 approved notes. It can't send anything or change a record."],
   ["Follow-ups with the sales manager", "Four short questions on her 18 Nov answers, on her question page: a pass mark, what makes a lead cold, how far \"anything payment related\" reaches, and which copies of the old price are fixed first."],
   ["Code-reference note", "Drafted for the program lead and platform owner: the checker's results, the sample estimate and the two repeated references to fix first."],
 ];
 const NEXT = [
-  ["Second review of the reference sample", "A blind second check of the 50 sampled references, by someone who reads the platform code."],
-  ["Prospect discovery, step 1", "Do the work by hand with the sales manager next week, and write down what really happens."],
+  ["Pick the first task", "Once the candidate list arrives: choose one of the four, write down why, and check it against the app. If the app already does it, use the feature by hand and ask whether the agent may do it unsupervised."],
+  ["Get one task through the first gate", "Done by the agent while a person reviews every output."],
   ["Lead stage and temperature", "The second capability to build, chosen by the sales manager on 18 Nov."],
+  ["Reachable question pages", "Make sure admissions operations and the platform owner can open their question pages and answer there; neither has an answer yet."],
+  ["Second review of the reference sample", "A blind second check of the 50 sampled references, by someone who reads the platform code."],
   ["Enrollment follow-through", "Third proposed task: nobody who agreed to enroll is lost before their seat is active."],
 ];
 const WAIT = [
+  ["Program lead or an admin", "A decision on the change request filed 1 Dec: four candidates on the sales list, one from each source. Nothing can be picked until then."],
+  ["Program lead", "Whether the agent may use the app's paid list import for prospect discovery, and how much paid quota it may spend."],
   ["Sales manager", "A pass mark for lead sorting; what makes a lead cold; whether \"anything payment related\" staying human covers every payment capability; one reading of the archived-price answer."],
   ["Program lead", "Next cohort dates, team prices, and how sponsors add employees: passed on by the sales manager on 18 Nov."],
   ["Admissions operations", "A review step before access is removed after a reversed payment, and how sponsors add employees: passed on by the sales manager on 18 Nov. Plus a 20-minute session on recurring reporting duties."],
@@ -627,13 +642,21 @@ const WAIT = [
 const PHASES = [
   ["Discovery and validation", "Release 0 · 6 stories", "2026-11-05", "2026-11-11", "done"],
   ["Legacy migration plan", "Release 1 · 1 story", "2026-11-10", "2026-11-11", "done"],
-  ["Manager validation", "Check-ins and answers", "2026-11-11", "2026-12-02", "active"],
+  ["Manager validation", "Check-ins and answers", "2026-11-11", "2026-12-02", "done"],
+  ["First gate (R0)", "Choose, check the app, scope, one task watched", "2026-12-01", "2026-12-16", "active"],
   ["Capability build", "Release 2 · 32 candidates, four steps each", "2026-11-10", "2027-01-21", "plan"],
   ["Demo preparation", "Five recordings", "2027-01-22", "2027-01-27", "plan"],
   ["Demo Day", "28 January 2027", "2027-01-28", "2027-01-28", "ms"],
 ];
 
 const LOG = [
+  ["2026-12-03", "Roadmap and weekly update refreshed for 23 November to 3 December. The weekly update now lists only the last 10 days."],
+  ["2026-12-03", "Demo Vick moved into an isolated sandbox with its own database, and now reads the prospect-finding prep note. Nothing was lost in the move."],
+  ["2026-12-01", "New path on the board for each capability: choose one of four candidates, check what the app already does, then a scope sheet or a screen request; the first gate clears when one capability is done by the agent under watch."],
+  ["2026-12-01", "Prospect discovery front-door prep merged: the app partly does this already, through a paid list import. Whether the agent may use it, and how much quota it may spend, is with the program lead."],
+  ["2026-12-01", "Change request filed for the empty sales candidate list, with an older agent's Monday auto-approval flagged in the same request."],
+  ["2026-11-30", "Demo Vick loads its model only when opened, which freed about 4.7 GB of memory on the laptop."],
+  ["2026-11-23", "Demo Vick tuned from three days of use. Question page for admissions operations published: eight questions."],
   ["2026-11-18", "Weekly update refreshed for 16 to 20 November."],
   ["2026-11-18", "Who \"Cora\" is confirmed: the platform's AI assistant that books calls. Four follow-ups remain for the sales manager."],
   ["2026-11-18", "Question page for the sales manager: every open question by priority, with what it is about, why it matters and an example, answered on the page itself. She answered all 17 the same morning."],
@@ -699,14 +722,14 @@ const LOG = [
 el("updated").textContent = UPDATED;
 const capsDone = CAPS.filter(c => c[7] === "done").length;
 const storiesDone = 7 + capsDone; // setup stories (Command Center, 5 research, legacy) all complete
-const LADDER = 4; // step-by-step stories for prospect discovery, in the plan since 13 Nov with 10 criteria; none started
+const LADDER = 8; // prospect discovery path: choose, scope sheet, ask for a screen (1 Dec), four steps (13 Nov), plus the first gate; none passed yet
 const storiesTotal = 7 + CAPS.length + LADDER;
 el("tiles").innerHTML = [
   [`${storiesDone}/${storiesTotal}`, "stories complete", storiesDone / storiesTotal],
   [`${capsDone}/${CAPS.length}`, "capabilities built as drafts", capsDone / CAPS.length],
-  ["54/66", "acceptance criteria passed", 54 / 66],
-  ["338", "automated tests, all passing", 1],
-  ["79", "pull requests merged", 1],
+  ["54/78", "acceptance criteria passed", 54 / 78],
+  ["355", "automated tests, all passing", 1],
+  ["81", "pull requests merged", 1],
   ["0", "capabilities approved or switched on", 0],
 ].map(([b, l, f]) => `<div class="tile"><b>${b}</b><span>${l}</span><div class="meter" aria-hidden="true"><i style="width:${Math.round(f * 100)}%"></i></div></div>`).join("");
 
@@ -721,7 +744,7 @@ el("tiles").innerHTML = [
       <div class="g-track"><div class="g-bar ${k === "ms" ? "ms" : k}" style="left:${x(s)}%;width:${w}%" title="${esc(s)} to ${esc(e)}"></div>
       <div class="today-line" style="left:${x(TODAY)}%" aria-hidden="true"></div></div></div>`;
   }).join("");
-  const ticks = ["2026-11-01", "2026-12-01", "2027-01-01", "2027-02-01"].map(d =>
+  const ticks = ["2026-11-01", "2026-12-01", "2027-01-01", "2027-02-01"].filter(d => Math.abs(x(d) - x(TODAY)) > 6).map(d =>
     `<span style="left:${x(d)}%">${new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })}</span>`).join("")
     + `<span style="left:${x(TODAY)}%;color:var(--risk)">today</span>`;
   el("gantt").innerHTML = rows + `<div class="g-axis"><div></div><div class="ticks">${ticks}</div></div>`;
@@ -731,10 +754,10 @@ el("tiles").innerHTML = [
 const STATIONS = [
   ["done", "1", "5 to 11 Nov", "Discovery", "Role study, system class, agent anatomy, three proposed tasks"],
   ["done", "2", "10 to 11 Nov", "Legacy plan", "16 inherited jobs settled: migrate, supersede, retire or assign"],
-  ["current", "3", "Nov to 2 Dec", "Manager validation", "Pass marks, what stays human, first task, pause decision"],
-  ["next", "4", "3 to 16 Dec", "Build wave 1", "Lead stage, missed calls, enrollment follow-through, abandoned checkout"],
-  ["next", "5", "17 Dec to 6 Jan", "Build wave 2", "Checkout, payment, seat grant, reconciliation, decision queue"],
-  ["next", "6", "7 to 21 Jan", "Build wave 3", "Renewals, reporting, outreach drafts, price audit"],
+  ["done", "3", "Nov to 2 Dec", "Manager validation", "What stays human, missed-call rule, second task; pass mark still open"],
+  ["current", "4", "1 to 16 Dec", "First gate", "Choose a task, check the app, scope sheet or screen request, then one task done by the agent under watch"],
+  ["next", "5", "17 Dec to 6 Jan", "Build wave 1", "Lead stage and temperature, then the next tasks the sales manager picks"],
+  ["next", "6", "7 to 21 Jan", "Build wave 2", "Further tasks as each clears its gate; payment tasks stay answer-only"],
   ["goal", "★", "28 Jan 2027", "Demo Day", "Five recordings 22 to 27 Jan, then a live end-to-end demo"],
 ];
 const CLIMB = [
