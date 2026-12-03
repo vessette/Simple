@@ -119,11 +119,11 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--mute
   <header>
     <p class="eyebrow">Workflows · Sales, Enrollment &amp; Subscriptions</p>
     <h1>How Vick works, grows and gets built</h1>
-    <p class="lede">Three workflows behind Vick, the AI sales agent. The first follows a lead through the business and shows exactly where the agent helps and where a person decides. The second shows how a capability earns more autonomy. The third shows how each piece of work moves from a story to a verified, published change.</p>
+    <p class="lede">Three workflows behind Vick, the AI sales agent. The first follows a lead through the business and shows exactly where the agent helps and where a person decides. The second shows how a capability earns more autonomy. The third shows how each piece of work moves from a story to a verified change.</p>
     <nav class="jump" aria-label="Workflows">
       <a href="#business"><b>1. The sales journey</b><span>Lead to renewal, with every human gate</span></a>
       <a href="#promotion"><b>2. Earning autonomy</b><span>R0 to R6, one approved rung at a time</span></a>
-      <a href="#delivery"><b>3. Building the work</b><span>Story to merged, ticked and published</span></a>
+      <a href="#delivery"><b>3. Building the work</b><span>Story to merged, ticked and verified</span></a>
     </nav>
   </header>
 
@@ -138,6 +138,9 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--mute
     <div class="chapter-head"><p class="eyebrow">Workflow 2</p><h2>How a capability earns autonomy</h2>
       <p class="muted">Each capability climbs on its own, never the agent as a whole. Every arrow is a gate: the accountable sales manager approves the next rung, on evidence, and only that rung. Every capability is at R0 today. R3 is folded into R4 here, and R7 to R9 are beyond what any sales capability is allowed.</p></div>
     <div class="climb"><div class="climb-row" id="climb"></div></div>
+    <h3>The road to the first gate (from 1 December)</h3>
+    <p class="small muted" style="max-width:72ch">Before any capability climbs, it goes through these steps, one capability at a time. Prospect discovery is first: the app's own check found it already partly does this, and choosing waits for the sales candidate list.</p>
+    <div class="pipe"><ol id="gate-path"></ol></div>
     <div class="cols">
       <div class="card"><h3>What never counts as evidence</h3>
         <ul><li>A story being marked complete</li><li>Time passing without incident</li><li>A good conversation or a demo</li><li>A test that passes only against mocks</li></ul></div>
@@ -155,15 +158,15 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--mute
     <h3>Running in the background</h3>
     <div class="auto">
       <div><em>Every change</em><b>Session log</b><span>Each change is recorded with its date, what changed and the evidence, in the same pull request.</span></div>
-      <div><em>Every finished task</em><b>Living pages</b><span>The roadmap, capability map and weekly one-pager are republished so they match the work.</span></div>
+      <div><em>Every finished task</em><b>Living pages</b><span>The roadmap, capability map, these workflows and the weekly one-pager are republished so they match the work.</span></div>
       <div><em>Weekdays, 8 AM Central</em><b>Scheduled refresh</b><span>A cloud job recounts progress and updates the one-pager's figures, committing only when something changed.</span></div>
-      <div><em>On every push</em><b>Publish to Pages</b><span>A GitHub Actions workflow publishes the one-pager, and nothing else, to GitHub Pages.</span></div>
+      <div><em>Until the architect decides</em><b>Kept private</b><span>No page is published publicly yet. GitHub Pages is off, and the living pages are shared only by the architect's choice.</span></div>
     </div>
   </section>
 
   <footer>
     <p>Built from the capability specifications and project process in <a href="https://github.com/vessette/Simple" target="_blank" rel="noopener">github.com/vessette/Simple</a>. People are referred to by role. Ceilings and rungs are drafts until the accountable manager reviews them.</p>
-    <p>Updated 11 November 2026.</p>
+    <p>Updated 3 December 2026.</p>
   </footer>
 </div>
 
@@ -228,7 +231,7 @@ const ROWS = [
 
 // Promotion rungs: [level, title, what it does, gate to pass, current?]
 const CLIMB = [
-  ["R0", "Specified", "Workflow, risks, human decisions and evidence written down and reviewed.", "Manager signs off the spec and the pass mark", true],
+  ["R0", "Specified", "Workflow, risks, human decisions and evidence written down and reviewed.", "One capability done by the agent while a person watches; manager signs off the pass mark", true],
   ["R1", "Testable", "Isolated development with fixtures and baseline tests, no live data.", "Tests pass on fixtures, including failure paths"],
   ["R2", "Answers", "Explains and answers from approved knowledge and records only.", "Answers checked against the manager's own"],
   ["R4", "Sandbox tasks", "Carries out stateful, multi-step work in a sandbox and verifies it.", "Sandbox runs repeatable, idempotent, no side effects"],
@@ -238,6 +241,18 @@ const CLIMB = [
 el("climb").innerHTML = CLIMB.map(([lvl, t, d, g, now], i) => `<div class="rung${now ? " now" : ""}${i === CLIMB.length - 1 ? " top" : ""}">
   <div class="lvl"><code>${lvl}</code><span>${now ? "all 32 today" : ""}</span></div><h3>${esc(t)}</h3><p class="muted">${esc(d)}</p>
   <div class="gate"><b>${i === CLIMB.length - 1 ? "Ceiling" : "Gate to next rung"}</b><span>${esc(g)}</span></div></div>`).join("");
+
+// Path to the first gate: [title, who, what, output, human?]
+const GATE_PATH = [
+  ["Choose", "Architect", "Pick one of four candidates on the sales list, one from each source, and write down why.", "A chosen task"],
+  ["Check the app", "Architect", "Ask whether the app already does it. Yes, partly or no decides the next step.", "Front-door answer"],
+  ["Scope or ask", "Architect", "Write a scope sheet, or ask the platform owner for the screen the work needs.", "Scope sheet or screen request"],
+  ["By hand", "Sales manager", "Do the work the way a person does it now, and record what really happens.", "Notes, exceptions included", true],
+  ["In the app", "Sales manager", "Do the same work through the product, and record where it falls short.", "Gaps in the product", true],
+  ["Request the tool", "Architect", "File the tool the agent would need, for the manager to decide.", "Change request"],
+  ["Agent, watched", "Vick", "The agent does the work and a person reviews every output before anything leaves.", "First gate cleared"],
+];
+el("gate-path").innerHTML = GATE_PATH.map(([t, who, d, out, human]) => `<li class="${human ? "human" : ""}"><span class="who">${esc(who)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="out">${esc(out)}</span></li>`).join("");
 
 // Delivery pipeline: [title, who, what, output, human?]
 const PIPE = [
