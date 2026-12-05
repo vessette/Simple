@@ -4,6 +4,11 @@
 **Written:** 2026-12-01, session CC-20261201-371f
 **Status:** prep only. **Nothing has been chosen yet**, and none of the three acceptance criteria is met.
 
+> **Update, 2026-12-04:** settled. Ali's email of 8:22 AM CST chose task one (next best action
+> and opening line for one prospect) and closed the change request below. The pick is recorded
+> in `artifacts/capability/next-best-action-for-one-prospect/00-chosen.md`. This note stays as
+> the record of the ICP capability's front-door check.
+
 ## Why this is prep and not the choice
 
 The story says to pick ONE of four candidates on the `sales` candidate list, one from each source:
