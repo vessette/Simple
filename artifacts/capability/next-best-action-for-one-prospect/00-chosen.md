@@ -22,23 +22,40 @@ no batch runs and no new channels yet.
   Victoria to record it as the L0-CHOOSE pick. He did this in an email to Victoria, Roselen and
   Taiwo on 2026-12-04 at 8:22 AM CST.
 
-**How this departs from the written step:** the step expects a list of four candidates, one per
-source. That list was never filled (the sales candidate list showed 0 candidates). Victoria filed
-a change request about it on 2026-12-01 at 12:10 PM CST. Ali closed that request, saying his email
-replaces it. So the choice was made by the owner on the manager's word, not picked by the builder
-from four. That's recorded here rather than smoothed over.
+**How this departs from the written step (corrected 2026-12-07):** the step expects a pick from
+the board's list of four candidates. When Victoria filed her change request (2026-12-01, 12:10 PM
+CST), that list was empty. The platform filled it at 6:41 PM CST the same day with four candidates,
+**all from `research`**:
 
-## Why this one before the other three
+- Offer pipeline classification for unrouted leads
+- Outbound enrolment batch prepared for human approval
+- Outbound sequence health watch: detect and propose
+- Strategy-call no-show detection and recovery queue
 
-Three other things were on the table: the capability this story is filed under (**ICP prospect
-discovery and program-fit scoring**, which sources and scores new names), and the two tasks Ali
-lined up behind task one (**why has this prospect not enrolled**, and **is this prospect worth a
-person's time right now**). Task one goes first for four reasons:
+Ali's email came three days later. It closed the request and chose task one, which is **not on
+that list**. So the choice was made by the owner on the manager's word, not picked by the builder
+from the four. Until task one is added to the board's candidate list, the board can't track it,
+and the first criterion ("chosen from a list of four") is left unticked. The first version of this
+record (2026-12-04) said the list was never filled. That was wrong: the list wasn't re-checked
+before writing.
 
-1. It's the only one the people who do the job asked for. Rose and Taiwo confirmed it.
+## Why this one before the four on the list
+
+The four listed candidates, plus the capability this story is filed under (**ICP prospect
+discovery and program-fit scoring**) and the two tasks Ali lined up behind task one (**why has
+this prospect not enrolled**, and **is this prospect worth a person's time right now**), all come
+after task one, for four reasons:
+
+1. It's the only one the people who do the job asked for. Rose and Taiwo confirmed it. All four
+   listed candidates come from `research`, which the board guide calls "strongest on what the
+   product can do, weakest on what the work actually feels like week to week". It treats the
+   manager's word as "the most reliable signal on the list", and the owner has ruled on it too.
 2. Its output is used straight away, by a named team, in a conversation that's already
-   happening. Fit scoring and "worth a person's time" decide *which* prospects to talk to, which
-   matters less while reps go into the conversations they already have unprepared.
+   happening. The four listed candidates are back-office checks: where a lead is routed, what
+   goes into an outbound batch, whether a sequence is healthy, and which calls were missed. None
+   of them helps a rep in the conversation. Fit scoring and "worth a person's time" decide *which*
+   prospects to talk to, which matters less while reps go into the conversations they already
+   have unprepared.
 3. It's the smallest piece that can be checked: one prospect in, one action and one sentence out.
    Rose's team can say on the spot whether the action was right and whether they'd use the line.
    That gives the later by-hand run (step 1) and the comparison of agent runs against it (step 4)
