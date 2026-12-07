@@ -1194,6 +1194,15 @@
     "disclosure": "A filed request grants nothing. Status is what a named human decided, and a pending row means nobody has decided yet.",
     "requests": [
       {
+        "id": "c9d51dac-3e0d-4991-929d-2822a576bac0",
+        "kind": "change",
+        "title": "Add Ali's task one to the sales candidate list so the board can track it",
+        "status": "submitted",
+        "requested_at": "2026-12-07T15:46:58.755Z",
+        "approved_at": null,
+        "declined_reason": null
+      },
+      {
         "id": "d003dd21-2a7d-483d-8cee-ff5e9bb4350c",
         "kind": "change",
         "title": "Sales candidate list is empty, so L0-CHOOSE can't be finished",
@@ -1212,8 +1221,8 @@
       "stories": 47,
       "checked": 47,
       "verified": 37,
-      "awaiting_criteria": 10,
-      "outstanding_criteria": 24
+      "awaiting_criteria": 9,
+      "outstanding_criteria": 23
     },
     "stories": [
       {
@@ -1224,7 +1233,9 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
         "commit_sha": "ef7d22c6e042797234374f7c5fd424f2e180133b"
       },
@@ -1347,16 +1358,15 @@
         "story_id": "sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-CHOOSE",
         "title": "ICP prospect discovery and program-fit scoring · 0.1 · pick one from the list",
         "status": "in_progress",
-        "verification_state": "in_progress",
+        "verification_state": "submitted",
         "verified": false,
-        "criteria_passed": 0,
+        "criteria_passed": 1,
         "criteria_total": 3,
         "reasons": [
-          "None of the 3 acceptance criteria are marked as passing yet."
+          "1 of 3 acceptance criteria are marked as passing. Outstanding: One candidate was chosen from a list of four, and the record names which of the four sources it came from.; The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
         ],
         "outstanding": [
           "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
-          "The choice is written down with one paragraph saying why this one before the other three.",
           "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
         ],
         "commit_sha": "3c574bd47cc0a885c1dd17fba3cf2bb7b520da55"
@@ -1606,7 +1616,7 @@
         "criteria_total": 1,
         "reasons": [],
         "outstanding": [],
-        "commit_sha": "228847f6da614d72babf5e7caffa12af1651ce24"
+        "commit_sha": "2ebb6d2446559f5fbe68da11efbc4e472f9d85d5"
       },
       {
         "story_id": "sales.CAP.quote_and_offer_packet_preparation",
@@ -1680,9 +1690,11 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
-        "commit_sha": "d51cbdbe6b0616756f40175fb31f90308d13fdfe"
+        "commit_sha": "1bdf4a9cd30d43000afbfa6c01dad413a8950225"
       },
       {
         "story_id": "sales.CAP.seat_capacity_and_cohort_fill_forecast",

@@ -4,11 +4,11 @@
   "totals": {
     "stories_total": 47,
     "stories_verified": 37,
-    "stories_submitted": 0,
-    "stories_in_progress": 10,
+    "stories_submitted": 1,
+    "stories_in_progress": 9,
     "stories_not_started": 0,
     "criteria_total": 78,
-    "criteria_passed": 54,
+    "criteria_passed": 55,
     "points_awarded": 745
   },
   "stories": [
@@ -388,8 +388,8 @@
       "notes": "Pick (owner ruling, 2026-12-04): task one, given one prospect return the single best next action and a one-sentence opening. Need from the manager (Roselen and Taiwo). Criterion 1 is false: the board list holds four research candidates (added 2026-12-01 6:41 PM CST), and task one is not among them, so it is not yet a pick from the list. It passes once task one is added to the sales candidate list. Criterion 2: the why-this-one paragraph compares it with the four listed candidates. Criterion 3 waits on Check the app first.",
       "updated_at": "2026-12-07T15:40:34.592Z",
       "verification": {
-        "state": "in_progress",
-        "criteria_passed": 0,
+        "state": "submitted",
+        "criteria_passed": 1,
         "criteria_total": 3,
         "verified_at": null,
         "commit_sha": "3c574bd47cc0a885c1dd17fba3cf2bb7b520da55",
@@ -398,7 +398,6 @@
         "points_awarded": null,
         "outstanding": [
           "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
-          "The choice is written down with one paragraph saying why this one before the other three.",
           "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
         ]
       }
@@ -1018,7 +1017,7 @@
         "verified_at": "2026-11-16T20:09:06.400Z",
         "commit_sha": "228847f6da614d72babf5e7caffa12af1651ce24",
         "commit_url": "https://github.com/vessette/Simple/commit/228847f6da614d72babf5e7caffa12af1651ce24",
-        "commit_at": "2026-11-16T19:57:27Z",
+        "commit_at": "2026-11-16T20:09:24Z",
         "points_awarded": 19,
         "outstanding": []
       }
