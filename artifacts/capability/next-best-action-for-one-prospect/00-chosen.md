@@ -76,6 +76,56 @@ intelligence and next best action) is the platform's call, not this record's.
 `/admin/change-requests` with the task one text. The answer goes here, as one of `in_app`,
 `partly`, `api_only` or `not_built`, with the feature it matched.
 
+### The exact text to put in the box
+
+The field is labelled *"What do you want your agent to be able to do?"*. Paste this and nothing
+else:
+
+> given one prospect, return the single best next action and the one-sentence opening that goes
+> with it
+
+### What that text will answer, worked out from the catalog (2026-12-07)
+
+`not_built`, routing to `write_a_scope_sheet`. This is not a guess about the product. The front
+door consults a **hand-written catalog**, not the codebase, and the matcher is a pure function
+with no I/O, so its answer for a given string is deterministic and can be worked out in advance.
+
+- Matcher: `answerFrontDoor()` in `backend/src/services/agentDomain/productFeatureCatalog.ts`,
+  platform `main` at `9c34be6ab` (2026-12-07). It is literal on purpose: every word of a
+  feature's match phrase must appear as a substring of the candidate, longest phrase wins, and
+  when nothing matches it answers `not_built` rather than guessing.
+- The whole `sales` catalog is four features: `sales.lead.manage` (`in_app`),
+  `sales.lead.temperature` (`in_app`), `sales.lead.import` (`partly`) and `sales.refund.issue`
+  (`partly`). Their match phrases are `lead`, `leads`, `update a lead`, `lead status`,
+  `pipeline stage`, `move a lead`, `log a call`, `lead notes`, `lead activity`,
+  `lead temperature`, `score a lead`, `lead scoring`, `temperature history`, `apollo`,
+  `import leads`, `buy leads`, `lead list`, `prospect list`, `refund`, `issue a refund`,
+  `refund a payment` and `give money back`.
+- None of those appears in the task one text, so nothing matches. `sales` **is** a curated
+  domain, so `domain_is_mapped` is true: this is "nothing in the catalog matches", not "nobody
+  has mapped your domain".
+
+The same matcher, run on the ICP text used on 2026-12-01, returns `partly` matched via `apollo`
+to `sales.lead.import`, which is exactly what the screen showed that day. That agreement is the
+reason to trust the prediction for task one.
+
+**Word the candidate carefully.** The matcher is substring matching, so writing *lead* where Ali
+wrote *prospect* flips the answer to `in_app` on `sales.lead.manage` via the single word `lead`,
+and sends the path down the wrong fork. Use Ali's wording.
+
+### Why `not_built` is the good answer here
+
+`not_built` and `in_app` are the two branches that stay with the builder. `not_built` routes to
+the scope sheet, which is step 0.2 and Victoria's to write, so the path does not park on anyone
+else's desk the way the ICP capability did at `partly`.
+
+**One caveat the scope sheet has to carry.** `not_built` means the catalog has no entry, which is
+not the same as the product having nothing. The table below lists four things that already exist
+in this area. The catalog is deliberately incomplete and its own header says it answers
+`not_built` when unsure, with Ali reading the scope sheet as the backstop. So the scope sheet
+must cite the Strategy Call Prep panel and `AdmissionsMemory.recommended_next_action` explicitly,
+or it risks arguing for a build of something partly owned already.
+
 What the code shows the app already does (platform `main` at `75936b6a0`, 2026-12-04). This is a
 reading of the code, not the front-door answer:
 
@@ -86,9 +136,11 @@ reading of the code, not the front-door answer:
 | Campaign enrollment "next action" (`LeadDetailModal.tsx:400-417`) | Shows when the next automated sequence step fires, its channel and its subject | It's a schedule for automated sends, not advice for a rep. |
 | `intelligence/nextBestActionEngine.ts` | Plans the next step in a project's execution | Unrelated to prospects, despite the name. |
 
-On that reading, `partly` looks most likely. The pieces exist for some prospects, but nothing
-returns one action and one opening line for any prospect. The real answer is whatever the front
-door says.
+The pieces exist for some prospects, but nothing returns one action and one opening line for any
+prospect. An earlier version of this record guessed `partly` from this table. That reasoning was
+wrong in method rather than in detail: the front door does not read the codebase, it reads the
+curated catalog named above, and that catalog has no entry for any of these four. The real
+answer is still whatever the screen says, and the prediction stands until Victoria runs it.
 
 ## What happens next
 
