@@ -57,7 +57,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <header>
     <p class="eyebrow">Weekly update · Sales, Enrollment &amp; Subscriptions</p>
     <h1>Building Vick, the sales agent</h1>
-    <div class="meta"><span>Victoria Spencer-Auber</span><span>Last 10 days: 23 November to 3 December 2026</span><span>Accountable manager: Roselen</span></div>
+    <div class="meta"><span>Victoria Spencer-Auber</span><span>Last 10 days: 27 November to 7 December 2026</span><span>Accountable manager: Roselen</span></div>
   </header>
 
   <div class="snap" aria-label="Snapshot">
@@ -71,6 +71,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
     <h2 id="s1"><span class="n">1</span>What I've done</h2>
     <p class="sub">Work finished in the last 10 days, newest first.</p>
     <ul class="items">
+      <li><span><strong>Vick's first task is chosen (4 December).</strong> <span class="sub">Ali settled the first step: given one prospect, Vick returns the single best next action and a one-sentence opening line. Roselen and Taiwo confirmed that preparing reps before each conversation is what Sales needs. It's the first slice of a prospect intelligence assistant Roselen described. The pick is recorded with its source and why it goes first; checking what the app already does comes next.</span></span></li>
       <li><span><strong>Demo Vick moved into an isolated Docker sandbox (3 December).</strong> <span class="sub">Demo Vick is a working demo for the Sales Manager role, on invented data only. It now runs only inside a sandbox that sees its own files and can reach just its model and its database, and it starts by itself at sign-in. It can't send anything or change a record; a person decides everything.</span></span></li>
       <li><span><strong>Demo Vick saves to its own database (3 December).</strong> <span class="sub">Conversations, notes, drafts and proposals now live in a PostgreSQL database instead of loose files, with its own login. Nothing was lost in the move, and a failed save is retried and shown rather than dropped.</span></span></li>
       <li><span><strong>Demo Vick reads the new prospect-finding note (3 December).</strong> <span class="sub">It can now answer questions about the first step for finding and scoring prospects, from the same note managers see.</span></span></li>
@@ -78,15 +79,13 @@ td:first-child { font-weight: 600; white-space: nowrap; }
       <li><span><strong>The app's own check says it already "partly" finds prospects (1 December).</strong> <span class="sub">It can pull a list from the paid Apollo account into leads. Whether Vick may use it, and how much paid quota it may spend, is a ruling for Ali. While Apollo is switched off in production, a search comes back empty instead of failing, which an agent would read as "no such person".</span></span></li>
       <li><span><strong>Asked for the missing candidates through the proper route (1 December).</strong> <span class="sub">The sales candidate list is empty, so nothing can be picked yet. I filed a change request on the admin Change Requests page on 1 December, as the board guide says, and flagged an old agent's Monday auto-approval in the same request.</span></span></li>
       <li><span><strong>Demo Vick gets ready when someone opens it (30 November).</strong> <span class="sub">The laptop is short of memory, so the model now loads when the page is opened and unloads 20 minutes after its last use, instead of being kept warm around the clock. That freed about 4.7 GB for other work.</span></span></li>
-      <li><span><strong>Demo Vick tuned from three days of real use (23 November).</strong> <span class="sub">A failed warm-up is now retried instead of logged as a success, the notes are re-read only when one changes, and the pipeline overview gives one correct sentence instead of a table the model had got wrong.</span></span></li>
-      <li><span><strong>A question page for Taiwo (23 November).</strong> <span class="sub">Eight questions in one place: the refund terms, a review before a reversal removes access, how sponsors add employees, and the reporting Vick could take over.</span></span></li>
     </ul>
   </section>
 
   <section aria-labelledby="s2">
     <h2 id="s2"><span class="n">2</span>Challenges</h2>
     <ul class="items">
-      <li class="c"><span><strong>The first step on the new path can't be finished yet.</strong> <span class="sub">The sales candidate list is still empty, so there's nothing to pick from. The change request filed on 1 December is waiting for an admin to decide it, because Roselen has no admin login.</span></span></li>
+      <li class="c"><span><strong>The first task isn't on the board's candidate list.</strong> <span class="sub">The platform added four candidates on 1 December, all from research, and Ali's pick isn't one of them. Until it's added, the board can't track it, so the choose step stays unticked. The older agent that approves prospects automatically every Monday, raised in the same request, still has no answer.</span></span></li>
       <li class="c"><span><strong>An empty prospect search can mean two things.</strong> <span class="sub">With Apollo switched off in production, the app returns no results instead of an error. Vick has to treat an empty answer as "unknown", not "nobody matches", until that's fixed.</span></span></li>
       <li class="c"><span><strong>Lead offers may change with nobody checking.</strong><span class="tag risk">safety</span> <span class="sub">The system can re-score leads every 6 hours, switch their offer, and add them to a second email campaign. People who unsubscribed may be included. Ali confirmed it's running, and Roselen decided on 18 November to keep it running.</span></span></li>
       <li class="c"><span><strong>Two security fixes are still waiting.</strong><span class="tag risk">safety</span> <span class="sub">The detail is private now, but the earlier text is still in the repository's history. So the limit on seat-code attempts and the record of handled payment notices are worth moving up the list, as Quincy suggested.</span></span></li>
@@ -111,7 +110,8 @@ td:first-child { font-weight: 600; white-space: nowrap; }
     <div class="tw"><table>
       <thead><tr><th>From</th><th>What I need</th><th>Why it matters</th></tr></thead>
       <tbody>
-        <tr><td>Ali or an admin</td><td>A decision on the change request filed 1 December: four candidates on the sales list, one from each source</td><td>Nothing can be picked, so the first gate can't start.</td></tr>
+        <tr><td>Roselen</td><td>Anything in the first task that isn't how your team would use it (Ali's email of 4 December)</td><td>The build waits for that reply.</td></tr>
+        <tr><td>Ali</td><td>Add the first task to the sales candidate list</td><td>So the board can track it and the choose step can be ticked.</td></tr>
         <tr><td>Ali</td><td>May Vick use the Apollo list import, and how much paid quota may it spend?</td><td>The app already does this; whether an agent may is Ali's call.</td></tr>
         <tr><td>Roselen</td><td>A pass mark for lead sorting, and what makes a lead go cold</td><td>Without a pass mark, no task can be approved.</td></tr>
         <tr><td>Roselen</td><td>Does "anything payment related" staying with a person cover every payment task?</td><td>It would keep all of them to answering questions only.</td></tr>
@@ -141,7 +141,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
       <li class="x"><span><strong>Ask Taiwo about a review step before a reversal takes effect, as Roselen suggested,</strong> <span class="sub">and record Ali's remaining answers on the payment fix when they come.</span></span></li>
       <li class="x"><span><strong>Follow up with Ali and Taiwo on the questions still open,</strong> <span class="sub">including the five Roselen passed to them, and record each answer in the brief it belongs to.</span></span></li>
       <li class="x"><span><strong>Send the code-reference note to Ali and Kes, and arrange a second reviewer</strong> <span class="sub">for the sample of 50.</span></span></li>
-      <li class="x"><span><strong>Pick the first task once the candidate list arrives.</strong> <span class="sub">Choose one of the four, write down why, and check it against the app. If the app already does it, use the feature by hand and ask Ali whether Vick may do it unsupervised.</span></span></li>
+      <li class="x"><span><strong>Check the first task against the app.</strong> <span class="sub">Run the app's own check on "next best action for one prospect", record the answer, then take the step it points to: a scope sheet, a screen request, or doing it by hand in the app.</span></span></li>
       <li class="x"><span><strong>Get one task through the first gate.</strong> <span class="sub">Done by Vick while a person watches every output. Lead stage and temperature follows, as Roselen chose.</span></span></li>
       <li class="x"><span><strong>Make sure Taiwo and Kes can open their question pages,</strong> <span class="sub">so they can answer there. Neither page has an answer yet. Book 20 minutes with Roselen and Taiwo on reporting duties.</span></span></li>
       <li class="x"><span><strong>Apply Roselen's four follow-up answers once she replies.</strong> <span class="sub">The pass mark, what makes a lead cold, how far "anything payment related" reaches, and which copies of the old price get fixed first.</span></span></li>

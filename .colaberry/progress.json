@@ -373,7 +373,7 @@
         },
         {
           "text": "The choice is written down with one paragraph saying why this one before the other three.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.",
@@ -381,11 +381,12 @@
         }
       ],
       "files_touched": [
+        "artifacts/capability/next-best-action-for-one-prospect/00-chosen.md",
         "docs/discovery/08-icp-front-door-prep.md"
       ],
       "tests_added": [],
-      "notes": "Blocked on an empty sales candidate list (0 candidates); change request filed 2026-12-01 12:10 PM CST, status submitted. Front door run on the ICP capability itself: partly, matched to the Apollo list import (leadRoutes.ts leads/apollo-lists, leads/apollo-import). It warns that APOLLO_ENABLED is unset in prod, so searches return empty. Criteria stay false until a candidate is actually chosen. Details in docs/discovery/08-icp-front-door-prep.md.",
-      "updated_at": "2026-12-01T18:14:45.675Z",
+      "notes": "Pick (owner ruling, 2026-12-04): task one, given one prospect return the single best next action and a one-sentence opening. Need from the manager (Roselen and Taiwo). Criterion 1 is false: the board list holds four research candidates (added 2026-12-01 6:41 PM CST), and task one is not among them, so it is not yet a pick from the list. It passes once task one is added to the sales candidate list. Criterion 2: the why-this-one paragraph compares it with the four listed candidates. Criterion 3 waits on Check the app first.",
+      "updated_at": "2026-12-07T15:40:34.592Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
