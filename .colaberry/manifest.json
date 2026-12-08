@@ -7,6 +7,86 @@
   "truth_revision": null,
   "files": [
     {
+      "path": ".colaberry/agent-domain.json",
+      "sha256": "768b777e13a9073d55da01bf6bb9cb6f56d65bd6aba7401645ae91ed94c550b9"
+    },
+    {
+      "path": ".colaberry/plan.json",
+      "sha256": "6d620c60484f1b6b1af56574c9161f880a14b950a4f27f78db419eb15ebd5caf"
+    },
+    {
+      "path": ".colaberry/profile.json",
+      "sha256": "73b12946258282c8f8321b71122a186b32d873a6225357caddb96582def90f9c"
+    },
+    {
+      "path": ".colaberry/progress.json",
+      "sha256": "e866165a9b64edba541649e9b47a151b4e08fc006fcb6ab78fb3d57188c48bf5"
+    },
+    {
+      "path": ".nojekyll",
+      "sha256": "d217e70c3bf6e6d9e36bf665911518f42d770a37127ccdef341cdd48fd3ece4b"
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "f1e5f48a8eceeaa15ff7c978ae7994aa5350f1bcc5cdc107d573ac4299885e0a"
+    },
+    {
+      "path": "artifacts/INDEX.md",
+      "sha256": "955e896a906dc779d62367ee2ed4df8e74bd0239fb7609d0afba0cdc55835f72"
+    },
+    {
+      "path": "artifacts/week-00/01-system-classes.md",
+      "sha256": "1650c7ada3892e551908c3419923a98f9dfda1f02e90e4cf4d72f2091f4830a2"
+    },
+    {
+      "path": "artifacts/week-00/02-agent-anatomy.md",
+      "sha256": "1650c7ada3892e551908c3419923a98f9dfda1f02e90e4cf4d72f2091f4830a2"
+    },
+    {
+      "path": "artifacts/week-00/03-role-and-da-transition.md",
+      "sha256": "1650c7ada3892e551908c3419923a98f9dfda1f02e90e4cf4d72f2091f4830a2"
+    },
+    {
+      "path": "artifacts/week-00/04-manager-interview.md",
+      "sha256": "1650c7ada3892e551908c3419923a98f9dfda1f02e90e4cf4d72f2091f4830a2"
+    },
+    {
+      "path": "artifacts/week-00/05-three-proposed-tasks.md",
+      "sha256": "1650c7ada3892e551908c3419923a98f9dfda1f02e90e4cf4d72f2091f4830a2"
+    },
+    {
+      "path": "artifacts/week-00/06-citation-check-sales.md",
+      "sha256": "1650c7ada3892e551908c3419923a98f9dfda1f02e90e4cf4d72f2091f4830a2"
+    },
+    {
+      "path": "artifacts/week-00/07-citation-sample-review.md",
+      "sha256": "1650c7ada3892e551908c3419923a98f9dfda1f02e90e4cf4d72f2091f4830a2"
+    },
+    {
+      "path": "artifacts/week-00/apollo-production-checks.md",
+      "sha256": "1650c7ada3892e551908c3419923a98f9dfda1f02e90e4cf4d72f2091f4830a2"
+    },
+    {
+      "path": "artifacts/week-00/legacy-migration-plan.md",
+      "sha256": "1650c7ada3892e551908c3419923a98f9dfda1f02e90e4cf4d72f2091f4830a2"
+    },
+    {
+      "path": "artifacts/week-01/project-standards.md",
+      "sha256": "ef102f8eec13ec3684bfb82ab2c61fa29ee08ae6fd355af8372a7097051eba00"
+    },
+    {
+      "path": "artifacts/week-02/skill-invocation-scenarios.md",
+      "sha256": "8236b0217c6d3b6250112fb88d833b456c4b92783946d1eb4f81a596b183a45b"
+    },
+    {
+      "path": "artifacts/week-03/workflow-plan.md",
+      "sha256": "be0a4fb9c65be90c5329a854ded3dcea53b1d9333b8fa1603749565785f66458"
+    },
+    {
+      "path": "docs/DATA_CONTRACT.md",
+      "sha256": "f40e4c188037375d1a26fa99184eb5a550e81a492723e28e98f37d33deb02b72"
+    },
+    {
       "path": "docs/REQUIREMENTS.md",
       "sha256": "9e0a854f85f10c5f50141d8424b97852fe50a8bd6082555bcc2394eb5f720907"
     },
@@ -19,20 +99,16 @@
       "sha256": "7a01cc465dc2d0166ee8938d003a1c3191882154f633c79ed286cefe44b82f78"
     },
     {
-      "path": "docs/DATA_CONTRACT.md",
-      "sha256": "f40e4c188037375d1a26fa99184eb5a550e81a492723e28e98f37d33deb02b72"
-    },
-    {
-      "path": "CLAUDE.md",
-      "sha256": "f1e5f48a8eceeaa15ff7c978ae7994aa5350f1bcc5cdc107d573ac4299885e0a"
-    },
-    {
       "path": "docs/agent/README.md",
       "sha256": "89b28fe8d4a1d34eff55ce90c9ce81863dbdfc8ff531bd0416e3cb33fca4f3c7"
     },
     {
       "path": "docs/agent/capability.md",
       "sha256": "d7ec1514ca7fb208eca7ff54fa676950317919248b974f38bee5bfc925f97911"
+    },
+    {
+      "path": "docs/stories/STORY-000.md",
+      "sha256": "ec8f2d3a8696c5ad57921a290a593a704ae75d03ea96eed63e72b484cb379a83"
     },
     {
       "path": "docs/stories/sales.CAP.abandoned_checkout_identification.md",
@@ -63,10 +139,6 @@
       "sha256": "cd3849020af42cc702a257c5d2871092b22968b5b71a2d895f92554c0896a4f8"
     },
     {
-      "path": "docs/stories/sales.CAP.icp_prospect_discovery_and_fit_scoring.md",
-      "sha256": "6c69f9698b93c0a8ff33420585def8c4a49408a929d8d07d26a0ddc1ff766d74"
-    },
-    {
       "path": "docs/stories/sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-ASK-FOR-A-SCREEN.md",
       "sha256": "787cdf59775dc8b662ee7595843a2305ed55e97683d2d5e88438c4515d3050ff"
     },
@@ -93,6 +165,10 @@
     {
       "path": "docs/stories/sales.CAP.icp_prospect_discovery_and_fit_scoring.L4-AGENT-WATCHED.md",
       "sha256": "426dcbf2c656040b443f8b35ac7f9dee2f38a056461699162aef0f5b9104d4e8"
+    },
+    {
+      "path": "docs/stories/sales.CAP.icp_prospect_discovery_and_fit_scoring.md",
+      "sha256": "6c69f9698b93c0a8ff33420585def8c4a49408a929d8d07d26a0ddc1ff766d74"
     },
     {
       "path": "docs/stories/sales.CAP.manager_decision_queue_for_sales_actions.md",
@@ -221,30 +297,6 @@
     {
       "path": "docs/stories/sales.STORY-000.md",
       "sha256": "f7eff8c325e3f3271b27933d682a0e22e7142ee0996cdb844806ac96a7ff5675"
-    },
-    {
-      "path": ".colaberry/plan.json",
-      "sha256": "6d620c60484f1b6b1af56574c9161f880a14b950a4f27f78db419eb15ebd5caf"
-    },
-    {
-      "path": ".colaberry/progress.json",
-      "sha256": "e866165a9b64edba541649e9b47a151b4e08fc006fcb6ab78fb3d57188c48bf5"
-    },
-    {
-      "path": ".colaberry/profile.json",
-      "sha256": "73b12946258282c8f8321b71122a186b32d873a6225357caddb96582def90f9c"
-    },
-    {
-      "path": ".colaberry/agent-domain.json",
-      "sha256": "768b777e13a9073d55da01bf6bb9cb6f56d65bd6aba7401645ae91ed94c550b9"
-    },
-    {
-      "path": "docs/stories/STORY-000.md",
-      "sha256": "ec8f2d3a8696c5ad57921a290a593a704ae75d03ea96eed63e72b484cb379a83"
-    },
-    {
-      "path": ".nojekyll",
-      "sha256": "d217e70c3bf6e6d9e36bf665911518f42d770a37127ccdef341cdd48fd3ece4b"
     }
   ]
 }
