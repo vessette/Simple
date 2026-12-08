@@ -1197,9 +1197,9 @@
         "id": "c9d51dac-3e0d-4991-929d-2822a576bac0",
         "kind": "change",
         "title": "Add Ali's task one to the sales candidate list so the board can track it",
-        "status": "submitted",
+        "status": "approved",
         "requested_at": "2026-12-07T15:46:58.755Z",
-        "approved_at": null,
+        "approved_at": "2026-12-08T11:59:23.903Z",
         "declined_reason": null
       },
       {
