@@ -106,8 +106,9 @@ intelligence and next best action) is the platform's call, not this record's.
 
 ### The exact text to put in the box
 
-The field is labelled *"What do you want your agent to be able to do?"*. Paste this and nothing
-else:
+**Pick the `sales` domain in the dropdown first.** The front-door box only renders once a domain
+is selected, and the answer is scoped to the domain chosen. The field is then labelled *"What do
+you want your agent to be able to do?"*. Paste this and nothing else:
 
 > given one prospect, return the single best next action and the one-sentence opening that goes
 > with it
@@ -133,9 +134,22 @@ with no I/O, so its answer for a given string is deterministic and can be worked
   domain, so `domain_is_mapped` is true: this is "nothing in the catalog matches", not "nobody
   has mapped your domain".
 
-The same matcher, run on the ICP text used on 2026-12-01, returns `partly` matched via `apollo`
-to `sales.lead.import`, which is exactly what the screen showed that day. That agreement is the
-reason to trust the prediction for task one.
+Three independent checks say the same thing:
+
+1. **It reproduces a known answer.** The same matcher, run on the ICP text used on 2026-12-01,
+   returns `partly` matched via `apollo` to `sales.lead.import`, which is exactly what the screen
+   showed that day and what `docs/discovery/08-icp-front-door-prep.md` records.
+2. **The platform's own test asserts this case for `sales`.** In
+   `backend/src/services/agentDomain/__tests__/productFeatureCatalog.test.ts`, a sales candidate
+   with no catalog entry is asserted to answer `not_built`, with the comment that `sales` *is*
+   curated now so the real catalog answers about it and "it just has no quote builder, which is
+   the honest `not_built`". A separate test asserts `domain_is_mapped` stays `true` for a mapped
+   domain whose candidate misses.
+3. **The catalog has not moved.** `productFeatureCatalog.ts` was last changed on 2026-11-18 at
+   6:34 PM CST (`1c8153104`, the commit that curated the four unmapped domains) and still holds
+   exactly four `sales` features.
+
+Matching is case and whitespace insensitive, so capitalisation does not matter. Only the words do.
 
 **Word the candidate carefully.** The matcher is substring matching, so writing *lead* where Ali
 wrote *prospect* flips the answer to `in_app` on `sales.lead.manage` via the single word `lead`,
