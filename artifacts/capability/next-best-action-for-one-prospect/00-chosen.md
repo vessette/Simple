@@ -39,6 +39,34 @@ and the first criterion ("chosen from a list of four") is left unticked. The fir
 record (2026-12-04) said the list was never filled. That was wrong: the list wasn't re-checked
 before writing.
 
+### How the list will be filled from here (Ali, 2026-12-08)
+
+Ali set out the build model in an email to Victoria at 9:38 AM CST on 2026-12-08. Four parts of
+it bear on this record:
+
+1. **The list comes from the builder's own research.** When the `RESEARCH-5` step verifies, the
+   capabilities Victoria proposed fill her list in SYNAPSE, and if research is already finished
+   there is one step to confirm the list. That explains the four candidates sitting there now:
+   all of them are `source: research` because the list is fed by research, not by four separate
+   sources. The step text's "four candidates from four places" describes an intention the
+   platform does not currently implement.
+2. **A manager can request a capability for a builder**, and approval runs manager first, then
+   Ali: the builder proposes, the department manager sees it in their own SYNAPSE tab with a
+   short scored brief and answers "Do I need this?", and only then does it reach Ali. Task one
+   came from Roselen and Taiwo and was ruled by Ali, so under this model it is a
+   manager-requested capability, which is now a named route onto the list. Whether that route or
+   change request `c9d51dac-3e0d-4991-929d-2822a576bac0` is the one that actually adds it is
+   Ali's call, not this record's.
+3. **One tab per approved capability, holding L0 to L4, one capability at a time.** This is the
+   platform's answer to the mismatch flagged under "Not settled here" below: the step is filed
+   under the ICP discovery capability while the pick is a different capability.
+4. **Keep working the current step.** Ali's words: *"Keep working your current step in the
+   meantime; nothing you have done is lost."* Manager approvals, a Brief button and live presence
+   for Roselen, Kes and Ali land first; the rest follows over roughly two weeks from 2026-12-08.
+
+None of this ticks a criterion today. Criterion 1 stays false because task one is still not on
+the list, and criterion 3 stays false because the front door has still not been run.
+
 ## Why this one before the four on the list
 
 The four listed candidates, plus the capability this story is filed under (**ICP prospect
