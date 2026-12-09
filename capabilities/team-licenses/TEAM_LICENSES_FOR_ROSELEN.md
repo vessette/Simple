@@ -49,4 +49,4 @@ Also: an old sponsorship kit document in the code (`frontend/src/docs/CorporateS
 - **Roselen:** when a sponsor asks about prices, are the registry figures ($1,200 and $950) still right? And do sponsors usually name all their employees when they buy, or add people over time?
 - **Kes:** check the private list of how the redemption form can end, and size the fix.
 
-Code: [teamLicenses.js](teamLicenses.js). Tests: [teamLicenses.test.js](teamLicenses.test.js), 7 tests. Registry entries and price copies, copied from the platform: [fixtures/sources.json](fixtures/sources.json).
+Code: [teamLicenses.js](teamLicenses.js). Tests: [teamLicenses.test.js](teamLicenses.test.js), 8 tests. Registry entries and price copies, copied from the platform: [fixtures/sources.json](fixtures/sources.json).

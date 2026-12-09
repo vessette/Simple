@@ -89,4 +89,4 @@ Each check is already in `seatCount.js`, with a test:
 2. **The forecast minimum:** 8 enrolments over 4 weeks, or something else?
 3. **Ali:** the "32 of 40 remaining" answer comes from a typed number. Should it be worked out from the real count instead? That's a platform change, and it's what makes the seat-scarcity claim safe to make.
 
-Code: [seatCount.js](seatCount.js). Tests: [seatCount.test.js](seatCount.test.js), 5 tests, including that paid, reserved and Explorer are counted separately, and that no forecast appears until a minimum is set and met.
+Code: [seatCount.js](seatCount.js). Tests: [seatCount.test.js](seatCount.test.js), 6 tests, including that paid, reserved and Explorer are counted separately, and that no forecast appears until a minimum is set and met.
