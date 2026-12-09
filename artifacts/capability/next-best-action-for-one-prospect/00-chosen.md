@@ -39,6 +39,34 @@ and the first criterion ("chosen from a list of four") is left unticked. The fir
 record (2026-12-04) said the list was never filled. That was wrong: the list wasn't re-checked
 before writing.
 
+### How the list will be filled from here (Ali, 2026-12-08)
+
+Ali set out the build model in an email to Victoria at 9:38 AM CST on 2026-12-08. Four parts of
+it bear on this record:
+
+1. **The list comes from the builder's own research.** When the `RESEARCH-5` step verifies, the
+   capabilities Victoria proposed fill her list in SYNAPSE, and if research is already finished
+   there is one step to confirm the list. That explains the four candidates sitting there now:
+   all of them are `source: research` because the list is fed by research, not by four separate
+   sources. The step text's "four candidates from four places" describes an intention the
+   platform does not currently implement.
+2. **A manager can request a capability for a builder**, and approval runs manager first, then
+   Ali: the builder proposes, the department manager sees it in their own SYNAPSE tab with a
+   short scored brief and answers "Do I need this?", and only then does it reach Ali. Task one
+   came from Roselen and Taiwo and was ruled by Ali, so under this model it is a
+   manager-requested capability, which is now a named route onto the list. Whether that route or
+   change request `c9d51dac-3e0d-4991-929d-2822a576bac0` is the one that actually adds it is
+   Ali's call, not this record's.
+3. **One tab per approved capability, holding L0 to L4, one capability at a time.** This is the
+   platform's answer to the mismatch flagged under "Not settled here" below: the step is filed
+   under the ICP discovery capability while the pick is a different capability.
+4. **Keep working the current step.** Ali's words: *"Keep working your current step in the
+   meantime; nothing you have done is lost."* Manager approvals, a Brief button and live presence
+   for Roselen, Kes and Ali land first; the rest follows over roughly two weeks from 2026-12-08.
+
+None of this ticks a criterion today. Criterion 1 stays false because task one is still not on
+the list, and criterion 3 stays false because the front door has still not been run.
+
 ## Why this one before the four on the list
 
 The four listed candidates, plus the capability this story is filed under (**ICP prospect
@@ -76,6 +104,70 @@ intelligence and next best action) is the platform's call, not this record's.
 `/admin/change-requests` with the task one text. The answer goes here, as one of `in_app`,
 `partly`, `api_only` or `not_built`, with the feature it matched.
 
+### The exact text to put in the box
+
+**Pick the `sales` domain in the dropdown first.** The front-door box only renders once a domain
+is selected, and the answer is scoped to the domain chosen. The field is then labelled *"What do
+you want your agent to be able to do?"*. Paste this and nothing else:
+
+> given one prospect, return the single best next action and the one-sentence opening that goes
+> with it
+
+### What that text will answer, worked out from the catalog (2026-12-07)
+
+`not_built`, routing to `write_a_scope_sheet`. This is not a guess about the product. The front
+door consults a **hand-written catalog**, not the codebase, and the matcher is a pure function
+with no I/O, so its answer for a given string is deterministic and can be worked out in advance.
+
+- Matcher: `answerFrontDoor()` in `backend/src/services/agentDomain/productFeatureCatalog.ts`,
+  platform `main` at `9c34be6ab` (2026-12-07). It is literal on purpose: every word of a
+  feature's match phrase must appear as a substring of the candidate, longest phrase wins, and
+  when nothing matches it answers `not_built` rather than guessing.
+- The whole `sales` catalog is four features: `sales.lead.manage` (`in_app`),
+  `sales.lead.temperature` (`in_app`), `sales.lead.import` (`partly`) and `sales.refund.issue`
+  (`partly`). Their match phrases are `lead`, `leads`, `update a lead`, `lead status`,
+  `pipeline stage`, `move a lead`, `log a call`, `lead notes`, `lead activity`,
+  `lead temperature`, `score a lead`, `lead scoring`, `temperature history`, `apollo`,
+  `import leads`, `buy leads`, `lead list`, `prospect list`, `refund`, `issue a refund`,
+  `refund a payment` and `give money back`.
+- None of those appears in the task one text, so nothing matches. `sales` **is** a curated
+  domain, so `domain_is_mapped` is true: this is "nothing in the catalog matches", not "nobody
+  has mapped your domain".
+
+Three independent checks say the same thing:
+
+1. **It reproduces a known answer.** The same matcher, run on the ICP text used on 2026-12-01,
+   returns `partly` matched via `apollo` to `sales.lead.import`, which is exactly what the screen
+   showed that day and what `docs/discovery/08-icp-front-door-prep.md` records.
+2. **The platform's own test asserts this case for `sales`.** In
+   `backend/src/services/agentDomain/__tests__/productFeatureCatalog.test.ts`, a sales candidate
+   with no catalog entry is asserted to answer `not_built`, with the comment that `sales` *is*
+   curated now so the real catalog answers about it and "it just has no quote builder, which is
+   the honest `not_built`". A separate test asserts `domain_is_mapped` stays `true` for a mapped
+   domain whose candidate misses.
+3. **The catalog has not moved.** `productFeatureCatalog.ts` was last changed on 2026-11-18 at
+   6:34 PM CST (`1c8153104`, the commit that curated the four unmapped domains) and still holds
+   exactly four `sales` features.
+
+Matching is case and whitespace insensitive, so capitalisation does not matter. Only the words do.
+
+**Word the candidate carefully.** The matcher is substring matching, so writing *lead* where Ali
+wrote *prospect* flips the answer to `in_app` on `sales.lead.manage` via the single word `lead`,
+and sends the path down the wrong fork. Use Ali's wording.
+
+### Why `not_built` is the good answer here
+
+`not_built` and `in_app` are the two branches that stay with the builder. `not_built` routes to
+the scope sheet, which is step 0.2 and Victoria's to write, so the path does not park on anyone
+else's desk the way the ICP capability did at `partly`.
+
+**One caveat the scope sheet has to carry.** `not_built` means the catalog has no entry, which is
+not the same as the product having nothing. The table below lists four things that already exist
+in this area. The catalog is deliberately incomplete and its own header says it answers
+`not_built` when unsure, with Ali reading the scope sheet as the backstop. So the scope sheet
+must cite the Strategy Call Prep panel and `AdmissionsMemory.recommended_next_action` explicitly,
+or it risks arguing for a build of something partly owned already.
+
 What the code shows the app already does (platform `main` at `75936b6a0`, 2026-12-04). This is a
 reading of the code, not the front-door answer:
 
@@ -86,9 +178,11 @@ reading of the code, not the front-door answer:
 | Campaign enrollment "next action" (`LeadDetailModal.tsx:400-417`) | Shows when the next automated sequence step fires, its channel and its subject | It's a schedule for automated sends, not advice for a rep. |
 | `intelligence/nextBestActionEngine.ts` | Plans the next step in a project's execution | Unrelated to prospects, despite the name. |
 
-On that reading, `partly` looks most likely. The pieces exist for some prospects, but nothing
-returns one action and one opening line for any prospect. The real answer is whatever the front
-door says.
+The pieces exist for some prospects, but nothing returns one action and one opening line for any
+prospect. An earlier version of this record guessed `partly` from this table. That reasoning was
+wrong in method rather than in detail: the front door does not read the codebase, it reads the
+curated catalog named above, and that catalog has no entry for any of these four. The real
+answer is still whatever the screen says, and the prediction stands until Victoria runs it.
 
 ## What happens next
 
