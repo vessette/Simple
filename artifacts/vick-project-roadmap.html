@@ -1,4 +1,5 @@
 <title>Vick Project Roadmap</title>
+<meta name="claude:search" content="A project roadmap for building a sales department's AI agent, written for executives. It shows a phase timeline and Gantt chart, the current work in three lanes, the governance model and autonomy ladder, a 32-capability backlog, delivered work, a risk register, stakeholders and a dated change log. Like a programme status report or a delivery dashboard.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -354,6 +355,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute
           <li><b>The agent does it, watched.</b> The agent does the work, and a person reviews every output before anything leaves.</li>
         </ol>
         <p class="small muted">From 1 December each capability starts earlier: pick one of four candidates, check whether the app already does it, then write a scope sheet or ask the platform owner for a screen. The first gate (R0) clears when one capability is done by the agent while a person watches.</p>
+        <p class="small muted"><b>Changing from 8 December, per the program lead.</b> The candidate list is filled by the capabilities the builder proposed in her own research, not by four separate sources, and it fills when the research step verifies. Approval runs the accountable manager first, then the program lead: the builder proposes, the manager sees a short scored brief and answers whether the department needs it, and only then does it reach the program lead. A manager may also request a capability for the builder. The board becomes three work tabs in order, one of them per approved capability holding every step from choose to watched, one capability at a time. A brief button and live presence for the manager, the platform owner and the program lead land first; the rest follows over about two weeks.</p>
       </div>
     </section>
 
@@ -461,8 +463,8 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute
 </div>
 
 <script>
-const UPDATED = "Updated 7 December 2026";
-const TODAY = "2026-12-07";
+const UPDATED = "Updated 9 December 2026";
+const TODAY = "2026-12-09";
 const GH = "https://github.com/vessette/Simple/blob/main/";
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -557,6 +559,7 @@ const DECISIONS = [
   ["D3", "Missing data is unknown, never a pass or fail.", "A missing job title or company size used to score as zero, which quietly ranked people lower.", "done"],
   ["F1", "A legacy job could approve leads and add them to cold email with no reviewer.", "Confirmed switched off by the program lead. Superseded by a capability that prepares batches for approval.", "done"],
   ["F2", "Lead offers may be re-scored every 6 hours, switching offer and adding a second campaign.", "Confirmed running in production (12 Nov). The sales manager decided on 18 Nov to keep it running.", "done"],
+  ["F4", "The candidate list has one source, not four.", "The step asks for one of four candidates from four places. The program lead confirmed on 8 Dec that the list is filled from the builder's own research, which is why all four entries carry the same source. The step's wording describes an intention the platform does not implement.", "done"],
   ["F3", "Nothing records who chose a lead's offer.", "A person's routing can't be protected. Raised as a change request to the platform owners.", "active"],
   ["F4", "The manager couldn't open the agent's review page.", "Missing access grant, fixed by the program lead on 10 November.", "done"],
   ["F5", "The platform disagrees with itself on when a call counts as missed: 15 minutes, 30 minutes or 2 hours.", "Decided 18 Nov by the sales manager: 15 minutes. The explainer now uses it by default. The running code still waits 2 hours until the platform changes.", "done"],
@@ -586,7 +589,7 @@ const DECISIONS = [
 
 const RISKS = [
   ["The sales candidate list is empty", "High: the first gate can't start", "Closed 4 Dec: the program lead chose the first task directly", "Program lead", "closed"],
-  ["The first task isn't on the board's candidate list", "Medium: the board can't track or credit it, and the choose step stays unticked", "Ask the program lead to add it to the sales candidate list", "Program lead", "active"],
+  ["The first task isn't on the board's candidate list", "Medium: the board can't track or credit it, and the choose step stays unticked", "Three routes exist after the 8 Dec email: the research step filling the list, a manager request, or the 7 Dec change request. Waiting on the program lead to say which", "Program lead", "active"],
   ["An empty prospect search read as \"nobody matches\"", "Medium: real prospects missed", "Vick treats an empty result as unknown while the list import is off", "Platform owner", "active"],
   ["No in-platform place for the manager to approve work", "High: every capability stays draft", "Decision queue is in the backlog; interim review happens at the weekly check-in", "Platform owner", "active"],
   ["Pass marks and rules not yet defined", "High: nothing can be promoted", "Most rules answered 18 Nov; the pass mark and what makes a lead cold are still open", "Sales manager", "active"],
@@ -613,7 +616,7 @@ const RACI = [
 ];
 
 const NOW = [
-  ["First task: check the app", "Chosen 4 Dec: given one prospect, the single best next action and a one-sentence opening line. Next, record what the app's own check says. The code suggests the app partly does this already, through the AI summary on a booked prospect's call-prep page."],
+  ["First task: check the app", "Chosen 4 Dec: given one prospect, the single best next action and a one-sentence opening line. The app's own check is the last step left on choosing, and the exact words to put in it are now written down. Worked out from the checker's own code on 8 Dec, the answer should be that the app cannot do this yet, which is one of the two answers the builder can act on alone."],
   ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Since 3 Dec it runs only in an isolated sandbox with its own database, and answers from 54 approved notes. It can't send anything or change a record."],
   ["Follow-ups with the sales manager", "Four short questions on her 18 Nov answers, on her question page: a pass mark, what makes a lead cold, how far \"anything payment related\" reaches, and which copies of the old price are fixed first."],
   ["Code-reference note", "Drafted for the program lead and platform owner: the checker's results, the sample estimate and the two repeated references to fix first."],
@@ -628,7 +631,7 @@ const NEXT = [
 ];
 const WAIT = [
   ["Sales manager", "Any reply to the program lead's 4 Dec email if the first task isn't how her team would use it. The build waits for that."],
-  ["Program lead", "Add the first task to the sales candidate list, so the board can track it and the choose step can be ticked."],
+  ["Program lead", "Add the first task to the sales candidate list, so the board can track it and the choose step can be ticked. After the 8 Dec email there are three possible routes: the research step filling the list, the accountable manager requesting it, or the change request filed on 7 Dec. Which one applies is the program lead's call."],
   ["Program lead", "Whether the agent may use the app's paid list import for prospect discovery, and how much paid quota it may spend."],
   ["Sales manager", "A pass mark for lead sorting; what makes a lead cold; whether \"anything payment related\" staying human covers every payment capability; one reading of the archived-price answer."],
   ["Program lead", "Next cohort dates, team prices, and how sponsors add employees: passed on by the sales manager on 18 Nov."],
@@ -655,6 +658,8 @@ const PHASES = [
 ];
 
 const LOG = [
+  ["2026-12-09", "The words for the app's own check on the first task are written down, with the answer worked out ahead of running it: the app cannot do this yet. Three independent checks agree, including the checker's own tests and a replay of the answer the screen gave on 1 December."],
+  ["2026-12-08", "The program lead set out how the build works from here: the candidate list is filled from the builder's own research, the accountable manager approves before the program lead, a manager may request a capability, the board becomes three work tabs with one per approved capability, and a brief button and live presence arrive first."],
   ["2026-12-07", "Correction: the board's candidate list was filled on 1 Dec with four research candidates, and the first task isn't one of them. The choose step stays unticked until it's added to the list."],
   ["2026-12-04", "First task chosen by the program lead: given one prospect, the single best next action and a one-sentence opening, the first slice of a prospect intelligence assistant the sales manager described. The empty-list change request was closed with that decision."],
   ["2026-12-03", "Roadmap and weekly update refreshed for 23 November to 3 December. The weekly update now lists only the last 10 days."],
