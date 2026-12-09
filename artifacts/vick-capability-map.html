@@ -149,7 +149,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     <div class="note"><b>Why a ceiling, not a target</b><p class="muted">The research sets the highest rung each capability could ever reach. It's a limit, and it stays a draft until the sales manager reviews it. A capability climbs one rung at a time, approved on evidence.</p></div>
     <div class="note"><b>Why so many stop below R7</b><p class="muted">Anything that sends a message, moves money or overwrites a person's judgement stays human. The agent prepares, explains and flags; a person sends, charges and decides.</p></div>
     <div class="note"><b>Built is not approved</b><p class="muted">30 of 32 capabilities are built as tested drafts, and none is switched on. From 1 December each one goes through a first gate: it is chosen, checked against what the app already does, scoped or asked for as a screen, then done by the agent while a person watches. From 8 December a capability is also proposed and approved before that path starts: the sales manager answers whether the department needs it, then the program lead. None has cleared the gate yet.</p></div>
-    <div class="note"><b>What Demo Vick runs today</b><p class="muted">Demo Vick is a local-only demo for the sales manager role. Switch the map to <b>In Demo Vick</b> to see the 7 capabilities whose drafted code it actually loads and runs: 4 on the demo's own invented members, classes and leads, and 3 on the capability's own committed sample rows. Every one is read-only. The demo contacts nobody, moves no money and changes no seat, price, stage or temperature, and it never sees real people's data. Being in the demo is not approval and counts toward no gate.</p></div>
+    <div class="note"><b>What Demo Vick runs today</b><p class="muted">Demo Vick is a local-only demo for the sales manager role. Switch the map to <b>In Demo Vick</b> to see the 11 capabilities whose drafted code it actually loads and runs: 9 on the demo's own invented leads, members, classes, calls and checkouts (about 480 leads and 130 members), and 2 on saved traces of the platform's code, which record where a price or revenue figure is stated and never hold a person or an amount. Every one is read-only. The demo contacts nobody, moves no money and changes no seat, price, stage or temperature, and it never sees real people's data. Being in the demo is not approval and counts toward no gate.</p></div>
     <div class="note"><b>Why the manager queue comes first</b><p class="muted">Every promotion needs the manager to see and approve the agent's work. Until the decision queue exists in the platform, every other capability stays a draft. The program lead said on 8 December that manager approvals are part of the first group of changes being built, which is the first dated commitment to a surface she can actually reach.</p></div>
   </div>
 
@@ -184,10 +184,12 @@ const READY = { implemented: ["Platform code exists", "c-done"], partial: ["Part
 // from the modules the demo imports, not from what it could in principle reach:
 //   capabilityTools.js  seat-capacity/seatCount.js, renewal-worklist/worklist.js,
 //                       churn-risk/reasonQuality.js, pipeline-stewardship/pipelineExplainer.js
-//   agent.js            strategy-call-no-show/noShow.js, billing-health/billingExplainer.js,
+//   checkTools.js       strategy-call-no-show/noShow.js, billing-health/billingExplainer.js,
 //                       abandoned-checkout/checkoutExplainer.js
-// "data" says what it runs on: the demo's own invented members, classes and leads, or the
-// capability's own committed sample rows.
+//   moreCapabilities.js price-audit/priceInventory.js, offer-pipeline-routing/offerTaxonomy.js,
+//                       pipeline-digest/pipelineDigest.js, revenue-guard/revenueGuard.js
+// "data" says what it runs on: the demo's own invented data, or a saved trace of the platform's
+// code (where a price or revenue figure is stated; no person, no amount). Updated 9 Dec 2026.
 const DEMO = {
   seat_capacity_and_cohort_fill_forecast: { tool: "seat_forecast", data: "invented", module: "seat-capacity/seatCount.js",
     what: "Counts the seats really left in each invented class, flags where the platform's counter and what prospects are told disagree, and says whether each class is on pace to fill." },
@@ -197,12 +199,20 @@ const DEMO = {
     what: "Invented members renewing within 14 days who show a warning sign in their payment history, plus what recorded cancellation reasons can and cannot tell us. Produces no risk score." },
   pipeline_stage_and_lead_temperature_stewardship: { tool: "lead_temperature", data: "invented", module: "pipeline-stewardship/pipelineExplainer.js",
     what: "Every invented lead's temperature under the sales manager's rule, which CRM labels are out of date, and the forecast as a count of expected enrolments. Never revenue." },
-  strategy_call_no_show_detection_and_recovery: { tool: "check_missed_calls", data: "fixtures", module: "strategy-call-no-show/noShow.js",
-    what: "Runs the missed-call check on the capability's own sample calls, under any of the three rules: the 15 minutes the manager decided, the spec's 30, or the 2 hours the platform waits today." },
-  billing_health_watch: { tool: "run_billing_watch", data: "fixtures", module: "billing-health/billingExplainer.js",
-    what: "Turns the capability's sample billing-watch results into plain words, with what a person should do about each finding." },
-  abandoned_checkout_identification: { tool: "list_abandoned_checkouts", data: "fixtures", module: "abandoned-checkout/checkoutExplainer.js",
-    what: "Who started a checkout on the sample enrolment rows and did not pay, and who is excluded and why." },
+  strategy_call_no_show_detection_and_recovery: { tool: "check_missed_calls", data: "invented", module: "strategy-call-no-show/noShow.js",
+    what: "Runs the missed-call check on 100 invented strategy calls for one day, under any of the three rules: the 15 minutes the manager decided, the spec's 30, or the 2 hours the platform waits today." },
+  billing_health_watch: { tool: "run_billing_watch", data: "invented", module: "billing-health/billingExplainer.js",
+    what: "Works out the billing findings from the invented members (declined payments, lapses with no follow-up, expiring cards, schedule mismatches, duplicate rows) and puts each in plain words, with what a person should do." },
+  abandoned_checkout_identification: { tool: "list_abandoned_checkouts", data: "invented", module: "abandoned-checkout/checkoutExplainer.js",
+    what: "Who started a checkout and did not pay, from 100 invented enrolment rows, and who is excluded and why. The list is the same people as the pipeline's 'started checkout' group." },
+  offer_pipeline_routing: { tool: "offer_routing", data: "invented", module: "offer-pipeline-routing/offerTaxonomy.js",
+    what: "Says which offer pipeline an invented lead belongs to under the draft taxonomy, or that it can't be placed yet and why: missing information, fitting two offers, or no rule. It never defaults a lead to the Accelerator." },
+  pipeline_digest_for_manager: { tool: "pipeline_digest", data: "invented", module: "pipeline-digest/pipelineDigest.js",
+    what: "A preview of the manager's daily digest from the invented data, every figure with its source. Collected revenue shows as unavailable with the reason, never 0. Nothing is sent." },
+  price_statement_consistency_audit: { tool: "price_audit", data: "trace", module: "price-audit/priceInventory.js",
+    what: "Gives the prices of record and, from a saved scan of the platform's code, the places that still state the retired price, so a person can decide each fix. It changes no price." },
+  revenue_definition_integrity_guard: { tool: "revenue_guard", data: "trace", module: "revenue-guard/revenueGuard.js",
+    what: "Says what counts as revenue and checks traced revenue figures against that rule, naming the rule each one meets or breaks. It never states an amount." },
 };
 const inDemo = c => DEMO[c.id] || null;
 
@@ -214,7 +224,7 @@ const VIEWS = {
   ready: { label: "Platform readiness", color: c => ({ implemented: "var(--done)", partial: "var(--active)", absent: "var(--risk)", unknown: "var(--later)" })[c.ready],
     legend: [["var(--done)", "Exists"], ["var(--active)", "Partial"], ["var(--risk)", "Absent"], ["var(--later)", "Unknown"]] },
   demo: { label: "In Demo Vick", color: c => { const d = inDemo(c); return d ? (d.data === "invented" ? "var(--accent)" : "var(--accent-mid)") : "var(--line)"; },
-    legend: [["var(--accent)", "Runs on the demo's invented data"], ["var(--accent-mid)", "Runs on the capability's own sample rows"], ["var(--line)", "Not in Demo Vick"]] },
+    legend: [["var(--accent)", "Runs on the demo's invented data"], ["var(--accent-mid)", "Runs on a saved trace of the platform's code"], ["var(--line)", "Not in Demo Vick"]] },
   human: { label: "Human decision", color: c => c.human ? "var(--human)" : "var(--line)",
     legend: [["var(--human)", "Always a person's decision"], ["var(--line)", "Agent may act within its ceiling"]] },
 };
@@ -282,7 +292,7 @@ function renderDetail() {
         <h3 style="margin-top:10px">Why the ceiling is R${c.ceil}</h3><p class="muted">${esc(c.why)}</p></section>
       <section><h3>Autonomy ladder</h3><div class="ladder">${ladder}</div></section>
       <section>${inDemo(c) ? `<h3>In Demo Vick</h3><p>${esc(inDemo(c).what)}</p>
-        <p class="small muted">Tool <code>${esc(inDemo(c).tool)}</code>, running <code>${esc(inDemo(c).module)}</code> on ${inDemo(c).data === "invented" ? "the demo's own invented members, classes and leads" : "the capability's own committed sample rows"}. Read-only: it contacts nobody and changes no record.</p>
+        <p class="small muted">Tool <code>${esc(inDemo(c).tool)}</code>, running <code>${esc(inDemo(c).module)}</code> on ${inDemo(c).data === "invented" ? "the demo's own invented data" : "a saved trace of the platform's code, which holds no person and no amount"}. Read-only: it contacts nobody and changes no record.</p>
         <h3 style="margin-top:10px">Tools it needs</h3>` : `<h3>Tools it needs</h3>`}<div class="tools">${c.tools.map(t => `<code>${esc(t)}</code>`).join("")}</div>
         <h3 style="margin-top:10px">Depends on</h3>${linkBtns(deps)}
         <h3 style="margin-top:10px">Needed by</h3>${linkBtns(users)}
