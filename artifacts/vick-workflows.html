@@ -1,4 +1,5 @@
 <title>Vick Workflows</title>
+<meta name="claude:search" content="An explainer of how a sales AI agent is built and governed, for a non-technical reader. It shows the ten-rung autonomy ladder each capability climbs one rung at a time, the step-by-step road to the first approval gate, what does and does not count as evidence, and who approves what. Like a process diagram or an operating manual.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -139,7 +140,7 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--mute
       <p class="muted">Each capability climbs on its own, never the agent as a whole. Every arrow is a gate: the accountable sales manager approves the next rung, on evidence, and only that rung. Every capability is at R0 today. R3 is folded into R4 here, and R7 to R9 are beyond what any sales capability is allowed.</p></div>
     <div class="climb"><div class="climb-row" id="climb"></div></div>
     <h3>The road to the first gate (from 1 December)</h3>
-    <p class="small muted" style="max-width:72ch">Before any capability climbs, it goes through these steps, one capability at a time. Prospect discovery is first: the app's own check found it already partly does this, and choosing waits for the sales candidate list.</p>
+    <p class="small muted" style="max-width:72ch">Before any capability climbs, it goes through these steps, one capability at a time. From 8 December a capability is proposed by the builder, approved by the accountable sales manager, and only then by the program lead, before the path below starts. The first task is chosen; the app's own check is the one step left on choosing, and the answer is expected to be that the app cannot do this yet.</p>
     <div class="pipe"><ol id="gate-path"></ol></div>
     <div class="cols">
       <div class="card"><h3>What never counts as evidence</h3>
@@ -166,7 +167,7 @@ footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--mute
 
   <footer>
     <p>Built from the capability specifications and project process in <a href="https://github.com/vessette/Simple" target="_blank" rel="noopener">github.com/vessette/Simple</a>. People are referred to by role. Ceilings and rungs are drafts until the accountable manager reviews them.</p>
-    <p>Updated 3 December 2026.</p>
+    <p>Updated 9 December 2026.</p>
   </footer>
 </div>
 
@@ -244,7 +245,8 @@ el("climb").innerHTML = CLIMB.map(([lvl, t, d, g, now], i) => `<div class="rung$
 
 // Path to the first gate: [title, who, what, output, human?]
 const GATE_PATH = [
-  ["Choose", "Architect", "Pick one of four candidates on the sales list, one from each source, and write down why.", "A chosen task"],
+  ["Approve", "Sales manager", "The manager sees a short scored brief for the proposed capability and answers whether the department needs it. Then the program lead.", "An approved capability", true],
+  ["Choose", "Architect", "Pick one capability from the sales list and write down why it goes before the others. The list is filled from the builder's own research.", "A chosen task"],
   ["Check the app", "Architect", "Ask whether the app already does it. Yes, partly or no decides the next step.", "Front-door answer"],
   ["Scope or ask", "Architect", "Write a scope sheet, or ask the platform owner for the screen the work needs.", "Scope sheet or screen request"],
   ["By hand", "Sales manager", "Do the work the way a person does it now, and record what really happens.", "Notes, exceptions included", true],
