@@ -1210,6 +1210,15 @@
         "requested_at": "2026-12-01T18:10:49.010Z",
         "approved_at": "2026-12-01T22:39:30.421Z",
         "declined_reason": "I sent an email with the details"
+      },
+      {
+        "id": "dee9e4c7-6466-4f52-869f-9f8a031c368c",
+        "kind": "change",
+        "title": "Sales sources give out-of-date Open House and cohort info; please correct them",
+        "status": "submitted",
+        "requested_at": "2026-12-09T18:25:12.536Z",
+        "approved_at": null,
+        "declined_reason": null
       }
     ],
     "pending": 0
@@ -1261,7 +1270,9 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
         "commit_sha": "5d2367c5c6847fe21de97ff6db775b966be266f8"
       },
@@ -1614,9 +1625,11 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
-        "commit_sha": "2ebb6d2446559f5fbe68da11efbc4e472f9d85d5"
+        "commit_sha": "228847f6da614d72babf5e7caffa12af1651ce24"
       },
       {
         "story_id": "sales.CAP.quote_and_offer_packet_preparation",
