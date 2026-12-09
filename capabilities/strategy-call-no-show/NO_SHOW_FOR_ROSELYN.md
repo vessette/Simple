@@ -13,7 +13,7 @@ Given the strategy calls and the current time, Vick explains which calls count a
 
 Any count comes with the list of calls it counts. Vick marks nothing, cancels nothing and contacts nobody.
 
-Code: [`noShow.js`](noShow.js), with 14 tests in [`noShow.test.js`](noShow.test.js).
+Code: [`noShow.js`](noShow.js), with 16 tests in [`noShow.test.js`](noShow.test.js).
 
 ## What I found in the platform
 
