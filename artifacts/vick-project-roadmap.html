@@ -618,7 +618,7 @@ const RACI = [
 
 const NOW = [
   ["First task: check the app", "Chosen 4 Dec: given one prospect, the single best next action and a one-sentence opening line. The app's own check is the last step left on choosing, and the exact words to put in it are now written down. Worked out from the checker's own code on 8 Dec, the answer should be that the app cannot do this yet, which is one of the two answers the builder can act on alone."],
-  ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Since 3 Dec it runs only in an isolated sandbox with its own database, and answers from 54 approved notes. Since 9 Dec it runs 14 of the drafted capabilities: 12 on invented leads, prospects, members, classes and enrolments, and 2 on saved scans of the platform's code. The Open House and cohort dates are the one real thing in it, read from the platform's public pages. It can't send anything or change a record, and it never states a collected revenue figure."],
+  ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Since 3 Dec it runs only in an isolated sandbox with its own database, and answers from 54 approved notes. Since 9 Dec it runs 14 of the drafted capabilities: 12 on invented leads, prospects, members, classes and enrolments, and 2 on saved scans of the platform's code. The Open House and cohort dates are the one real thing in it, read from the platform's public pages. It can't send anything or change a record, and it never states a collected revenue figure. Since 9 Dec most answers come straight from each task's code in about half a second, instead of waiting 15 to 45 seconds on the model."],
   ["Follow-ups with the sales manager", "Four short questions on her 18 Nov answers, on her question page: a pass mark, what makes a lead cold, how far \"anything payment related\" reaches, and which copies of the old price are fixed first."],
   ["Code-reference note", "Drafted for the program lead and platform owner: the checker's results, the sample estimate and the two repeated references to fix first."],
 ];
@@ -661,6 +661,7 @@ const PHASES = [
 ];
 
 const LOG = [
+  ["2026-12-09", "Demo Vick answers most questions in about half a second: when a task's code has already written the answer, it is given directly instead of waiting 15 to 45 seconds on the local model. Warm-lead and call-first questions went from 46 seconds to about half a second."],
   ["2026-12-09", "Change request filed on the sales domain to correct out-of-date Open House and cohort details in three sales sources: the pinned facts, the event link and the knowledge base."],
   ["2026-12-09", "Demo Vick runs 14 of the drafted capabilities, 12 on invented data and 2 on saved scans of the platform's code. Added today: prospect discovery and fit scoring, enrollment follow-through, revenue and subscription reporting, offer routing, a digest preview, the price check and the revenue-definition check. Collected revenue stays unavailable, never invented. The Capability Map gained an \"In Demo Vick\" view."],
   ["2026-12-09", "Demo Vick gives the real Open House and cohort dates, read from the platform's public pages and checked before each Wednesday check-in."],
