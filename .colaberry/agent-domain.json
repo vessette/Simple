@@ -1194,6 +1194,33 @@
     "disclosure": "A filed request grants nothing. Status is what a named human decided, and a pending row means nobody has decided yet.",
     "requests": [
       {
+        "id": "355f0ec4-6d28-481f-a63a-d731c7c1c11d",
+        "kind": "change",
+        "title": "Count a strategy call as missed 15 minutes after it starts, not 2 hours",
+        "status": "submitted",
+        "requested_at": "2026-12-10T02:17:36.978Z",
+        "approved_at": null,
+        "declined_reason": null
+      },
+      {
+        "id": "970c63e6-4927-4a6f-afb7-2dfb2048abe5",
+        "kind": "change",
+        "title": "An expired approval request for outreach should become rejected, not approved",
+        "status": "submitted",
+        "requested_at": "2026-12-10T02:18:49.225Z",
+        "approved_at": null,
+        "declined_reason": null
+      },
+      {
+        "id": "9c962d48-c67a-4edf-8d79-f8ae5d24abbe",
+        "kind": "change",
+        "title": "Prospect search should say the list import is off, not return an empty result",
+        "status": "submitted",
+        "requested_at": "2026-12-10T02:21:52.275Z",
+        "approved_at": null,
+        "declined_reason": null
+      },
+      {
         "id": "c9d51dac-3e0d-4991-929d-2822a576bac0",
         "kind": "change",
         "title": "Add Ali's task one to the sales candidate list so the board can track it",
