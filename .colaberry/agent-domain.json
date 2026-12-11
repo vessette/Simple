@@ -1197,18 +1197,18 @@
         "id": "355f0ec4-6d28-481f-a63a-d731c7c1c11d",
         "kind": "change",
         "title": "Count a strategy call as missed 15 minutes after it starts, not 2 hours",
-        "status": "submitted",
+        "status": "declined",
         "requested_at": "2026-12-10T02:17:36.978Z",
-        "approved_at": null,
-        "declined_reason": null
+        "approved_at": "2026-12-11T03:37:10.444Z",
+        "declined_reason": "Good catch, and the 15-minute rule stands. The no-show timer lives in GHL, not enterprise.colaberry.ai, so this isn't a platform change. Kes owns GHL, and I've given it to him as a task due Dec 17: https://app.basecamp.com/3945211/buckets/24865175/todos/10597244979. Follow that one for progress."
       },
       {
         "id": "970c63e6-4927-4a6f-afb7-2dfb2048abe5",
         "kind": "change",
         "title": "An expired approval request for outreach should become rejected, not approved",
-        "status": "submitted",
+        "status": "approved",
         "requested_at": "2026-12-10T02:18:49.225Z",
-        "approved_at": null,
+        "approved_at": "2026-12-11T03:55:08.630Z",
         "declined_reason": null
       },
       {
