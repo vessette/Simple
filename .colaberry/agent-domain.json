@@ -1215,10 +1215,10 @@
         "id": "9c962d48-c67a-4edf-8d79-f8ae5d24abbe",
         "kind": "change",
         "title": "Prospect search should say the list import is off, not return an empty result",
-        "status": "submitted",
+        "status": "declined",
         "requested_at": "2026-12-10T02:21:52.275Z",
-        "approved_at": null,
-        "declined_reason": null
+        "approved_at": "2026-12-12T12:49:00.171Z",
+        "declined_reason": "Victoria, thanks for flagging this. Before I can decide, please add: 1) Say exactly what you need, and from whom (for example: \"Ali: add X\"). 2) Say which step or task is blocked until this is fixed. Then reply here and I will look again the same day."
       },
       {
         "id": "c9d51dac-3e0d-4991-929d-2822a576bac0",
