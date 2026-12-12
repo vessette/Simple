@@ -224,7 +224,7 @@ const DEMO = {
   outbound_batch_preparation_for_approval: { tool: "outreach_batch", data: "invented", module: "outbound-batch-approval/batchPacket.js",
     what: "Prepares a batch of invented prospects for the sales manager to approve: everyone at or above the fit threshold, best first, up to the cap and never padded, with who was left out and why (suppressed, unsubscribed, already in another batch, no fit score). Nothing is enrolled or sent, and a batch nobody answers never approves itself." },
   outbound_sequence_health_watch: { tool: "sequence_health", data: "invented", module: "outbound-sequence-health/sequenceHealth.js",
-    what: "Scores 6 invented outreach sequences part by part under the platform's rule, names every part given full points with no data behind it (so a stopped sequence scoring 100 is called out), treats an unreachable channel as unknown, and proposes a fix per finding without carrying any out." },
+    what: "Scores 100 invented outreach sequences part by part under the platform's rule, names every part given full points with no data behind it (so a stopped sequence scoring 100 is called out), treats an unreachable channel as unknown, and proposes a fix per finding without carrying any out." },
   payment_handoff_integrity: { tool: "payment_handoff", data: "invented", module: "payment-handoff/handoffExplainer.js",
     what: "For each invented member on a paid plan, compares the customer id stored at checkout with the one the first charge landed on. An unread record is unverified, never matching, and an id that belongs to someone else goes to admissions operations. It changes nothing." },
   renewal_reminder_lifecycle: { tool: "renewal_reminders", data: "invented", module: "renewal-reminders/reminderSchedule.js",
