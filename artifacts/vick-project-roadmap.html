@@ -463,8 +463,8 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute
 </div>
 
 <script>
-const UPDATED = "Updated 9 December 2026";
-const TODAY = "2026-12-09";
+const UPDATED = "Updated 12 December 2026";
+const TODAY = "2026-12-12";
 const GH = "https://github.com/vessette/Simple/blob/main/";
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -576,7 +576,7 @@ const DECISIONS = [
   ["F17", "The missed-webhook payment job counts Authorized as collected; its shared-customer exclusion covers only one of its two match paths; candidates with no open checkout are counted on every run though they can never match; and its time window depends on a payment date format not confirmed in production.", "The explainer flags each case on the payment it applies to. Six questions put to the program lead and platform owner; the paid rule part is already in the platform builder's spec.", "active"],
   ["F18", "The payments feed serves a 'net' figure while the platform marks net revenue unavailable; 'collected' holds one recorded amount per member, so renewals add nothing; the dashboard and the feed count different credits though the feed says they reconcile exactly; and no revenue endpoint takes a date range.", "Vick reports net revenue as unavailable, names the feed figure 'collected less refunds' and says what collected leaves out. Four questions put to the program lead, platform owner and sales manager.", "active"],
   ["F15", "Many code references in the capability specs point at the wrong place.", "21 of the 100 that name their target are wrong; a hand-checked sample puts about 99 of the other 256 wrong (80 to 127). Two references repeated across nearly every spec are 63 of those. A note for the program lead and platform owner is drafted.", "active"],
-  ["F19", "While the paid list import is switched off in production, a prospect search returns an empty result instead of an error.", "An agent would read empty as \"nobody matches\". Vick treats an empty answer as unknown until the platform reports the switch-off. Change request filed 9 Dec for the search to say when the import is off.", "active"],
+  ["F19", "While the paid list import is switched off in production, a prospect search returns an empty result instead of an error.", "An agent would read empty as \"nobody matches\". Vick treats an empty answer as unknown until the platform reports the switch-off. A change request for the search to say when the import is off was filed 9 Dec, declined, and parked on 12 Dec until around 19 Dec; nothing is blocked by it.", "active"],
   ["F20", "The sales candidate list on the board is empty.", "Raised in a change request on 1 Dec. The platform added four research candidates that evening; on 4 Dec the program lead chose a first task that isn't one of them, and closed the request.", "done"],
   ["F21", "An older agent approves prospect recommendations automatically every Monday, with no person reviewing them.", "Raised in the same change request on 1 Dec. That request was closed on 4 Dec with the first-task decision, so the auto-approval itself still has no answer.", "active"],
   ["D7", "First task: given one prospect, return the single best next action and a one-sentence opening line.", "Chosen 4 Dec by the program lead after the sales manager and admissions operations confirmed it is what sales needs. It is the first slice of a prospect intelligence assistant the sales manager described; why a prospect hasn't enrolled, and whether they're worth a person's time, follow once her team is using it.", "done"],
@@ -591,7 +591,7 @@ const RISKS = [
   ["The sales candidate list is empty", "High: the first gate can't start", "Closed 4 Dec: the program lead chose the first task directly", "Program lead", "closed"],
   ["The first task isn't on the board's candidate list", "Medium: the board can't track or credit it, and the choose step stays unticked", "Three routes exist after the 8 Dec email: the research step filling the list, a manager request, or the 7 Dec change request. Waiting on the program lead to say which", "Program lead", "active"],
   ["Sales sources give out-of-date Open House and cohort details", "Medium: a prospect, or an agent reading those sources, given the wrong date or program name", "Change request filed 9 Dec; Demo Vick reads dates from the platform's public pages, checked before each Wednesday check-in", "Program lead", "active"],
-  ["An empty prospect search read as \"nobody matches\"", "Medium: real prospects missed", "Vick treats an empty result as unknown while the list import is off; change request filed 9 Dec for the search to report the switch-off", "Platform owner", "active"],
+  ["An empty prospect search read as \"nobody matches\"", "Medium: real prospects missed", "Vick treats an empty result as unknown while the list import is off; the change request for the search to report it was declined and is parked until around 19 Dec", "Platform owner", "active"],
   ["No in-platform place for the manager to approve work", "High: every capability stays draft", "Decision queue is in the backlog; interim review happens at the weekly check-in", "Platform owner", "active"],
   ["Pass marks and rules not yet defined", "High: nothing can be promoted", "Most rules answered 18 Nov; the pass mark and what makes a lead cold are still open", "Sales manager", "active"],
   ["Silent offer switching and double enrollment", "Medium: wrong or duplicate emails to leads", "Sales manager kept re-scoring running (18 Nov); provenance change requested; unsubscribe check flagged", "Sales manager, platform owner", "active"],
@@ -618,7 +618,7 @@ const RACI = [
 
 const NOW = [
   ["First task: check the app", "Chosen 4 Dec: given one prospect, the single best next action and a one-sentence opening line. The app's own check is the last step left on choosing, and the exact words to put in it are now written down. Worked out from the checker's own code on 8 Dec, the answer should be that the app cannot do this yet, which is one of the two answers the builder can act on alone."],
-  ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Since 3 Dec it runs only in an isolated sandbox with its own database, and answers from 54 approved notes. Since 9 Dec it runs 14 of the drafted capabilities: 12 on invented leads, prospects, members, classes and enrolments, and 2 on saved scans of the platform's code. The Open House and cohort dates are the one real thing in it, read from the platform's public pages. It can't send anything or change a record, and it never states a collected revenue figure. Since 9 Dec most answers come straight from each task's code in about half a second, instead of waiting 15 to 45 seconds on the model."],
+  ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Since 3 Dec it runs only in an isolated sandbox with its own database, and answers from 54 approved notes. Since 12 Dec it runs 18 of the drafted capabilities: 16 on invented leads, prospects, members, classes, enrolments, outreach sequences and payment records, and 2 on saved scans of the platform's code. The Open House and cohort dates are the one real thing in it, read from the platform's public pages. It can't send anything or change a record, and it never states a collected revenue figure. Since 10 Dec it answers on the Claude API: a few seconds a question and about a cent each once warm; the free local model is one setting away."],
   ["Follow-ups with the sales manager", "Four short questions on her 18 Nov answers, on her question page: a pass mark, what makes a lead cold, how far \"anything payment related\" reaches, and which copies of the old price are fixed first."],
   ["Code-reference note", "Drafted for the program lead and platform owner: the checker's results, the sample estimate and the two repeated references to fix first."],
 ];
@@ -635,7 +635,7 @@ const WAIT = [
   ["Sales manager", "Any reply to the program lead's 4 Dec email if the first task isn't how her team would use it. The build waits for that."],
   ["Program lead", "Add the first task to the sales candidate list, so the board can track it and the choose step can be ticked. After the 8 Dec email there are three possible routes: the research step filling the list, the accountable manager requesting it, or the change request filed on 7 Dec. Which one applies is the program lead's call."],
   ["Program lead", "Act on the change request filed 9 Dec to correct out-of-date Open House and cohort details in three sales sources: the pinned facts (July dates and an older program name), the event link (the older name) and the knowledge base (\"enrollment for the current cohort is open now\")."],
-  ["Program lead", "Act on three change requests filed 9 Dec: count a strategy call as missed after 15 minutes, reject an outreach approval that expires unreviewed, and have the prospect search say when the list import is off."],
+  ["Program lead", "Act on two change requests filed 9 Dec: count a strategy call as missed after 15 minutes, and reject an outreach approval that expires unreviewed. The third, on the prospect search, was declined and is parked until around 19 Dec."],
   ["Program lead", "Whether the agent may use the app's paid list import for prospect discovery, and how much paid quota it may spend."],
   ["Sales manager", "A pass mark for lead sorting; what makes a lead cold; whether \"anything payment related\" staying human covers every payment capability; one reading of the archived-price answer."],
   ["Program lead", "Next cohort dates, team prices, and how sponsors add employees: passed on by the sales manager on 18 Nov."],
@@ -662,6 +662,9 @@ const PHASES = [
 ];
 
 const LOG = [
+  ["2026-12-12", "Demo Vick runs 18 of the drafted capabilities. Added: an outreach batch prepared for the sales manager to approve, outreach sequence health, payment handoff integrity and renewal reminders, all read-only on invented data. A stopped sequence can score 100 under the platform's rule, because a part with no data gets full points; Demo Vick names those parts."],
+  ["2026-12-12", "The change request for the prospect search to say when the list import is off was declined; parked until around 19 Dec, since nothing is blocked by it."],
+  ["2026-12-10", "Demo Vick answers on the Claude API instead of the free local model: a few seconds a question, about a cent each once warm."],
   ["2026-12-09", "Three change requests filed on the sales domain: count a strategy call as missed after 15 minutes as the sales manager decided, reject an outreach approval that expires unreviewed instead of approving it, and have the prospect search say when the paid list import is switched off instead of returning an empty result."],
   ["2026-12-09", "Demo Vick answers most questions in about half a second: when a task's code has already written the answer, it is given directly instead of waiting 15 to 45 seconds on the local model. Warm-lead and call-first questions went from 46 seconds to about half a second."],
   ["2026-12-09", "Change request filed on the sales domain to correct out-of-date Open House and cohort details in three sales sources: the pinned facts, the event link and the knowledge base."],
