@@ -1939,13 +1939,13 @@
   },
   "candidates": {
     "known": true,
-    "reason": "4 candidates across 1 domain you own.",
+    "reason": "5 candidates across 1 domain you own.",
     "scoped_to_domains": [
       "sales"
     ],
     "summary": {
-      "candidates": 4,
-      "yours_to_move": 4,
+      "candidates": 5,
+      "yours_to_move": 5,
       "waiting_on_the_owner": 0,
       "finished": 0,
       "cleared_the_gate": 0
@@ -2001,6 +2001,19 @@
         "action": "Run \"Strategy-call no-show detection and recovery queue\" past the front door and record what the app already does about it, in artifacts/capability/strategy-call-no-show-detection-and-recovery-queue/00-chosen.md.",
         "blocked_reason": null,
         "artifact_path": "artifacts/capability/strategy-call-no-show-detection-and-recovery-queue/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "3940d0b0-adee-4d5b-a770-cc874df58fbb",
+        "domain_key": "sales",
+        "title": "Next best action for one prospect",
+        "source": "manager",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Next best action for one prospect\" past the front door and record what the app already does about it, in artifacts/capability/next-best-action-for-one-prospect/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/next-best-action-for-one-prospect/00-chosen.md",
         "proven_by_hand_at": null
       }
     ]
