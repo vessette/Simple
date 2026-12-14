@@ -52,6 +52,7 @@ Use the `short` mode from the `brief-me` skill. Full detail lives in `.claude/sk
 
 - **Never fabricate a percentage or a status.** If a check has not run, say so.
 - **Always paste full PR URLs**, never a bare `#1234`.
+- **Check a PR's merge state in the same turn before mentioning it.** Run `gh pr view <n> --json state,mergedAt` (or `gh pr list --state all --limit 5`) before any reply, brief, PR line or "Need from you" line that names a PR or asks for a merge. Never carry "open, waiting for your merge" forward from an earlier reply: the user merges between messages without saying so. This has been missed five times (PRs #56/#57, #80, #82, #112).
 - **"Nothing"** is the correct answer under *Need from you* whenever it is true, and it should be said plainly rather than manufactured into a question.
 - **Never collapse the shipping ladder into "done".** Built, tested, merged, deployed and production-verified are five different states.
 - The brief is a **translation of what already happened in the reply**, not new work. It never triggers a command, a build, or a tool call.
