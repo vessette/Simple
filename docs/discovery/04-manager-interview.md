@@ -147,11 +147,11 @@ Ask only whether she wants the login. Granting it is Ali's decision.
 
 **Q2 (who owns step 1):**
 
-**Q3 (human forever):** "Enrollment walkthrough, any support issues, anything payment related." (18 Nov.) *To confirm with her: whether "anything payment related" covers every payment capability, which would cap them all at answering questions.*
+**Q3 (human forever):** "Enrollment walkthrough, any support issues, anything payment related." (18 Nov.) Clarified 9 Dec: it means payment **actions** only (no charges, refunds, cancellations or free seats). "He can answer payment related questions", so Vick may answer from payment records and these capabilities are not capped at a person looking things up.
 
-**Q4 (cold-lead rule):**
+**Q4 (cold-lead rule):** "When it does not respond to emails, text, or calls. It's considered lost if they haven't responded within 5 attempts." (9 Dec.) *To confirm: the time window for the 5 attempts, and whether cold and lost are the same state.*
 
-**Q5 (pass mark for lead sorting):** Not yet given. Her answer to the pass-mark question was "A maximum of two call attempts in day per lead." (18 Nov), recorded as a contact limit. The pass mark is asked again.
+**Q5 (pass mark for lead sorting):** **8 out of 10** (9 Dec): Vick's warm/cold call must match hers 8 times in 10 before it moves up a step. Her 18 Nov answer, "A maximum of two call attempts in day per lead.", stays recorded as a contact limit, separate from the pass mark.
 
 **Q6 (reasons for not enrolling):**
 
@@ -183,9 +183,26 @@ Saved on the shared question page between 9:07 and 9:30 AM CST, in her words. He
 | How sponsors add people | "No protocol yet. Ask either Taiwo or Ali" | Passed to Taiwo and Ali |
 | Findings that repeat every day | Choice: hold it back after the first time | Billing watch now holds unchanged repeats back |
 | Payment linked to the wrong person | Choice: to admissions operations; "Admissions support." | Payment handoff findings name admissions operations |
-| Old price mentions in archived files | "No it shouldn't be counted as live." | Read as: archived copies are not live. To confirm |
+| Old price mentions in archived files | "No it shouldn't be counted as live." | Read as: archived copies are not live. Confirmed 9 Dec, see below |
 | Stuck renewal reminders | Choice: yes, report them | Vick now lists claimed reminders more than a day past their date |
 | 20 minutes with Taiwo on reporting duties | Choice: yes, a separate time | Victoria books it |
+
+### Answers from the question page, 9 December 2026
+
+Saved between 9:05 and 10:13 AM CST. Quoted exactly; "choice" is the option she picked.
+
+| Question | Her answer | What happened |
+|---|---|---|
+| Pass mark for trusting Vick | Choice: 8 out of 10 | Used as the lead-sorting pass mark (Q5) |
+| What makes a lead cold | "When it does not respond to emails, text, or calls. It's considered lost if they haven't responded within 5 attempts." | Cold rule recorded (Q4). Time window still to confirm |
+| How far "payment related" reaches | Choice: only payment actions; "He can answer payment related questions" | Q3 clarified: answering questions from records is allowed |
+| Old $4,500 price: which copies first | Choice: yes, fix what people see first, list archived copies separately | Confirms the 18 Nov reading. Live copies first; archived listed separately, not counted as live |
+| What makes a lead hot | "Considered a thot [hot] lead if they respond or consider to set up an appointment with an advisor (Roselen). They are contacted within 2-3 days." | Hot rule recorded. Overlaps her warm rule (booking an appointment); to confirm the line between them |
+| Where the time per lead goes | "Investigating leads takes at least 5-10 minutes, this include reading the summery of their inquiry with Cora. Then the rest is spent contacting them." | Sorting is about 5 to 10 minutes of each lead; the rest is outreach |
+| What she has when a lead arrives | "There is smart list. I only know that's its a new lead if there's no tagging yet. A tag is added after the first contact." | A new lead is one with no tag yet; first contact adds a tag |
+| When a lead comes to her first | Choice: yes, those five; "Yes it goes through Roselen then she tags it to the proper channel" | Five review situations confirmed; Roselen tags reviewed leads to the proper channel |
+| A one-page list each working day | Choice: yes, a daily page | Daily list stays as the deliverable |
+| Sorting about 20 made-up leads herself | Choice: next week | Victoria books it |
 
 ---
 
