@@ -1683,9 +1683,9 @@
           "passed": true
         }
       ],
-      "files_touched": [],
+      "files_touched": ["docs/discovery/04-manager-interview.md"],
       "tests_added": [],
-      "notes": "Document: docs/discovery/04-manager-interview.md. Agenda only: nothing sent or scheduled by this project; the weekly check-in is a proposal. Answers section is empty until the interview happens.",
+      "notes": "Document: docs/discovery/04-manager-interview.md. Agenda only: nothing sent or scheduled by this project; the weekly check-in is a proposal. Roselen's question-page answers of 18 Nov and 9 Dec are recorded in the document; no meeting is recorded yet.",
       "updated_at": null,
       "verification": {
         "state": "verified",
