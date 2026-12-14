@@ -9,6 +9,8 @@ Citations are to `ColaberryIntern/ColaberryEnterprise_AI_LeadershipAccelerator` 
 
 > **Update, 2026-11-10 (from Ali):** Roselen was never missing an admin login. She holds the management role `revenue`; what she lacked was the `agents` section grant, which carries the per-agent dashboard and the review page. The platform's own diagnostic (`manager_has_no_admin_login`) reported the wrong cause. **She has the grant now**, and needs to sign out and back in once. Statements below that she "can't log in" or "can't reach" the page reflect that diagnostic and are no longer current.
 
+> **Update, 2026-12-13:** Roselen's answers of 9 December are applied below: a lead-sorting pass mark of 8 out of 10, the rule for a cold lead, "payment related" meaning payment actions only, and fixing live copies of the old price first. See `04-manager-interview.md`.
+
 ---
 
 ## The three, and why these three
@@ -52,10 +54,10 @@ Each is checked by a person or a named test, never inferred from a status:
 |---|---|---|
 | R2 | Every figure Vick states traces to a named endpoint, and the forecast is called a count, never revenue | `release_behaviour` R2 |
 | R4 | A named test with a sandbox fixture: a stage a person set is **never** proposed back to its old value, and a lead with no activity is reported **unknown, not cold** | `release_behaviour` R4; `exceptions` |
-| R5 | Vick's proposed temperatures, compared lead by lead with what Roselen found on her call, agree at or above the pass mark she sets (interview Q5) over the number of leads she names | `03-role-and-da-transition.md`, readiness row 1 |
+| R5 | Vick's proposed temperatures, compared lead by lead with what Roselen found on her call, agree at least **8 times in 10** (her pass mark, 9 December; interview Q5) over the number of leads she names | `03-role-and-da-transition.md`, readiness row 1 |
 | R6 | Roselen accepts proposals above a rate she sets, over a window she names. Every rejection is categorised. Written approval is given before the pilot starts. | `release_behaviour` R6 |
 
-The pass mark and the window are **unknown** until Roselen sets them.
+The lead-sorting pass mark is **8 out of 10**. The number of leads it is measured over, the window and the R6 acceptance rate are **unknown** until Roselen sets them.
 
 ### What the agent does
 
@@ -75,6 +77,14 @@ It reads each lead's stage, temperature and activity, and **proposes** a tempera
 - Write a stage or temperature itself. In production the agent's permitted actions are **empty**; only a person moves a stage or sets a temperature (`permissions_by_environment.production.agent: []`).
 - Move back a stage that a person set.
 - Call a lead with no activity "cold". It must say unknown.
+- Mark a lead lost. It can say a lead is considered lost; a person marks it.
+
+### Roselen's lead rules (9 December)
+
+- **Cold:** "When it does not respond to emails, text, or calls." **Considered lost:** no response within 5 attempts.
+- **Cold is not the same as lost:** a lead is only lost after 5 attempts (13 December).
+- **Hot:** they "respond or consider to set up an appointment with an advisor", and are contacted within 2 to 3 days.
+- **Still to confirm:** the time window for the 5 attempts, and where warm ends and hot begins.
 - Report the forecast as revenue.
 - Contact any lead.
 
@@ -130,7 +140,7 @@ It lists every place that states or works out a price, compares each with the on
 
 - **Edit or change any price, anywhere.** "The audit must never edit a price" (`exceptions`), and no agent may change a price (`blocked_by`).
 - Decide which price is right. It reports the disagreement; a person decides.
-- Report a deliberately historical price on an archived page as drift. The rule for telling live pages from archived ones is **unknown** and has to be written first (`blocked_by`).
+- Report a deliberately historical price on an archived page as drift. Roselen's answer (9 December): fix what people see first, and list archived copies separately. A written rule for telling which pages are live is still needed (`blocked_by`).
 
 ### Approval
 
@@ -210,7 +220,7 @@ It produces the list of people who started a checkout and didn't pay, excluding 
 | ~~Roselen has no admin login~~ Resolved 2026-11-10: she was missing the `agents` section grant, now given | All three | `agentDomainRegistry.ts:82-84`, `:188-189` |
 | Vick has 0 tools, and most of the tools needed don't exist | All three | `/agent-domains-mine`; `agentToolCapabilities.ts` |
 | No sales-routed `escalate_to_human`; today it creates a curriculum ticket | All three | `agentToolCapabilities.ts:88-94` |
-| No pass marks or windows set | All three | `04-manager-interview.md`, Q5 |
+| Pass mark set for lead sorting only (8 out of 10); none for the other two, and no windows | All three | `04-manager-interview.md`, Q5 |
 | One approved price, and the rule for live versus archived pages | Task 2 | `sales.json` `blocked_by` |
 
 ## Sources
@@ -227,3 +237,17 @@ It produces the list of people who started a checkout and didn't pay, excluding 
 | `services/agentDomain/agentDomainRegistry.ts:82-84`, `:188-189` | Roselen can't reach the approval surface |
 | `docs/training-program-2026-q3/launch-briefs/18-roselen-sales.md:69-70` | Pricing and discount approvals sat with Ali |
 | `docs/discovery/01-system-classes.md`, `03-role-and-da-transition.md`, `04-manager-interview.md` | The removed 4500 constant; Roselen's steps; the pass-mark question |
+
+---
+
+## Capability list for SYNAPSE
+
+The three tasks above, in the form the platform reads to fill the capability list.
+
+```capabilities
+[
+  {"capability_id": "sales.pipeline_stage_and_lead_temperature_stewardship", "why": "Roselen's first step is sorting leads warm or cold, and old leads are being lost. Vick only proposes; a person sets every stage and temperature."},
+  {"capability_id": "sales.price_statement_consistency_audit", "why": "Roselen reports agents quoting an old Data Analytics price, and the copies of the price disagree. Vick only reports mismatches; a person fixes them."},
+  {"capability_id": "sales.abandoned_checkout_identification", "why": "Enrolled means paid, so people who started a checkout and did not pay are the leads closest to enrolling. Vick only lists them; Roselen approves each contact and a person makes it."}
+]
+```
