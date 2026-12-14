@@ -98,6 +98,9 @@ These matter for whichever candidate gets picked, because they decide between `i
    record says she has no `admin_users` row. The person who's meant to review the queue can't
    open it.
 
+**Gap 1 answered 2026-12-14:** Ali ruled the automatic approval intended (20 a day, marked
+`system-auto` on purpose). See `09-icp-by-hand-attempt.md`.
+
 Gap 1 deserves Ali's attention whatever gets chosen, because it's an approval control that the
 capability's own ceiling reasoning relies on ("the approval step is the control that kept the
 legacy agent safe").

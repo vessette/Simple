@@ -463,8 +463,8 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute
 </div>
 
 <script>
-const UPDATED = "Updated 13 December 2026";
-const TODAY = "2026-12-13";
+const UPDATED = "Updated 14 December 2026";
+const TODAY = "2026-12-14";
 const GH = "https://github.com/vessette/Simple/blob/main/";
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -578,7 +578,7 @@ const DECISIONS = [
   ["F15", "Many code references in the capability specs point at the wrong place.", "21 of the 100 that name their target are wrong; a hand-checked sample puts about 99 of the other 256 wrong (80 to 127). Two references repeated across nearly every spec are 63 of those. A note for the program lead and platform owner is drafted.", "active"],
   ["F19", "While the paid list import is switched off in production, a prospect search returns an empty result instead of an error.", "An agent would read empty as \"nobody matches\". Vick treats an empty answer as unknown until the platform reports the switch-off. A change request for the search to say when the import is off was filed 9 Dec, declined, and parked on 12 Dec until around 19 Dec; nothing is blocked by it.", "active"],
   ["F20", "The sales candidate list on the board is empty.", "Raised in a change request on 1 Dec. The platform added four research candidates that evening; on 4 Dec the program lead chose a first task that isn't one of them, and closed the request.", "done"],
-  ["F21", "An older agent approves prospect recommendations automatically every Monday, with no person reviewing them.", "Raised in the same change request on 1 Dec. That request was closed on 4 Dec with the first-task decision, so the auto-approval itself still has no answer.", "active"],
+  ["F21", "An older agent approves prospect recommendations automatically, 20 a day on weekdays, with no person reviewing them.", "Decided 14 Dec by the program lead: intended. The automatic approval is the designed cold-outbound throughput and is marked as a system approval on purpose. Later steps must not assume a person approved each recommendation; anything that does gets flagged.", "done"],
   ["D7", "First task: given one prospect, return the single best next action and a one-sentence opening line.", "Chosen 4 Dec by the program lead after the sales manager and admissions operations confirmed it is what sales needs. It is the first slice of a prospect intelligence assistant the sales manager described; why a prospect hasn't enrolled, and whether they're worth a person's time, follow once her team is using it.", "done"],
   ["D6", "Each capability starts with a choose step and a check of what the app already does.", "Added to the board on 1 Dec, so the agent isn't built for work the app already does, and the gap is asked for as a screen instead.", "done"],
   ["P1", "Offer routing labels a lead only; it doesn't start outreach.", "Slower first contact, but nobody receives the wrong offer.", "next"],
@@ -663,6 +663,7 @@ const PHASES = [
 ];
 
 const LOG = [
+  ["2026-12-14", "The program lead ruled that the older agent's automatic approval of prospect recommendations, 20 a day on weekdays, is intended. Recorded on the capability map: no later step may assume a person approved each recommendation."],
   ["2026-12-13", "Wrote the scope sheet for the first task: who acts on the output, a proposed pass mark, and that nothing records it today."],
   ["2026-12-13", "Choosing the first task is finished: it is on the board's candidate list, added in the 12 Dec sync, and the app's own check says the app cannot do this yet. The scope sheet is next."],
   ["2026-12-13", "Sent the three proposed tasks from research to the sales manager for approval, the first step before the program lead: lead stage and temperature, the price check, and the abandoned-checkout list."],
