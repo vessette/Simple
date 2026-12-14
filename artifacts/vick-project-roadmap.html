@@ -544,7 +544,7 @@ const SETUP = [
   ["Code-reference check of the sales specs", "A read-only checker for every code reference in the 32 capability specs, at the date they were researched and today, plus a seeded random sample of 50 references checked by hand.", "17 tests", null, "docs/discovery/06-citation-check-sales.md"],
   ["Questions for the sales manager", "One page with every open question by priority, each with what it is about, why it matters and an example. She answers there, and answers are saved with her name and the time. 17 answered on 18 Nov; four follow-ups open.", "17 answered", null, null],
   ["Prospect discovery front-door prep", "Checked what the app already does before choosing a task: it partly finds prospects, through a paid list import. The choice itself waits for the candidate list.", "Merged 1 Dec", [0,3], "docs/discovery/08-icp-front-door-prep.md"],
-  ["First task chosen", "Given one prospect, the single best next action and a one-sentence opening line: chosen by the program lead on 4 Dec, on the sales manager's and admissions operations' word. Recorded with its source and why it goes before the four research candidates on the board. It isn't on the board's list, so the board can't track it yet; the app check comes next.", "Recorded 4 Dec", [1,3], "artifacts/capability/next-best-action-for-one-prospect/00-chosen.md"],
+  ["First task chosen", "Given one prospect, the single best next action and a one-sentence opening line: chosen by the program lead on 4 Dec, on the sales manager's and admissions operations' word. Recorded with its source and why it goes before the four research candidates on the board. Added to the board's list on 12 Dec; the app check ran on 13 Dec and found the app cannot do this yet.", "Recorded 4 Dec", [1,3], "artifacts/capability/next-best-action-for-one-prospect/00-chosen.md"],
   ["Questions for admissions operations", "Eight questions on one page: the refund terms, a review before a reversal removes access, how sponsors add employees, and the reporting the agent could take over.", "Published 23 Nov", null, null],
   ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Runs in an isolated sandbox with its own database, answers from 54 approved notes, and can't send anything or change a record.", "Version 0.30", null, null],
   ["Weekly one-pager", "Status page for senior managers, refreshed every weekday by a scheduled job.", "Live page", null, "artifacts/vick-weekly-update.html"],
@@ -589,7 +589,7 @@ const DECISIONS = [
 
 const RISKS = [
   ["The sales candidate list is empty", "High: the first gate can't start", "Closed 4 Dec: the program lead chose the first task directly", "Program lead", "closed"],
-  ["The first task isn't on the board's candidate list", "Medium: the board can't track or credit it, and the choose step stays unticked", "Three routes exist after the 8 Dec email: the research step filling the list, a manager request, or the 7 Dec change request. Waiting on the program lead to say which", "Program lead", "active"],
+  ["The first task isn't on the board's candidate list", "Medium: the board couldn't track or credit it", "Closed 13 Dec: the task is on the list as of the 12 Dec sync, shown as coming from the manager. The choose step now waits only on the app check", "Program lead", "closed"],
   ["Sales sources give out-of-date Open House and cohort details", "Medium: a prospect, or an agent reading those sources, given the wrong date or program name", "Change request filed 9 Dec; Demo Vick reads dates from the platform's public pages, checked before each Wednesday check-in", "Program lead", "active"],
   ["An empty prospect search read as \"nobody matches\"", "Medium: real prospects missed", "Vick treats an empty result as unknown while the list import is off; the change request for the search to report it was declined and is parked until around 19 Dec", "Platform owner", "active"],
   ["No in-platform place for the manager to approve work", "High: every capability stays draft", "Decision queue is in the backlog; interim review happens at the weekly check-in", "Platform owner", "active"],
@@ -617,13 +617,13 @@ const RACI = [
 ];
 
 const NOW = [
-  ["First task: check the app", "Chosen 4 Dec: given one prospect, the single best next action and a one-sentence opening line. The app's own check is the last step left on choosing, and the exact words to put in it are now written down. Worked out from the checker's own code on 8 Dec, the answer should be that the app cannot do this yet, which is one of the two answers the builder can act on alone."],
+  ["First task: scope sheet", "Given one prospect, the single best next action and a one-sentence opening line. The app's own check on 13 Dec found the app cannot do this yet, so choosing is finished and the scope sheet is next: who acts on the output, what number it is judged by, and what the app cannot do today. It waits for any reply from the sales manager to the program lead's 4 Dec email."],
   ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Since 3 Dec it runs only in an isolated sandbox with its own database, and answers from 54 approved notes. Since 12 Dec it runs 19 capabilities: 17 on invented leads, prospects, members, classes, enrolments, outreach sequences, payment records and payment notices, each with at least 100 invented records behind it, and 2 on saved scans of the platform's code. 18 run their drafted code; the duplicate payment notice watch has none yet, so it works from the capability's public replay surface. The Open House and cohort dates are the one real thing in it, read from the platform's public pages. It can't send anything or change a record, and it never states a collected revenue figure. Since 10 Dec it answers on the Claude API: a few seconds a question and about a cent each once warm; the free local model is one setting away."],
   ["Follow-ups with the sales manager", "Her 9 Dec answers are applied. Two details to confirm: the time window for the 5 attempts, and where warm ends and hot begins. She agreed to sort about 20 made-up leads."],
   ["Code-reference note", "Drafted for the program lead and platform owner: the checker's results, the sample estimate and the two repeated references to fix first."],
 ];
 const NEXT = [
-  ["The first task's next step", "After the app check and any reply from the sales manager: a scope sheet, a screen request, or doing it by hand in the app, depending on what the check says."],
+  ["After the scope sheet", "The first task done by hand once, then by the agent with a person reviewing every output."],
   ["Get one task through the first gate", "Done by the agent while a person reviews every output."],
   ["Lead stage and temperature", "The second capability to build, chosen by the sales manager on 18 Nov."],
   ["Reachable question pages", "Make sure admissions operations and the platform owner can open their question pages and answer there; neither has an answer yet."],
@@ -634,7 +634,6 @@ const NEXT = [
 const WAIT = [
   ["Sales manager", "Approve or send back the three proposed tasks sent on 13 Dec. The program lead approves after that."],
   ["Sales manager", "Any reply to the program lead's 4 Dec email if the first task isn't how her team would use it. The build waits for that."],
-  ["Program lead", "Add the first task to the sales candidate list, so the board can track it and the choose step can be ticked. After the 8 Dec email there are three possible routes: the research step filling the list, the accountable manager requesting it, or the change request filed on 7 Dec. Which one applies is the program lead's call. The research route ran on 13 Dec and added the three research proposals, not this task."],
   ["Program lead", "Act on the change request filed 9 Dec to correct out-of-date Open House and cohort details in three sales sources: the pinned facts (July dates and an older program name), the event link (the older name) and the knowledge base (\"enrollment for the current cohort is open now\")."],
   ["Program lead", "Act on two change requests filed 9 Dec: count a strategy call as missed after 15 minutes, and reject an outreach approval that expires unreviewed. The third, on the prospect search, was declined and is parked until around 19 Dec."],
   ["Program lead", "Whether the agent may use the app's paid list import for prospect discovery, and how much paid quota it may spend."],
@@ -663,6 +662,7 @@ const PHASES = [
 ];
 
 const LOG = [
+  ["2026-12-13", "Choosing the first task is finished: it is on the board's candidate list, added in the 12 Dec sync, and the app's own check says the app cannot do this yet. The scope sheet is next."],
   ["2026-12-13", "Sent the three proposed tasks from research to the sales manager for approval, the first step before the program lead: lead stage and temperature, the price check, and the abandoned-checkout list."],
   ["2026-12-13", "Found that the button filling the capability list from research did nothing: the program's editor extension was dropping the click. Fixed on one machine; an update could overwrite the fix."],
   ["2026-12-13", "Settled: cold is not the same as lost. A lead with no response is cold; it is considered lost only after 5 attempts."],

@@ -67,6 +67,14 @@ it bear on this record:
 None of this ticks a criterion today. Criterion 1 stays false because task one is still not on
 the list, and criterion 3 stays false because the front door has still not been run.
 
+**Update, 2026-12-13:** task one is now on the `sales` candidate list, titled *Next best action
+for one prospect*, with source `manager`. It appeared in the sync of 2026-12-12 at 6:41 PM CST,
+after change request `c9d51dac-3e0d-4991-929d-2822a576bac0` was approved on 2026-12-08. The
+record's source and the list's source agree, so criterion 1 is now ticked. Two things to read it
+with: the task was added **after** it was chosen, and the list holds five candidates (four
+`research`, one `manager`), not the four the step describes. The paragraphs below that say it is
+not on the list are the record as of 2026-12-08.
+
 ## Why this one before the four on the list
 
 The four listed candidates, plus the capability this story is filed under (**ICP prospect
@@ -100,9 +108,15 @@ intelligence and next best action) is the platform's call, not this record's.
 
 ## Front door
 
-**Answer: not run yet.** This is waiting on Victoria running *Check the app first* on
-`/admin/change-requests` with the task one text. The answer goes here, as one of `in_app`,
-`partly`, `api_only` or `not_built`, with the feature it matched.
+**Answer: `not_built`.** No feature matched. Victoria ran *Check the app first* on
+`/admin/change-requests` with the `sales` domain and the task one text on 2026-12-13 (CST). The
+screen said:
+
+> **The app cannot do this yet.** Nothing in this domain does this today, so this is a genuine
+> build request. The next step is the scope sheet: who acts on the output, what number it is
+> judged by, and what the app cannot do today.
+
+This is what the prediction below expected. Nothing was filed by running the check.
 
 ### The exact text to put in the box
 
@@ -188,4 +202,4 @@ answer is still whatever the screen says, and the prediction stands until Victor
 
 - Before anything is built, Ali asked Rose to reply if task one isn't how her team would use it.
   The scope sheet (step 0.2) waits for that window.
-- Following the ladder, nothing past this step starts until the front-door answer is recorded.
+- The front-door answer is recorded (`not_built`), so this step is complete and the scope sheet is next.

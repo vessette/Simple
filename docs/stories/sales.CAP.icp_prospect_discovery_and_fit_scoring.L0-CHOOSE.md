@@ -36,8 +36,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] One candidate was chosen from a list of four, and the record names which of the four sources it came from.
-- [ ] The choice is written down with one paragraph saying why this one before the other three.
-- [ ] The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.
+- [x] One candidate was chosen from a list of four, and the record names which of the four sources it came from.
+- [x] The choice is written down with one paragraph saying why this one before the other three.
+- [x] The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.
 
 When every box above is ticked, stop and show the demo.
