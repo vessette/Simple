@@ -82,8 +82,9 @@ It reads each lead's stage, temperature and activity, and **proposes** a tempera
 ### Roselen's lead rules (9 December)
 
 - **Cold:** "When it does not respond to emails, text, or calls." **Considered lost:** no response within 5 attempts.
+- **Cold is not the same as lost:** a lead is only lost after 5 attempts (13 December).
 - **Hot:** they "respond or consider to set up an appointment with an advisor", and are contacted within 2 to 3 days.
-- **Still to confirm:** the time window for the 5 attempts, whether cold and lost are the same, and where warm ends and hot begins.
+- **Still to confirm:** the time window for the 5 attempts, and where warm ends and hot begins.
 - Report the forecast as revenue.
 - Contact any lead.
 
