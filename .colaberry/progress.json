@@ -369,7 +369,7 @@
       "criteria": [
         {
           "text": "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "The choice is written down with one paragraph saying why this one before the other three.",
@@ -377,7 +377,7 @@
         },
         {
           "text": "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one.",
-          "passed": false
+          "passed": true
         }
       ],
       "files_touched": [
@@ -385,8 +385,8 @@
         "docs/discovery/08-icp-front-door-prep.md"
       ],
       "tests_added": [],
-      "notes": "Pick (owner ruling, 2026-12-04): task one, given one prospect return the single best next action and a one-sentence opening. Need from the manager (Roselen and Taiwo). Criterion 1 is false: the board list holds four research candidates (added 2026-12-01 6:41 PM CST) and task one is not among them, so it is not yet a pick from the list; change request c9d51dac-3e0d-4991-929d-2822a576bac0 to add it was filed 2026-12-07 9:46 AM CST and is submitted. Criterion 2: the why-this-one paragraph compares it with the four listed candidates. Criterion 3 still false: the front door has not been run. Worked out in advance on 2026-12-07 from answerFrontDoor() in the platform's productFeatureCatalog.ts at main 9c34be6ab, which is pure and literal: the task one text matches none of the four curated sales features, so the screen should answer not_built and route to write_a_scope_sheet. The same matcher reproduces the partly/apollo answer the screen gave for the ICP text on 2026-12-01. The exact text to paste is in 00-chosen.md; it stays false until Victoria runs it. Ali's email of 2026-12-08 9:38 AM CST sets out how the list gets filled: the capabilities the builder proposed in research fill it when RESEARCH-5 verifies (which is why all four current candidates are source research), a manager can request a capability for a builder, and approval runs manager first then Ali. Task one came from Roselen and Taiwo, so it is a manager-requested capability under that model; whether that route or change request c9d51dac supplies it is Ali's call. He also said to keep working the current step. Neither criterion moves on that email.",
-      "updated_at": "2026-12-08T16:18:29.000Z",
+      "notes": "All three criteria true as of 2026-12-13 CST. 1: 'Next best action for one prospect' is on the sales candidate list with source manager (sync of 2026-12-12 6:41 PM CST); it was added after it was chosen, and the list holds five candidates, not four. 2: why-this-one paragraph in 00-chosen.md. 3: Victoria ran Check the app first on 2026-12-13; the answer was not_built with no matched feature. Next is the scope sheet, step 0.2.",
+      "updated_at": "2026-12-14T05:10:00.000Z",
       "verification": {
         "state": "submitted",
         "criteria_passed": 1,
@@ -1683,7 +1683,9 @@
           "passed": true
         }
       ],
-      "files_touched": ["docs/discovery/04-manager-interview.md"],
+      "files_touched": [
+        "docs/discovery/04-manager-interview.md"
+      ],
       "tests_added": [],
       "notes": "Document: docs/discovery/04-manager-interview.md. Agenda only: nothing sent or scheduled by this project; the weekly check-in is a proposal. Roselen's question-page answers of 18 Nov and 9 Dec are recorded in the document; no meeting is recorded yet.",
       "updated_at": null,
@@ -1717,7 +1719,9 @@
           "passed": true
         }
       ],
-      "files_touched": ["docs/discovery/05-three-proposed-tasks.md"],
+      "files_touched": [
+        "docs/discovery/05-three-proposed-tasks.md"
+      ],
       "tests_added": [],
       "notes": "Document: docs/discovery/05-three-proposed-tasks.md. Three draft capabilities (lead temperature proposals, price-statement audit, abandoned-checkout list); all stay draft. Pass marks and which comes first wait on Roselyn (interview Q1, Q5). 2026-12-13: added the capabilities block SYNAPSE reads.",
       "updated_at": null,
