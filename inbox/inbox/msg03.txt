@@ -1,0 +1,10 @@
+From: Marcus Oyelaran <marcus.oyelaran@larkfield.example>
+To: hello@larkfield.example
+Date: Tuesday, December 1, 2026 7:04 AM
+Subject: Order portal is DOWN
+
+The customer order portal has been down since about 6:20 this morning. Everyone gets a blank page with "Service Unavailable". I've had four calls already, and two of those customers place their weekly orders before 9:00. The warehouse also can't pull today's pick lists, so nothing is shipping.
+
+I restarted my browser and tried from my phone, same thing. Who can look at this right now?
+
+Marcus

@@ -1,0 +1,11 @@
+From: Dale Hurtado <ap@brightmoor-dental.example>
+To: hello@larkfield.example
+Date: Monday, November 30, 2026 11:47 AM
+Subject: Question on invoice LF-20418
+
+Hi,
+
+Invoice LF-20418 shows 40 cartons of nitrile gloves, but our packing slip says 36. Could you check which is right and send a corrected invoice if needed? It isn't due until December 18, so no big rush.
+
+Dale Hurtado
+Accounts Payable, Brightmoor Dental Group

@@ -1,0 +1,14 @@
+From: Hollis Marchetti <hollis@quillstone-software.example>
+To: hello@larkfield.example
+Date: Friday, December 4, 2026 3:18 PM
+Subject: Your software renewal in January
+
+Hi,
+
+A friendly heads-up that your inventory software subscription renews on January 31. The price per user stays the same this year. If your number of users has changed, let me know by mid-January so the renewal invoice is right.
+
+I'm also glad to set up a short call to show you the new reporting screens, if that would help. No pressure either way.
+
+Best regards,
+Hollis Marchetti
+Quillstone Software

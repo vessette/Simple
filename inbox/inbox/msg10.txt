@@ -1,0 +1,10 @@
+From: Lucia Brandvold <lucia@tallgrass-payroll.example>
+To: hello@larkfield.example
+Date: Friday, December 4, 2026 8:50 AM
+Subject: Payroll file rejected - need fix by noon today
+
+Your payroll file for the December 4 run was rejected because 11 employee records are missing bank routing numbers. We need a corrected file by 12:00 noon today, or those 11 people will not be paid on time.
+
+Please have whoever handles payroll call me as soon as they see this.
+
+Lucia
