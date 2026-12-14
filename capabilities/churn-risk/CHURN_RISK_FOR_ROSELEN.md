@@ -75,4 +75,4 @@ The same file then turns the counts into the answer:
   - set the minimum population;
   - say whether the five preset reasons are the drivers you'd want to see.
 
-Code: [reasonQuality.js](reasonQuality.js) (the query and the measurement). Tests: [reasonQuality.test.js](reasonQuality.test.js), 6 tests, including "no risk figure is ever produced" and "renewals, duplicates and free seats are never counted as churn".
+Code: [reasonQuality.js](reasonQuality.js) (the query and the measurement). Tests: [reasonQuality.test.js](reasonQuality.test.js), 7 tests, including "no risk figure is ever produced" and "renewals, duplicates and free seats are never counted as churn".

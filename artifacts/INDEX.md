@@ -16,5 +16,6 @@ week by week. Each row links to the artifact in this repo.
 | — | legacy migration plan | [`legacy-migration-plan.md`](./week-00/legacy-migration-plan.md) | Own project | 19 KB |
 | Week 1 | Build Your First Claude Code Project — project-standards.md | [`project-standards.md`](./week-01/project-standards.md) | Sales, Enrollment & Subscriptions | 14 KB |
 | Week 2 | Implementation Task: Build Two More Skills — skill-invocation-scenarios.md | [`skill-invocation-scenarios.md`](./week-02/skill-invocation-scenarios.md) | Sales, Enrollment & Subscriptions | 6 KB |
+| Week 3 | Build Your First AI Workflow — workflow-plan.md | [`workflow-plan.md`](./week-03/workflow-plan.md) | Sales, Enrollment & Subscriptions | 3 KB |
 
-11 artifacts.
+12 artifacts.

@@ -1194,12 +1194,66 @@
     "disclosure": "A filed request grants nothing. Status is what a named human decided, and a pending row means nobody has decided yet.",
     "requests": [
       {
+        "id": "355f0ec4-6d28-481f-a63a-d731c7c1c11d",
+        "kind": "change",
+        "title": "Count a strategy call as missed 15 minutes after it starts, not 2 hours",
+        "status": "declined",
+        "requested_at": "2026-12-10T02:17:36.978Z",
+        "approved_at": "2026-12-11T03:37:10.444Z",
+        "declined_reason": "Good catch, and the 15-minute rule stands. The no-show timer lives in GHL, not enterprise.colaberry.ai, so this isn't a platform change. Kes owns GHL, and I've given it to him as a task due Dec 17: https://app.basecamp.com/3945211/buckets/24865175/todos/10597244979. Follow that one for progress."
+      },
+      {
+        "id": "502163fe-104f-4698-baec-70c4a9ed6b6a",
+        "kind": "change",
+        "title": "Prospect search should say the list import is off, not return an empty result",
+        "status": "approved",
+        "requested_at": "2026-12-14T06:39:49.546Z",
+        "approved_at": "2026-12-14T12:39:31.414Z",
+        "declined_reason": null
+      },
+      {
+        "id": "691700a8-4ab0-4d2e-947d-ec110d821650",
+        "kind": "change",
+        "title": "ApolloWeeklyEnrollmentAgent approves and enrolls prospects without a human",
+        "status": "submitted",
+        "requested_at": "2026-12-14T07:57:19.149Z",
+        "approved_at": null,
+        "declined_reason": null
+      },
+      {
+        "id": "6f942dff-6c35-4b46-bf57-5eeef15c5971",
+        "kind": "change",
+        "title": "Builder needs read access to Campaigns to do ICP prospect scoring by hand",
+        "status": "submitted",
+        "requested_at": "2026-12-14T07:54:32.991Z",
+        "approved_at": null,
+        "declined_reason": null
+      },
+      {
+        "id": "970c63e6-4927-4a6f-afb7-2dfb2048abe5",
+        "kind": "change",
+        "title": "An expired approval request for outreach should become rejected, not approved",
+        "status": "approved",
+        "requested_at": "2026-12-10T02:18:49.225Z",
+        "approved_at": "2026-12-11T03:55:08.630Z",
+        "declined_reason": null
+      },
+      {
+        "id": "9c962d48-c67a-4edf-8d79-f8ae5d24abbe",
+        "kind": "change",
+        "title": "Prospect search should say the list import is off, not return an empty result",
+        "status": "declined",
+        "requested_at": "2026-12-10T02:21:52.275Z",
+        "approved_at": "2026-12-12T12:49:00.171Z",
+        "declined_reason": "Victoria, thanks for flagging this. Before I can decide, please add: 1) Say exactly what you need, and from whom (for example: \"Ali: add X\"). 2) Say which step or task is blocked until this is fixed. Then reply here and I will look again the same day."
+      },
+      {
         "id": "c9d51dac-3e0d-4991-929d-2822a576bac0",
         "kind": "change",
         "title": "Add Ali's task one to the sales candidate list so the board can track it",
-        "status": "submitted",
+        "status": "approved",
         "requested_at": "2026-12-07T15:46:58.755Z",
-        "approved_at": null,
+        "approved_at": "2026-12-08T11:59:23.903Z",
         "declined_reason": null
       },
       {
@@ -1210,6 +1264,15 @@
         "requested_at": "2026-12-01T18:10:49.010Z",
         "approved_at": "2026-12-01T22:39:30.421Z",
         "declined_reason": "I sent an email with the details"
+      },
+      {
+        "id": "dee9e4c7-6466-4f52-869f-9f8a031c368c",
+        "kind": "change",
+        "title": "Sales sources give out-of-date Open House and cohort info; please correct them",
+        "status": "approved",
+        "requested_at": "2026-12-09T18:25:12.536Z",
+        "approved_at": "2026-12-14T02:40:25.714Z",
+        "declined_reason": null
       }
     ],
     "pending": 0
@@ -1219,10 +1282,10 @@
     "disclosure": "A criterion counts as passing when it is marked in `.colaberry/progress.json` in this repository. The verifier reads that file on every sync and records what it found. A story showing 0 of N is not a rejection: nothing has been claimed yet.",
     "summary": {
       "stories": 47,
-      "checked": 47,
-      "verified": 37,
-      "awaiting_criteria": 9,
-      "outstanding_criteria": 23
+      "checked": 46,
+      "verified": 39,
+      "awaiting_criteria": 8,
+      "outstanding_criteria": 18
     },
     "stories": [
       {
@@ -1261,7 +1324,9 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
         "commit_sha": "5d2367c5c6847fe21de97ff6db775b966be266f8"
       },
@@ -1357,37 +1422,25 @@
       {
         "story_id": "sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-CHOOSE",
         "title": "ICP prospect discovery and program-fit scoring · 0.1 · pick one from the list",
-        "status": "in_progress",
-        "verification_state": "submitted",
-        "verified": false,
-        "criteria_passed": 1,
+        "status": "complete",
+        "verification_state": "verified",
+        "verified": true,
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "reasons": [
-          "1 of 3 acceptance criteria are marked as passing. Outstanding: One candidate was chosen from a list of four, and the record names which of the four sources it came from.; The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
-        ],
-        "outstanding": [
-          "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
-          "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
-        ],
+        "reasons": [],
+        "outstanding": [],
         "commit_sha": "3c574bd47cc0a885c1dd17fba3cf2bb7b520da55"
       },
       {
         "story_id": "sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET",
         "title": "ICP prospect discovery and program-fit scoring · 0.2 · write the scope sheet",
-        "status": "in_progress",
-        "verification_state": "in_progress",
-        "verified": false,
-        "criteria_passed": 0,
-        "criteria_total": 3,
-        "reasons": [
-          "None of the 3 acceptance criteria are marked as passing yet.",
-          "No commit in the repo names sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET and changes a file. Commit your work with a `Story: sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET` trailer (or sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET in the subject line) and push."
-        ],
-        "outstanding": [
-          "The scope sheet names the person who will act on the output, by name rather than by role.",
-          "It states one threshold that decides whether the capability worked.",
-          "It names what the system already records that would produce that number, or says plainly that nothing does and that the measurement is part of the build."
-        ],
+        "status": "complete",
+        "verification_state": null,
+        "verified": true,
+        "criteria_passed": null,
+        "criteria_total": null,
+        "reasons": [],
+        "outstanding": [],
         "commit_sha": null
       },
       {
@@ -1614,9 +1667,11 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
-        "commit_sha": "2ebb6d2446559f5fbe68da11efbc4e472f9d85d5"
+        "commit_sha": "228847f6da614d72babf5e7caffa12af1651ce24"
       },
       {
         "story_id": "sales.CAP.quote_and_offer_packet_preparation",
@@ -1664,7 +1719,9 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
         "commit_sha": "3d355d557876a11d0b7a5e49cfd88cec3271e7ad"
       },
@@ -1774,7 +1831,9 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
         "commit_sha": "15a7bac317c735a0457a10a2c37dc2c5ea36525a"
       },
@@ -1861,11 +1920,9 @@
         "verified": true,
         "criteria_passed": 3,
         "criteria_total": 3,
-        "reasons": [
-          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
-        ],
+        "reasons": [],
         "outstanding": [],
-        "commit_sha": "256afdec743ef804d1dce125f143ebdfbd3eeb11"
+        "commit_sha": "353622805ab538f8b0910ba385a3ecd6293a077b"
       },
       {
         "story_id": "sales.RESEARCH-5-THREE-PROPOSED-TASKS",
@@ -1875,11 +1932,9 @@
         "verified": true,
         "criteria_passed": 3,
         "criteria_total": 3,
-        "reasons": [
-          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
-        ],
+        "reasons": [],
         "outstanding": [],
-        "commit_sha": "b9125be81abda33a705e2a7f7bde404b51ed5f7f"
+        "commit_sha": "3283665212c9ba68b4d3335a6825e8baa429f03c"
       },
       {
         "story_id": "sales.STORY-000",
@@ -1899,13 +1954,13 @@
   },
   "candidates": {
     "known": true,
-    "reason": "4 candidates across 1 domain you own.",
+    "reason": "5 candidates across 1 domain you own.",
     "scoped_to_domains": [
       "sales"
     ],
     "summary": {
-      "candidates": 4,
-      "yours_to_move": 4,
+      "candidates": 5,
+      "yours_to_move": 5,
       "waiting_on_the_owner": 0,
       "finished": 0,
       "cleared_the_gate": 0
@@ -1961,6 +2016,19 @@
         "action": "Run \"Strategy-call no-show detection and recovery queue\" past the front door and record what the app already does about it, in artifacts/capability/strategy-call-no-show-detection-and-recovery-queue/00-chosen.md.",
         "blocked_reason": null,
         "artifact_path": "artifacts/capability/strategy-call-no-show-detection-and-recovery-queue/00-chosen.md",
+        "proven_by_hand_at": null
+      },
+      {
+        "id": "3940d0b0-adee-4d5b-a770-cc874df58fbb",
+        "domain_key": "sales",
+        "title": "Next best action for one prospect",
+        "source": "manager",
+        "product_state": "unchecked",
+        "stage": "proposed",
+        "turn": "builder",
+        "action": "Run \"Next best action for one prospect\" past the front door and record what the app already does about it, in artifacts/capability/next-best-action-for-one-prospect/00-chosen.md.",
+        "blocked_reason": null,
+        "artifact_path": "artifacts/capability/next-best-action-for-one-prospect/00-chosen.md",
         "proven_by_hand_at": null
       }
     ]

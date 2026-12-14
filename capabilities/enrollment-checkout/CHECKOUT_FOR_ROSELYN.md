@@ -14,7 +14,7 @@
 - **Explains the checkout steps** and what each payment state means: pending, pending invoice, paid, failed.
 - **Checks the price list before using it.** If the list doesn't add up (for example, $149 a month not coming to $1,788 a year), Vick refuses it instead of quoting from it.
 
-Code: [`checkoutExplainer.js`](checkoutExplainer.js), with 10 tests in [`checkoutExplainer.test.js`](checkoutExplainer.test.js). Prices come from [`fixtures/plans.json`](fixtures/plans.json), a copy of PLANS taken at platform commit `109820a`.
+Code: [`checkoutExplainer.js`](checkoutExplainer.js), with 11 tests in [`checkoutExplainer.test.js`](checkoutExplainer.test.js). Prices come from [`fixtures/plans.json`](fixtures/plans.json), a copy of PLANS taken at platform commit `109820a`.
 
 ## What I found in the platform
 
