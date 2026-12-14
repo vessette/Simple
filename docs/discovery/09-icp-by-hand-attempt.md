@@ -32,8 +32,11 @@ records with no confirmation step.
 **The by-hand run cannot be done in the app from the logins of the people who would do it.**
 
 - Victoria (builder): no `campaigns` section.
-- Roselen (accountable manager): no admin login at all (capability record, blocker
-  `manager_has_no_admin_login`).
+- Roselen (accountable manager): holds the management role `revenue`, whose sections are
+  `dashboard`, `revenue` and `leads` (`mgmtRoles.ts:166`), with no `campaigns`. The capability
+  record's blocker `manager_has_no_admin_login` is wrong: Ali said on 2026-11-10 that she has an
+  admin login and now the `agents` grant too (`05-three-proposed-tasks.md`). Corrected
+  2026-12-14; the first version of this note repeated the blocker.
 - Taiwo (admissions ops): no `campaigns` section
   (`frontend/src/pages/admin/admissionsOps/AdmissionsOpsLayout.tsx:15`).
 
