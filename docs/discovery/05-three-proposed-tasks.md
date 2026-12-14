@@ -227,3 +227,17 @@ It produces the list of people who started a checkout and didn't pay, excluding 
 | `services/agentDomain/agentDomainRegistry.ts:82-84`, `:188-189` | Roselen can't reach the approval surface |
 | `docs/training-program-2026-q3/launch-briefs/18-roselen-sales.md:69-70` | Pricing and discount approvals sat with Ali |
 | `docs/discovery/01-system-classes.md`, `03-role-and-da-transition.md`, `04-manager-interview.md` | The removed 4500 constant; Roselen's steps; the pass-mark question |
+
+---
+
+## Capability list for SYNAPSE
+
+The three tasks above, in the form the platform reads to fill the capability list.
+
+```capabilities
+[
+  {"capability_id": "sales.pipeline_stage_and_lead_temperature_stewardship", "why": "Roselen's first step is sorting leads warm or cold, and old leads are being lost. Vick only proposes; a person sets every stage and temperature."},
+  {"capability_id": "sales.price_statement_consistency_audit", "why": "Roselen reports agents quoting an old Data Analytics price, and the copies of the price disagree. Vick only reports mismatches; a person fixes them."},
+  {"capability_id": "sales.abandoned_checkout_identification", "why": "Enrolled means paid, so people who started a checkout and did not pay are the leads closest to enrolling. Vick only lists them; Roselen approves each contact and a person makes it."}
+]
+```
