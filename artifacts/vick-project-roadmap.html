@@ -617,13 +617,13 @@ const RACI = [
 ];
 
 const NOW = [
-  ["First task: scope sheet", "Given one prospect, the single best next action and a one-sentence opening line. The app's own check on 13 Dec found the app cannot do this yet, so choosing is finished and the scope sheet is next: who acts on the output, what number it is judged by, and what the app cannot do today. It waits for any reply from the sales manager to the program lead's 4 Dec email."],
+  ["First task: confirm the pass mark", "The scope sheet was written on 13 Dec. The sales manager reads each suggestion and decides whether to use it. Proposed pass mark: she would use both the action and the opening line as written for at least 16 of 20 prospects. The platform records none of this, so recording her yes or no is part of the build."],
   ["Demo Vick", "A working local demo for the sales manager role, on invented data only. Since 3 Dec it runs only in an isolated sandbox with its own database, and answers from 54 approved notes. Since 12 Dec it runs 19 capabilities: 17 on invented leads, prospects, members, classes, enrolments, outreach sequences, payment records and payment notices, each with at least 100 invented records behind it, and 2 on saved scans of the platform's code. 18 run their drafted code; the duplicate payment notice watch has none yet, so it works from the capability's public replay surface. The Open House and cohort dates are the one real thing in it, read from the platform's public pages. It can't send anything or change a record, and it never states a collected revenue figure. Since 10 Dec it answers on the Claude API: a few seconds a question and about a cent each once warm; the free local model is one setting away."],
   ["Follow-ups with the sales manager", "Her 9 Dec answers are applied. Two details to confirm: the time window for the 5 attempts, and where warm ends and hot begins. She agreed to sort about 20 made-up leads."],
   ["Code-reference note", "Drafted for the program lead and platform owner: the checker's results, the sample estimate and the two repeated references to fix first."],
 ];
 const NEXT = [
-  ["After the scope sheet", "The first task done by hand once, then by the agent with a person reviewing every output."],
+  ["First task by hand", "Done by hand once, then by the agent with a person reviewing every output."],
   ["Get one task through the first gate", "Done by the agent while a person reviews every output."],
   ["Lead stage and temperature", "The second capability to build, chosen by the sales manager on 18 Nov."],
   ["Reachable question pages", "Make sure admissions operations and the platform owner can open their question pages and answer there; neither has an answer yet."],
@@ -633,6 +633,7 @@ const NEXT = [
 ];
 const WAIT = [
   ["Sales manager", "Approve or send back the three proposed tasks sent on 13 Dec. The program lead approves after that."],
+  ["Sales manager", "Confirm or change the first task's proposed pass mark of 16 of 20 prospects."],
   ["Sales manager", "Any reply to the program lead's 4 Dec email if the first task isn't how her team would use it. The build waits for that."],
   ["Program lead", "Act on the change request filed 9 Dec to correct out-of-date Open House and cohort details in three sales sources: the pinned facts (July dates and an older program name), the event link (the older name) and the knowledge base (\"enrollment for the current cohort is open now\")."],
   ["Program lead", "Act on two change requests filed 9 Dec: count a strategy call as missed after 15 minutes, and reject an outreach approval that expires unreviewed. The third, on the prospect search, was declined and is parked until around 19 Dec."],
@@ -662,6 +663,7 @@ const PHASES = [
 ];
 
 const LOG = [
+  ["2026-12-13", "Wrote the scope sheet for the first task: who acts on the output, a proposed pass mark, and that nothing records it today."],
   ["2026-12-13", "Choosing the first task is finished: it is on the board's candidate list, added in the 12 Dec sync, and the app's own check says the app cannot do this yet. The scope sheet is next."],
   ["2026-12-13", "Sent the three proposed tasks from research to the sales manager for approval, the first step before the program lead: lead stage and temperature, the price check, and the abandoned-checkout list."],
   ["2026-12-13", "Found that the button filling the capability list from research did nothing: the program's editor extension was dropping the click. Fixed on one machine; an update could overwrite the fix."],
