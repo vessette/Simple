@@ -94,6 +94,22 @@ Found while answering:
 - With Apollo off and that agent taking everything scoring 50 or more, the pending queue may be
   empty or old.
 
+## Ali's decision on request 2 (2026-12-14)
+
+**Declined: this is intended.** Ali's ruling, recorded from the request's card (ball with nobody):
+the `ApolloWeeklyEnrollmentAgent` automatic approval is deliberate. The scheduler runs it as daily
+cold lead enrolment at 20 a day, and the code marks it as a `system-auto` approval on purpose.
+The 20-a-day automatic enrolment is the designed cold-outbound throughput, so nothing needs to
+change. He also noted the direct Apollo import path with no recommendation row as a good catch.
+
+What this means for the build:
+
+- **No later step may assume a person approved each recommendation.** Anything that does is the
+  thing to flag. This is now on the capability map entry for prospect discovery and fit scoring,
+  whose ceiling reasoning used to lean on "the approval step is the control".
+- Gap 1 in `08-icp-front-door-prep.md` is answered: the bypass is the design, not a defect.
+- Finding F21 on the roadmap is closed with this decision.
+
 ## What happens next
 
 - Wait for a decision on request 1. With read access, run the five-prospect comparison and write
