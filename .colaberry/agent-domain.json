@@ -1203,6 +1203,15 @@
         "declined_reason": "Good catch, and the 15-minute rule stands. The no-show timer lives in GHL, not enterprise.colaberry.ai, so this isn't a platform change. Kes owns GHL, and I've given it to him as a task due Dec 17: https://app.basecamp.com/3945211/buckets/24865175/todos/10597244979. Follow that one for progress."
       },
       {
+        "id": "502163fe-104f-4698-baec-70c4a9ed6b6a",
+        "kind": "change",
+        "title": "Prospect search should say the list import is off, not return an empty result",
+        "status": "submitted",
+        "requested_at": "2026-12-14T06:39:49.546Z",
+        "approved_at": null,
+        "declined_reason": null
+      },
+      {
         "id": "970c63e6-4927-4a6f-afb7-2dfb2048abe5",
         "kind": "change",
         "title": "An expired approval request for outreach should become rejected, not approved",
@@ -1242,9 +1251,9 @@
         "id": "dee9e4c7-6466-4f52-869f-9f8a031c368c",
         "kind": "change",
         "title": "Sales sources give out-of-date Open House and cohort info; please correct them",
-        "status": "submitted",
+        "status": "approved",
         "requested_at": "2026-12-09T18:25:12.536Z",
-        "approved_at": null,
+        "approved_at": "2026-12-14T02:40:25.714Z",
         "declined_reason": null
       }
     ],
@@ -1255,10 +1264,10 @@
     "disclosure": "A criterion counts as passing when it is marked in `.colaberry/progress.json` in this repository. The verifier reads that file on every sync and records what it found. A story showing 0 of N is not a rejection: nothing has been claimed yet.",
     "summary": {
       "stories": 47,
-      "checked": 47,
-      "verified": 37,
-      "awaiting_criteria": 9,
-      "outstanding_criteria": 23
+      "checked": 46,
+      "verified": 39,
+      "awaiting_criteria": 8,
+      "outstanding_criteria": 18
     },
     "stories": [
       {
@@ -1395,37 +1404,25 @@
       {
         "story_id": "sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-CHOOSE",
         "title": "ICP prospect discovery and program-fit scoring · 0.1 · pick one from the list",
-        "status": "in_progress",
-        "verification_state": "submitted",
-        "verified": false,
-        "criteria_passed": 1,
+        "status": "complete",
+        "verification_state": "verified",
+        "verified": true,
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "reasons": [
-          "1 of 3 acceptance criteria are marked as passing. Outstanding: One candidate was chosen from a list of four, and the record names which of the four sources it came from.; The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
-        ],
-        "outstanding": [
-          "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
-          "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
-        ],
+        "reasons": [],
+        "outstanding": [],
         "commit_sha": "3c574bd47cc0a885c1dd17fba3cf2bb7b520da55"
       },
       {
         "story_id": "sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET",
         "title": "ICP prospect discovery and program-fit scoring · 0.2 · write the scope sheet",
-        "status": "in_progress",
-        "verification_state": "in_progress",
-        "verified": false,
-        "criteria_passed": 0,
-        "criteria_total": 3,
-        "reasons": [
-          "None of the 3 acceptance criteria are marked as passing yet.",
-          "No commit in the repo names sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET and changes a file. Commit your work with a `Story: sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET` trailer (or sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET in the subject line) and push."
-        ],
-        "outstanding": [
-          "The scope sheet names the person who will act on the output, by name rather than by role.",
-          "It states one threshold that decides whether the capability worked.",
-          "It names what the system already records that would produce that number, or says plainly that nothing does and that the measurement is part of the build."
-        ],
+        "status": "complete",
+        "verification_state": null,
+        "verified": true,
+        "criteria_passed": null,
+        "criteria_total": null,
+        "reasons": [],
+        "outstanding": [],
         "commit_sha": null
       },
       {
@@ -1704,7 +1701,9 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
         "commit_sha": "3d355d557876a11d0b7a5e49cfd88cec3271e7ad"
       },
@@ -1814,7 +1813,9 @@
         "verified": true,
         "criteria_passed": 1,
         "criteria_total": 1,
-        "reasons": [],
+        "reasons": [
+          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
+        ],
         "outstanding": [],
         "commit_sha": "15a7bac317c735a0457a10a2c37dc2c5ea36525a"
       },
@@ -1901,11 +1902,9 @@
         "verified": true,
         "criteria_passed": 3,
         "criteria_total": 3,
-        "reasons": [
-          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
-        ],
+        "reasons": [],
         "outstanding": [],
-        "commit_sha": "256afdec743ef804d1dce125f143ebdfbd3eeb11"
+        "commit_sha": "353622805ab538f8b0910ba385a3ecd6293a077b"
       },
       {
         "story_id": "sales.RESEARCH-5-THREE-PROPOSED-TASKS",
@@ -1915,11 +1914,9 @@
         "verified": true,
         "criteria_passed": 3,
         "criteria_total": 3,
-        "reasons": [
-          "Verified, and it stays verified — the current read of your repo no longer shows it complete. Verification is recorded here on the platform, not in your repo, so nothing you do to the repo can take it away."
-        ],
+        "reasons": [],
         "outstanding": [],
-        "commit_sha": "b9125be81abda33a705e2a7f7bde404b51ed5f7f"
+        "commit_sha": "3283665212c9ba68b4d3335a6825e8baa429f03c"
       },
       {
         "story_id": "sales.STORY-000",

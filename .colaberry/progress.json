@@ -3,13 +3,13 @@
   "project": "Sales, Enrollment & Subscriptions",
   "totals": {
     "stories_total": 47,
-    "stories_verified": 37,
-    "stories_submitted": 1,
-    "stories_in_progress": 9,
+    "stories_verified": 39,
+    "stories_submitted": 0,
+    "stories_in_progress": 8,
     "stories_not_started": 0,
     "criteria_total": 78,
-    "criteria_passed": 55,
-    "points_awarded": 745
+    "criteria_passed": 57,
+    "points_awarded": 779
   },
   "stories": [
     {
@@ -388,18 +388,15 @@
       "notes": "All three criteria true as of 2026-12-13 CST. 1: 'Next best action for one prospect' is on the sales candidate list with source manager (sync of 2026-12-12 6:41 PM CST); it was added after it was chosen, and the list holds five candidates, not four. 2: why-this-one paragraph in 00-chosen.md. 3: Victoria ran Check the app first on 2026-12-13; the answer was not_built with no matched feature. Next is the scope sheet, step 0.2.",
       "updated_at": "2026-12-14T05:10:00.000Z",
       "verification": {
-        "state": "submitted",
-        "criteria_passed": 1,
+        "state": "verified",
+        "criteria_passed": 3,
         "criteria_total": 3,
-        "verified_at": null,
+        "verified_at": "2026-12-14T05:10:11.905Z",
         "commit_sha": "3c574bd47cc0a885c1dd17fba3cf2bb7b520da55",
         "commit_url": "https://github.com/vessette/Simple/commit/3c574bd47cc0a885c1dd17fba3cf2bb7b520da55",
         "commit_at": "2026-12-01T17:42:24Z",
-        "points_awarded": null,
-        "outstanding": [
-          "One candidate was chosen from a list of four, and the record names which of the four sources it came from.",
-          "The candidate was run past the product front door and the answer is recorded as one of in_app, partly, api_only or not_built, with the feature it matched when it matched one."
-        ]
+        "points_awarded": 17,
+        "outstanding": []
       }
     },
     {
@@ -427,19 +424,15 @@
       "notes": "Scope sheet written 2026-12-13 (CST) for 'next best action and opening line for one prospect'. Acts on it: Roselen Flores. Threshold: she would use both the action and the line as written for at least 16 of 20 prospects; proposed by the builder, not yet confirmed by Roselen. Nothing records it today, so recording her yes or no is part of the build.",
       "updated_at": "2026-12-14T05:30:00.000Z",
       "verification": {
-        "state": "in_progress",
+        "state": "verified",
         "criteria_passed": 0,
         "criteria_total": 3,
-        "verified_at": null,
-        "commit_sha": null,
-        "commit_url": null,
+        "verified_at": "2026-12-14T05:24:56.215Z",
+        "commit_sha": "35b1b30c0dce3632c61a75c02288b7c1ca8e56be",
+        "commit_url": "https://github.com/vessette/Simple/commit/35b1b30c0dce3632c61a75c02288b7c1ca8e56be",
         "commit_at": null,
-        "points_awarded": null,
-        "outstanding": [
-          "The scope sheet names the person who will act on the output, by name rather than by role.",
-          "It states one threshold that decides whether the capability worked.",
-          "It names what the system already records that would produce that number, or says plainly that nothing does and that the measurement is part of the build."
-        ]
+        "points_awarded": 17,
+        "outstanding": []
       }
     },
     {
@@ -1488,7 +1481,7 @@
         "verified_at": "2026-11-16T21:04:38.633Z",
         "commit_sha": "15a7bac317c735a0457a10a2c37dc2c5ea36525a",
         "commit_url": "https://github.com/vessette/Simple/commit/15a7bac317c735a0457a10a2c37dc2c5ea36525a",
-        "commit_at": "2026-11-16T20:36:27Z",
+        "commit_at": "2026-11-16T21:01:21Z",
         "points_awarded": 19,
         "outstanding": []
       }
@@ -1698,7 +1691,7 @@
         "verified_at": "2026-11-10T18:39:18.084Z",
         "commit_sha": "256afdec743ef804d1dce125f143ebdfbd3eeb11",
         "commit_url": "https://github.com/vessette/Simple/commit/256afdec743ef804d1dce125f143ebdfbd3eeb11",
-        "commit_at": "2026-11-10T21:50:46Z",
+        "commit_at": "2026-12-14T03:18:17Z",
         "points_awarded": 21,
         "outstanding": []
       }
@@ -1734,7 +1727,7 @@
         "verified_at": "2026-11-10T18:43:57.622Z",
         "commit_sha": "b9125be81abda33a705e2a7f7bde404b51ed5f7f",
         "commit_url": "https://github.com/vessette/Simple/commit/b9125be81abda33a705e2a7f7bde404b51ed5f7f",
-        "commit_at": "2026-11-10T18:43:44Z",
+        "commit_at": "2026-12-14T03:14:54Z",
         "points_awarded": 21,
         "outstanding": []
       }
