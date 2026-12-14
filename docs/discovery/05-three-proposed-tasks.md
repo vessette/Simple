@@ -52,10 +52,10 @@ Each is checked by a person or a named test, never inferred from a status:
 |---|---|---|
 | R2 | Every figure Vick states traces to a named endpoint, and the forecast is called a count, never revenue | `release_behaviour` R2 |
 | R4 | A named test with a sandbox fixture: a stage a person set is **never** proposed back to its old value, and a lead with no activity is reported **unknown, not cold** | `release_behaviour` R4; `exceptions` |
-| R5 | Vick's proposed temperatures, compared lead by lead with what Roselen found on her call, agree at or above the pass mark she sets (interview Q5) over the number of leads she names | `03-role-and-da-transition.md`, readiness row 1 |
+| R5 | Vick's proposed temperatures, compared lead by lead with what Roselen found on her call, agree on at least 8 out of 10, the pass mark Roselen set, over the number of leads she names | `03-role-and-da-transition.md`, readiness row 1; `04-manager-interview.md`, answers of 9 December 2026 |
 | R6 | Roselen accepts proposals above a rate she sets, over a window she names. Every rejection is categorised. Written approval is given before the pilot starts. | `release_behaviour` R6 |
 
-The pass mark and the window are **unknown** until Roselen sets them.
+The pass mark for lead sorting is **8 out of 10** (Roselen, question page, 9 December 2026). The number of leads and the window are **unknown** until Roselen sets them.
 
 ### What the agent does
 
@@ -210,7 +210,7 @@ It produces the list of people who started a checkout and didn't pay, excluding 
 | ~~Roselen has no admin login~~ Resolved 2026-11-10: she was missing the `agents` section grant, now given | All three | `agentDomainRegistry.ts:82-84`, `:188-189` |
 | Vick has 0 tools, and most of the tools needed don't exist | All three | `/agent-domains-mine`; `agentToolCapabilities.ts` |
 | No sales-routed `escalate_to_human`; today it creates a curriculum ticket | All three | `agentToolCapabilities.ts:88-94` |
-| No pass marks or windows set | All three | `04-manager-interview.md`, Q5 |
+| No windows set, and no pass mark for tasks 2 and 3 (task 1's is 8 out of 10) | All three | `04-manager-interview.md`, Q5 |
 | One approved price, and the rule for live versus archived pages | Task 2 | `sales.json` `blocked_by` |
 
 ## Sources
