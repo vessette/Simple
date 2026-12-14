@@ -64,6 +64,36 @@ Before filing, the form's **Check the app first** matched request 2 to the Apoll
 (`partly`), the same match as on 1 December. That answer does not apply: request 2 is a report
 about existing behaviour, not something the agent should be able to do.
 
+## Ali's questions on request 1, and the answers (2026-12-14)
+
+The request's brief scored 83 of 100 ("Ready to decide"); its one gap was evidence, 0 of 10.
+Ali asked three things on Basecamp. Victoria answered there, around 9:45 AM CST:
+
+1. **Which campaign.** Not known from the builder's side. The Red Carpet Pilot campaigns are
+   created as drafts with no ICP profile (`upsertCampaignChapters.ts`), so they are unlikely.
+   Discovery reads only campaigns that are active, autonomous and carry an ICP profile
+   (`apolloLeadIntelligenceAgent.ts:27-33`). Ali was given a read-only query over `campaigns`,
+   `icp_profiles` and `lead_recommendations` to find them. If none qualifies, that is the result.
+2. **Read-only.** A hard requirement. The Campaigns section has no read-only mode, so the ask is
+   an export instead: status, title, company, industry, employee count, fit score, probability,
+   expected revenue, reasoning, and whether `reviewed_by` is set; up to 20 pending rows plus some
+   approved and rejected; the ICP profile's industries and conversion rate; and the average deal
+   value. No names or contact details.
+3. **Roselen and Taiwo.** Left out; they can file their own.
+
+Found while answering:
+
+- **The company technology list is not stored** on a recommendation (`lead_data` holds name,
+  email, title, company, industry, employee count, LinkedIn, phone and Apollo id only). The 15
+  points it is worth can't be checked by anyone after the fact.
+- **An agent approval leaves `reviewed_by` empty** (`bulkApproveRecommendations(ids, null)`,
+  `apolloLeadIntelligenceAgent.ts:242`), so the export also shows how many approvals no person
+  made. That is evidence for request 2.
+- **The weekday enrolment agent picks any active `cold_outbound` campaign**, not an autonomous
+  one (`apolloLeadIntelligenceAgent.ts:106-109`).
+- With Apollo off and that agent taking everything scoring 50 or more, the pending queue may be
+  empty or old.
+
 ## What happens next
 
 - Wait for a decision on request 1. With read access, run the five-prospect comparison and write
