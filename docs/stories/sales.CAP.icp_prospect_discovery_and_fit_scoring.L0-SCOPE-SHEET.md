@@ -38,8 +38,8 @@ the same criteria out of `.colaberry/progress.json`, which Claude Code keeps in
 step (see the managed block in CLAUDE.md). Ticking something you have not
 actually met only misleads you.
 
-- [ ] The scope sheet names the person who will act on the output, by name rather than by role.
-- [ ] It states one threshold that decides whether the capability worked.
-- [ ] It names what the system already records that would produce that number, or says plainly that nothing does and that the measurement is part of the build.
+- [x] The scope sheet names the person who will act on the output, by name rather than by role.
+- [x] It states one threshold that decides whether the capability worked.
+- [x] It names what the system already records that would produce that number, or says plainly that nothing does and that the measurement is part of the build.
 
 When every box above is ticked, stop and show the demo.

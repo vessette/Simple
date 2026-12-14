@@ -409,21 +409,23 @@
       "criteria": [
         {
           "text": "The scope sheet names the person who will act on the output, by name rather than by role.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "It states one threshold that decides whether the capability worked.",
-          "passed": false
+          "passed": true
         },
         {
           "text": "It names what the system already records that would produce that number, or says plainly that nothing does and that the measurement is part of the build.",
-          "passed": false
+          "passed": true
         }
       ],
-      "files_touched": [],
+      "files_touched": [
+        "artifacts/capability/next-best-action-for-one-prospect/01-scope-sheet.md"
+      ],
       "tests_added": [],
-      "notes": null,
-      "updated_at": null,
+      "notes": "Scope sheet written 2026-12-13 (CST) for 'next best action and opening line for one prospect'. Acts on it: Roselen Flores. Threshold: she would use both the action and the line as written for at least 16 of 20 prospects; proposed by the builder, not yet confirmed by Roselen. Nothing records it today, so recording her yes or no is part of the build.",
+      "updated_at": "2026-12-14T05:30:00.000Z",
       "verification": {
         "state": "in_progress",
         "criteria_passed": 0,
