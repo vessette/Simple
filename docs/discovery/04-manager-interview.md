@@ -149,7 +149,7 @@ Ask only whether she wants the login. Granting it is Ali's decision.
 
 **Q3 (human forever):** "Enrollment walkthrough, any support issues, anything payment related." (18 Nov.) Clarified 9 Dec: it means payment **actions** only (no charges, refunds, cancellations or free seats). "He can answer payment related questions", so Vick may answer from payment records and these capabilities are not capped at a person looking things up.
 
-**Q4 (cold-lead rule):** "When it does not respond to emails, text, or calls. It's considered lost if they haven't responded within 5 attempts." (9 Dec.) *To confirm: the time window for the 5 attempts, and whether cold and lost are the same state.*
+**Q4 (cold-lead rule):** "When it does not respond to emails, text, or calls. It's considered lost if they haven't responded within 5 attempts." (9 Dec.) Clarified by Victoria, 13 Dec: cold is not the same as lost; a lead is only lost after 5 attempts. *To confirm: the time window for the 5 attempts.*
 
 **Q5 (pass mark for lead sorting):** **8 out of 10** (9 Dec): Vick's warm/cold call must match hers 8 times in 10 before it moves up a step. Her 18 Nov answer, "A maximum of two call attempts in day per lead.", stays recorded as a contact limit, separate from the pass mark.
 
