@@ -1206,8 +1206,26 @@
         "id": "502163fe-104f-4698-baec-70c4a9ed6b6a",
         "kind": "change",
         "title": "Prospect search should say the list import is off, not return an empty result",
-        "status": "submitted",
+        "status": "approved",
         "requested_at": "2026-12-14T06:39:49.546Z",
+        "approved_at": "2026-12-14T12:39:31.414Z",
+        "declined_reason": null
+      },
+      {
+        "id": "691700a8-4ab0-4d2e-947d-ec110d821650",
+        "kind": "change",
+        "title": "ApolloWeeklyEnrollmentAgent approves and enrolls prospects without a human",
+        "status": "submitted",
+        "requested_at": "2026-12-14T07:57:19.149Z",
+        "approved_at": null,
+        "declined_reason": null
+      },
+      {
+        "id": "6f942dff-6c35-4b46-bf57-5eeef15c5971",
+        "kind": "change",
+        "title": "Builder needs read access to Campaigns to do ICP prospect scoring by hand",
+        "status": "submitted",
+        "requested_at": "2026-12-14T07:54:32.991Z",
         "approved_at": null,
         "declined_reason": null
       },
