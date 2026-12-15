@@ -421,11 +421,8 @@ Claude may assume:
 - Git is present
 - CI runs automated tests where they exist (manual testing is the current default for most surfaces)
 - Production VPS access over SSH is available to the operator. **This repository is public: the host address, SSH account, and stack directory are deliberately NOT recorded here.** Read them from the operator's private ops notes or the deployment vault, never from a tracked file.
-- **Deploy procedure: use `scripts/deploy-prod.sh` from the stack directory on the production host.** It takes an exclusive lock, refuses a dirty tree, confirms `HEAD` matches `origin/main`, runs the build unpiped so the real exit code survives, and then **verifies the containers are actually running**. Since 2026-09-16 it also waits for any raw `compose up` started outside it, waits for the backend to answer on 3001, and, given `EXPECT_MARKER=<string> EXPECT_IN=<svc:path>`, fails unless that marker is in the running container; `DEPLOY_MODE=registry` pulls the CI-built image once it exists, and `DRY_RUN=1` rehearses every guard without touching Docker.
+- **Deploy with `scripts/deploy-prod.sh` on the production host, never a raw `docker compose ... up --build`** (a hook refuses it), then verify through the real hostname. The steps and options are in `/deploy-prod`.
 
-  Do not run `docker compose ... up -d --build` directly. Multiple Claude sessions deploy to this box concurrently: on 2026-08-28 two deploys raced, one exited 1 on a container-naming collision, and `accelerator-backend` sat in `created` state for about four minutes while the site kept returning 200 - nginx serves the static frontend without the backend, so the outage was invisible from outside. Checking for a running deploy first does not help; a check is a snapshot and the other deploy can start immediately after it. That was the sixth collision in a single session.
-
-  After any deploy, verify through the **real hostname**. `localhost` does not match `server_name` and falls through to a default block that 404s `/api`, which reads as a broken proxy when nothing is wrong.
 
 Claude must NOT assume:
 - Moltbot exists
