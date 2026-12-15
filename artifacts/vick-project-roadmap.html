@@ -214,6 +214,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute
       <li><a href="#risks">Risk register</a></li>
       <li><a href="#people">Stakeholders</a></li>
       <li><a href="#success">Success criteria</a></li>
+      <li><a href="#future">After the build</a></li>
       <li><a href="#log">Change log</a></li>
     </ol>
   </nav>
@@ -448,8 +449,20 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; color: var(--mute
       </div>
     </section>
 
+    <section id="future">
+      <div class="sec-head"><p class="eyebrow">14</p><h2>After the build: possible future changes</h2><p class="muted">Gaps noticed during the build that could be closed after Demo Day. None of them is planned or promised.</p></div>
+      <div class="cols">
+        <div class="card"><h3>Enrolment prediction, but no retrodiction</h3>
+          <p>The agent predicts how many more people will enrol, from conversion rates the platform assumes for each stage, and shows the people already enrolled beside that figure. It cannot look back and check those rates against what actually happened, because the data has no history of which stage each lead was at and whether they went on to enrol. A possible change: record that history, measure the real rates, and test the forecast against the outcomes.</p>
+        </div>
+        <div class="card"><h3>Repeated payment notices can't be spotted afterwards</h3>
+          <p>The payment provider can send the same payment notice twice. The platform keeps no record of the notices it has handled: each payment path guards itself against acting twice, but a guard writes nothing down, whether it stops a repeat or misses one. So nobody can check afterwards whether repeats have happened, and the agent's repeat watch runs on an invented log that stands in for that record. A possible change: a record of every payment notice, written before the platform acts on it, with each notice id unique so a second copy is refused. It is a database change for the program lead to approve and the platform owner to build. A read-only search of the server logs could show first whether repeats have happened.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="log">
-      <div class="sec-head"><p class="eyebrow">14</p><h2>Change log</h2></div>
+      <div class="sec-head"><p class="eyebrow">15</p><h2>Change log</h2></div>
       <div class="box scroll"><table>
         <thead><tr><th>Date</th><th>Change</th></tr></thead>
         <tbody id="log-rows"></tbody>
@@ -673,6 +686,8 @@ const PHASES = [
 ];
 
 const LOG = [
+  ["2026-12-14", "Added to After the build: the platform keeps no record of the payment notices it has handled, so repeated notices can't be spotted afterwards."],
+  ["2026-12-14", "New section, After the build: possible future changes. First note: the agent predicts enrolments but cannot yet check its assumed rates against real outcomes."],
   ["2026-12-14", "Cut the coding assistant's project instructions from 902 lines to 423. Step-by-step procedures became skills that load only when needed, and seven automatic checks now enforce the most important rules, such as committing only your own files and ending every reply with a status brief. All 48 tests of those checks pass. Merged."],
   ["2026-12-14", "The program lead confirmed both editor problems and agreed to return the three proposed tasks and decide them at the manager step. Checked the newer editor build he named before updating: the download still served 1.73.4, without the button fix, so held off and told him."],
   ["2026-12-14", "Reported two editor problems to the program lead: dropped button clicks on the capability list, and finished requests that keep saying \"Being built\". Asked him to send the three proposed tasks back, since the sales manager isn't using the editor yet, and to decide them himself meanwhile."],
