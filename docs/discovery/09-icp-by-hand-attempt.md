@@ -116,3 +116,22 @@ What this means for the build:
   the run log this story asks for.
 - If request 1 is declined, that decision and this record are the result: the capability can't
   be done by hand in the app today.
+
+## Update 2026-12-15: request 1 answered with a read-only page
+
+Request 1 (change request 6f942dff) was answered with a new page instead of Campaigns access:
+**Lead Queue** at `/admin/lead-queue`, in
+[PR #4919](https://github.com/ColaberryIntern/ColaberryEnterprise_AI_LeadershipAccelerator/pull/4919)
+on the platform repo. It shows pending prospects, a campaign picker, and the app's score and
+reasoning. It has no approve, reject or send, and no email, phone or Apollo ID. The PR says
+Campaigns was not granted because it carries live campaign controls, and because the queue's API
+is not mapped to any section, so scoped logins would have been refused anyway.
+
+State at 10:28 AM CST on 2026-12-15: open, approved at 8:29 AM CST, not merged. One required check
+fails: a frontend test caps `frontend/src/routes/adminRoutes.tsx` at 500 lines and the PR brings
+it to 502. All other checks pass.
+
+The page shows no ROI estimate, so only the fit-score half of the outcome can be compared by hand.
+
+The run log is `10-icp-by-hand-run-log.md`. It starts once the PR is deployed and the Lead Queue
+section is granted.
