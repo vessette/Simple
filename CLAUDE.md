@@ -63,6 +63,19 @@ The exception is machine-facing fields that the code defines as UTC (ISO-8601 co
 
 ---
 
+# Hooks (enforced automatically)
+
+Some rules in this file are enforced by hooks in `.claude/settings.json` (scripts in `.claude/hooks/`), so they hold even when a rule is forgotten. A refused action comes back with the reason; fix the action, do not work around the hook.
+
+| Hook | When | Enforces |
+|---|---|---|
+| `guard-bash.js` | Before Bash/PowerShell | No `git add -A`/`--all`/`.`, no `git stash`, no raw `docker compose ... up --build` |
+| `guard-files.js` | Before Edit/Write | No writes to `PROGRESS.md` or `system/` |
+
+Test them with `node .claude/hooks/test-hooks.js`. Review or disable them with `/hooks`.
+
+---
+
 # Telemetry Synchronization Contract
 
 After every non-trivial build, emit a `BuildManifest` to `/api/portal/project/telemetry` so the portal can rebuild its state maps. **Full rules, schema, and reading-state endpoints live in the `telemetry-emission` skill.** Invoke via `/telemetry-emission` when you've completed a feature/fix/refactor.
