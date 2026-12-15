@@ -5,14 +5,6 @@ This file defines how Claude (and other AI coding agents) must behave when worki
 
 ---
 
-# Claude Code Configuration Ownership
-
-**DRI:** Ali Muwwakkil (`ali@colaberry.com`). The DRI has authority over `CLAUDE.md`, all subdirectory `CLAUDE.md` files, `.claudeignore`, `.claude/settings.json`, `.claude/skills/`, hooks, and any future plugin packaging. Changes to those files should be reviewed by the DRI before merge.
-
-**Review cadence:** quarterly. Next review due **2026-08-19**. The review checks whether each CLAUDE.md rule is still earning its context cost, whether any skills or hooks have become unnecessary as models evolve, and whether the layered CLAUDE.md hierarchy still matches the codebase.
-
----
-
 # Core Principle
 
 LLMs are probabilistic. Production systems must be deterministic.
@@ -25,9 +17,9 @@ Claude's role: reason, plan, orchestrate, validate, and modify instructions/code
 
 # Response Format: every reply ends with a brief (MANDATORY)
 
-**Every response Claude sends to Ali MUST end with a `brief-me` block.** Answer the message normally first, then append the brief as the final thing in the reply.
+**Every response Claude sends to Victoria MUST end with a `brief-me` block.** Answer the message normally first, then append the brief as the final thing in the reply.
 
-**Why:** Ali runs several Claude Code tabs at once. The bottom of the terminal is what he actually sees, so the last block in a reply is the first thing he reads. Without it he has to reconstruct which tab is doing what, how far along it is, and whether it is waiting on him — from scrollback, five times over. This rule exists to make that unnecessary.
+**Why:** Victoria runs several Claude Code tabs at once. The bottom of the terminal is what she actually sees, so the last block in a reply is the first thing she reads. Without it she has to reconstruct which tab is doing what, how far along it is, and whether it is waiting on him — from scrollback, five times over. This rule exists to make that unnecessary.
 
 ## The format
 
@@ -46,7 +38,7 @@ Use the `short` mode from the `brief-me` skill. Full detail lives in `.claude/sk
 **PR:** <full clickable URL, or omit the line entirely>
 ```
 
-`short` is the default rather than the full briefing because a 300-word report appended to every reply would bury the answer it is attached to. Ali can ask for a fuller one at any time with `/brief-me`, `/brief-me technical` or `/brief-me story`.
+`short` is the default rather than the full briefing because a 300-word report appended to every reply would bury the answer it is attached to. Victoria can ask for a fuller one at any time with `/brief-me`, `/brief-me technical` or `/brief-me story`.
 
 ## Rules that carry over from the skill
 
@@ -65,21 +57,9 @@ Only when a reply is a single clarifying question and there is genuinely no stat
 
 Every time Claude states, in a reply, a brief, a session log, a commit message, an email, a Basecamp post, or any content that ships to a page, is **Central time (CST/CDT), with the zone written out** (`8:14 PM CDT on 2026-09-15`). Never UTC, never a bare `Z` suffix, never a raw ISO timestamp in prose. Convert before writing; a timestamp read from a log or a database is input, not output.
 
-**Why:** Ali and every reader of this platform's pages work in Central, and a UTC time in a sentence is a small arithmetic problem handed to the reader every time it appears. It also produced a published case-study metric whose window read "2026-04-30 00:00 UTC" for what was the evening of April 29 in Dallas.
+**Why:** Victoria and every reader of this platform's pages work in Central, and a UTC time in a sentence is a small arithmetic problem handed to the reader every time it appears. It also produced a published case-study metric whose window read "2026-04-30 00:00 UTC" for what was the evening of April 29 in Dallas.
 
 The exception is machine-facing fields that the code defines as UTC (ISO-8601 columns, API payloads, cron expressions): those stay as the code requires, and are converted the moment they are written for a person.
-
-## Emails sent as Ali: a little less formal
-
-Every email that goes out under Ali's name reads like Ali typing to a colleague, not like a memo. Ram's feedback on 2026-09-17: the tone had drifted formal. So:
-
-- Short sentences, contractions where a person would use them ("I'll", "that's", "we're"), first names, one idea per paragraph.
-- Say the thing, then stop. No throat-clearing openers ("I hope this finds you well"), no "please be advised", no "kindly", no "per my earlier".
-- Warm where warmth is real: a thank-you is one plain sentence, not a paragraph.
-- Numbered lists only when the reader has to act on each item; otherwise prose.
-- Internal notes to the team can be looser than notes to a client or a vendor, but neither should read as drafted by a lawyer.
-
-The hard rules do not change: no em dashes anywhere, the real signature exactly once, no trailing sign-off or name before it, and every send goes through the guarded sender (`sendAsAli.js`). The memory file `feedback_email_style.md` carries the mechanics; this section carries the voice.
 
 ---
 
@@ -537,7 +517,7 @@ named for your Session ID. Create it on your first logged change. `PROGRESS.md` 
 
 **What goes in the log:** code, prompts that ship, infra/config that affects runtime, in-repo docs.
 
-**What does NOT go in the log:** Mandrill emails sent on Ali's behalf, Basecamp ticket creation, ad-hoc data pulls, memory file additions, discovery/dry-run script outputs that don't ship, external API calls that don't land code, deploy commands shipping already-tracked code.
+**What does NOT go in the log:** Basecamp ticket creation, ad-hoc data pulls, memory file additions, discovery/dry-run script outputs that don't ship, external API calls that don't land code, deploy commands shipping already-tracked code.
 
 **Required entry format** (append under the relevant task within your own session file):
 
@@ -617,10 +597,6 @@ The script **exits 1** if your session log is missing or has no entries, rather 
 ## Verification rule
 
 Before any coding work begins: confirm `CLAUDE.md` and your session log path, orient on recent progress per the Session start protocol, and summarize the rules and current state. No code changes during verification.
-
-## Daily executive report
-
-The daily executive report concept in this repo is implemented as the **Cory briefing** service in `backend/src/services/`. The briefing emails Ram and Ali via the `admin_notification_emails` setting and covers: completed work, tests added, failures resolved, architectural changes, confidence averages, assumptions made, risk flags, open escalations, next milestones. Claude does not send notifications directly; the briefing service does.
 
 ---
 
