@@ -58,7 +58,7 @@ Design the failure path before the happy path. Every shipped system must answer 
 - `try { ... } catch (e) {}` (silent swallow) is a production defect
 - Catching and re-throwing without logging the error class and context
 - Catching `Error` generically when a more specific class is expected (masks root cause)
-- Retrying without an upper bound (infinite retry loops are explicitly prohibited; see Stall Detection in the Confidence section)
+- Retrying without an upper bound (infinite retry loops are explicitly prohibited; see Stall detection in `/escalate`)
 - "It works in dev so we'll fix it later" - if the failure path is undefined, the feature is not done
 
 ## Build-Break-Harden Loop (CORE EXECUTION MODEL)

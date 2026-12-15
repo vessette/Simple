@@ -13,3 +13,18 @@ They describe the Enterprise codebase. The files they name (`backend/...`, `fron
 ## Moved out of CLAUDE.md (2026-12-14)
 
 The rest were written from sections of this repo's CLAUDE.md, so that file only carries rules that apply on every turn.
+
+| Skill | Moved from |
+|---|---|
+| `session-log` | Logging, Reporting & Progress Tracking |
+| `harden-feature` | Idempotency & Replayability, Failure-First Design, Build-Break-Harden Loop |
+| `finish-story` | When you finish a story, The `.colaberry/` files |
+| `test-plan` | Testing & Validation Rules, Test Strategy Framework |
+| `structured-logging` | Observability Framework |
+| `deploy-prod` | The deploy procedure in Tooling Assumptions |
+| `escalate` | Confidence, Diagnostic Mode & Stall Detection, Escalation Protocol |
+| `security-checklist` | Security Enforcement Layer |
+| `api-contracts` | Contract Enforcement Layer, Production Readiness Principles |
+| `use-subagents` | Subagent Usage Pattern |
+
+The `brief-me` skill is installed for the user account (`~/.claude/skills/brief-me`), not in this folder.

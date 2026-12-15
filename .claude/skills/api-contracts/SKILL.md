@@ -36,7 +36,7 @@ Adapted from the 12-Factor App methodology to this stack. Every shipped module s
 | Config separated from code | All config in env vars or `/config`. No hostnames, credentials, feature flags, or environment-specific values hardcoded in source. |
 | Stateless execution where possible | Services should hold no in-memory state across requests. State lives in Postgres, CCPP, or explicit caches. Worker scripts are designed to restart cleanly. |
 | Idempotent processes | See `/harden-feature`. Every job, script, and webhook handler must be safe to run twice. |
-| Logs as structured event streams | See Observability Framework section. JSON-structured logs to stdout, never to ad-hoc files. |
+| Logs as structured event streams | See `/structured-logging`. JSON-structured logs to stdout, never to ad-hoc files. |
 | Dev/prod parity | Local Docker, dev VPS, and prod VPS run the same compose definitions. Schema drift between environments is a defect. |
 | Explicit dependencies | All runtime deps in `package.json`. No globally-installed CLI tools assumed. Container builds are reproducible. |
 | Single-responsibility scripts | Each script in `backend/src/scripts/` and `/scripts` does one thing. A script that "also does X" should be split. |

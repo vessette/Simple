@@ -314,7 +314,6 @@ Claude may assume:
 - Production VPS access over SSH is available to the operator. **This repository is public: the host address, SSH account, and stack directory are deliberately NOT recorded here.** Read them from the operator's private ops notes or the deployment vault, never from a tracked file.
 - **Deploy with `scripts/deploy-prod.sh` on the production host, never a raw `docker compose ... up --build`** (a hook refuses it), then verify through the real hostname. The steps and options are in `/deploy-prod`.
 
-
 Claude must NOT assume:
 - Moltbot exists
 - Proprietary automation platforms exist
@@ -340,7 +339,7 @@ Optimize for clarity, reproducibility, and teachability.
 
 A change is complete only if ALL of the following are true:
 
-- Tests exist and pass at the minimum standard for the layer (see Testing & Validation Rules)
+- Tests exist and pass at the minimum standard for the layer (see `/test-plan`)
 - Directives updated if necessary
 - No secrets introduced
 - Validation scripts pass (`tsc --noEmit` for TypeScript layers)

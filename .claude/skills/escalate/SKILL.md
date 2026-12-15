@@ -51,7 +51,7 @@ Claude must never halt silently. Escalation must be rare and high-signal.
 - Repeated failure after Diagnostic Mode
 - Directive conflict affecting system behavior
 - Strategic ambiguity affecting future constraints
-- Any item from the Strategic Decisions list above
+- Any item from the Strategic decisions list (Autonomy Model in CLAUDE.md)
 
 **Process:**
 1. Write `/tmp/escalation.json` with: problem summary, root cause, options, risks, recommendation, required decision
