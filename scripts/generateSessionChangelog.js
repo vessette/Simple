@@ -71,22 +71,55 @@ function parseEntries(md) {
     return m ? m[1].trim() : null;
   };
 
+  // Logs also group entries under an "## <title> (8:20 PM CST)" heading and put
+  // the evidence once for the whole group, either as "- Evidence: ..." or as a
+  // "**Evidence**" line followed by bullets. Every entry in the group without
+  // its own Verification takes the group's, and shows the heading's time as
+  // its badge when it has no Date line. Before this, such logs rendered with
+  // every Verification blank although each group carried its evidence.
+  let section = { time: '', entries: [], block: [], inBlock: false };
+  const closeSection = () => {
+    const shared = section.block.length ? section.block.join(' · ')
+      : (section.entries.find(e => e.verification) || {}).verification || '';
+    for (const e of section.entries) {
+      if (!e.verification) e.verification = shared;
+      if (!e.date) e.date = section.time;
+    }
+  };
+
   for (const line of lines) {
     const header = line.match(/^- \[[x ]\]\s+(.+)$/);
     if (header) {
       if (cur) entries.push(cur);
-      cur = { title: header[1].trim(), date: '', session: '', whatChanged: '', verification: '', notes: '', files: [] };
+      cur = { title: header[1].trim(), date: '', session: '', whatChanged: '', why: '', verification: '', notes: '', files: [] };
+      section.entries.push(cur);
+      section.inBlock = false;
       continue;
     }
     // A new top-level heading ends the current entry.
-    if (/^#{1,2}\s/.test(line)) { if (cur) { entries.push(cur); cur = null; } continue; }
+    if (/^#{1,2}\s/.test(line)) {
+      if (cur) { entries.push(cur); cur = null; }
+      closeSection();
+      const t = line.match(/\(([^()]*\b(?:CST|CDT)\b[^()]*)\)\s*$/);
+      section = { time: t ? t[1].trim() : '', entries: [], block: [], inBlock: false };
+      continue;
+    }
     if (!cur) continue;
+
+    if (/^\s*\*\*(?:Verification|Evidence)\*\*\s*:?\s*$/i.test(line)) { section.inBlock = true; continue; }
+    if (section.inBlock) {
+      const b = line.match(/^\s*-\s+(.+)$/);
+      if (b) section.block.push(b[1].trim());
+      continue;
+    }
 
     const d = field(line, 'Date'); if (d) { cur.date = d; continue; }
     const s = field(line, 'Session'); if (s) { cur.session = s; continue; }
     const w = field(line, 'What changed'); if (w) { cur.whatChanged = w; continue; }
-    const v = field(line, 'Verification'); if (v) { cur.verification = v; continue; }
+    const y = field(line, 'Why'); if (y) { cur.why = y; continue; }
+    const v = field(line, '(?:Verification|Evidence)'); if (v) { cur.verification = v; continue; }
     const n = field(line, 'Notes'); if (n) { cur.notes = n; continue; }
+    const fl = field(line, 'Files'); if (fl) { cur.notes = cur.notes ? `${cur.notes} Files: ${fl}` : `Files: ${fl}`; continue; }
 
     // Markdown table rows (the file/change list). Skip header + separator.
     if (/^\s*\|/.test(line)) {
@@ -97,11 +130,16 @@ function parseEntries(md) {
     }
   }
   if (cur) entries.push(cur);
+  closeSection();
   return entries;
 }
 
-function renderHtml(sessionId, entries) {
-  const generated = new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
+// opts lets a caller render entries gathered from several logs (for example
+// only the CLAUDE.md and skill changes) under its own heading and source line.
+function renderHtml(sessionId, entries, opts = {}) {
+  const heading = opts.heading || 'What changed this session';
+  const source = opts.source || `docs/sessions/${sessionId}.md`;
+  const generated = new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Chicago' }) + ' Central';
   const cards = entries.map((e, i) => {
     const fileRows = e.files.map(f => `
           <tr><td class="path">${escapeHtml(f.file)}</td><td>${escapeHtml(f.change)}</td></tr>`).join('');
@@ -121,6 +159,7 @@ function renderHtml(sessionId, entries) {
         </div>
         <div class="card-body">
           <div class="row"><span class="k">What changed</span><span class="v">${escapeHtml(e.whatChanged)}</span></div>
+          ${e.why ? `<div class="row"><span class="k">Why</span><span class="v">${escapeHtml(e.why)}</span></div>` : ''}
           <div class="row"><span class="k">Verification</span><span class="v ver">${escapeHtml(e.verification)}</span></div>
           ${notesBlock}
           ${filesBlock}
@@ -186,7 +225,7 @@ function renderHtml(sessionId, entries) {
 <body>
   <header>
     <div class="eyebrow">Colaberry Accelerator · Session Change Report</div>
-    <h1>What changed this session</h1>
+    <h1>${escapeHtml(heading)}</h1>
     <div class="meta">Generated ${escapeHtml(generated)}</div>
     <div><span class="sid">${escapeHtml(sessionId)}</span><span class="count">${entries.length} change${entries.length === 1 ? '' : 's'}</span></div>
   </header>
@@ -194,7 +233,7 @@ function renderHtml(sessionId, entries) {
     ${cards}
   </main>
   <footer>
-    Sourced from <code>docs/sessions/${escapeHtml(sessionId)}.md</code>.
+    Sourced from <code>${escapeHtml(source)}</code>.
     Regenerated after each change per <code>CLAUDE.md</code> → Per-session change report.
   </footer>
 </body>
@@ -252,4 +291,6 @@ function main() {
   if (!noOpen) openInBrowser(outFile);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { parseEntries, renderHtml };
