@@ -7,6 +7,8 @@
 'use strict';
 
 const { spawnSync } = require('child_process');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const HOOKS = __dirname;
@@ -73,10 +75,51 @@ t('H2 allows docs/system-notes.md', 'guard-files.js', write(path.join(ROOT, 'doc
 t('H2 allows file outside repo', 'guard-files.js', write(path.join(ROOT, '..', 'PROGRESS.md')), 'allow');
 t('H2 empty payload', 'guard-files.js', {}, 'allow');
 
-// Extra suites added by later hooks register themselves here.
-for (const extra of ['test-hooks.extra.js']) {
-  try { require(path.join(HOOKS, extra))(t, { ROOT, runHook }); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
+// H5: brief at the end of every reply (Stop)
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'hook-tests-'));
+function transcript(name, entries) {
+  const p = path.join(TMP, `${name}.jsonl`);
+  fs.writeFileSync(p, entries.map((e) => JSON.stringify(e)).join('\n') + '\n');
+  return p;
 }
+const user = (text) => ({ type: 'user', message: { role: 'user', content: text } });
+const toolResult = () => ({ type: 'user', message: { role: 'user', content: [{ type: 'tool_result', content: 'ok' }] } });
+const said = (text) => ({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'text', text }] } });
+const BRIEF = 'Done.\n\n---\n\n# \u{1F9ED} Task\n\n**Status:** ok';
+const stop = (extra) => ({ hook_event_name: 'Stop', stop_hook_active: false, ...extra });
+
+t('H5 blocks reply without brief', 'check-brief.js', stop({ last_assistant_message: 'All done, the file is updated.' }), 'block');
+t('H5 allows reply with brief', 'check-brief.js', stop({ last_assistant_message: BRIEF }), 'allow');
+t('H5 allows short clarifying question', 'check-brief.js', stop({ last_assistant_message: 'Which branch should this go on?' }), 'allow');
+t('H5 blocks long text ending in a question', 'check-brief.js',
+  stop({ last_assistant_message: `${'x'.repeat(700)} Want me to commit?` }), 'block');
+t('H5 never blocks twice in a turn', 'check-brief.js',
+  { hook_event_name: 'Stop', stop_hook_active: true, last_assistant_message: 'no brief' }, 'allow');
+t('H5 reads transcript: last text has brief', 'check-brief.js',
+  stop({ transcript_path: transcript('ok', [user('go'), said('working'), toolResult(), said(BRIEF)]) }), 'allow');
+t('H5 reads transcript: last text lacks brief', 'check-brief.js',
+  stop({ transcript_path: transcript('bad', [user('go'), said('working'), toolResult(), said('Finished.')]) }), 'block');
+t('H5 transcript: no text this turn', 'check-brief.js',
+  stop({ transcript_path: transcript('none', [said('old reply'), user('go'), toolResult()]) }), 'allow');
+t('H5 transcript missing', 'check-brief.js', stop({ transcript_path: path.join(TMP, 'nope.jsonl') }), 'allow');
+
+// H6: live PR state on every prompt (UserPromptSubmit)
+const fixture = path.join(TMP, 'prs.json');
+fs.writeFileSync(fixture, JSON.stringify([
+  { number: 112, title: 'Living pages', state: 'MERGED', mergedAt: '2026-12-14T21:14:00Z', url: 'https://github.com/o/r/pull/112' },
+  { number: 113, title: 'Hooks', state: 'OPEN', mergedAt: null, url: 'https://github.com/o/r/pull/113' },
+]));
+const ctx = (r) => (r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.additionalContext) || '';
+const prompt = { hook_event_name: 'UserPromptSubmit', prompt: 'hi' };
+t('H6 lists PRs with Central merge time', 'pr-status.js', prompt,
+  (r) => r.code === 0 && /#112 MERGED 3:14 PM CST on 2026-12-14/.test(ctx(r)) && /#113 OPEN: Hooks/.test(ctx(r)),
+  { HOOK_GH_FIXTURE: fixture });
+t('H6 says unavailable when gh is missing', 'pr-status.js', prompt,
+  (r) => r.code === 0 && /PR state unavailable/.test(ctx(r)),
+  { HOOK_GH_BIN: path.join(TMP, 'no-such-gh') });
+t('H6 empty list', 'pr-status.js', prompt,
+  (r) => r.code === 0 && /No pull requests/.test(ctx(r)),
+  { HOOK_GH_FIXTURE: (fs.writeFileSync(path.join(TMP, 'empty.json'), '[]'), path.join(TMP, 'empty.json')) });
 
 let failed = 0;
 for (const c of cases) {

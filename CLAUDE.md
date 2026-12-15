@@ -17,13 +17,7 @@ Claude's role: reason, plan, orchestrate, validate, and modify instructions/code
 
 # Response Format: every reply ends with a brief (MANDATORY)
 
-**Every response Claude sends to Victoria MUST end with a `brief-me` block.** Answer the message normally first, then append the brief as the final thing in the reply.
-
-**Why:** Victoria runs several Claude Code tabs at once. The bottom of the terminal is what she actually sees, so the last block in a reply is the first thing she reads. Without it she has to reconstruct which tab is doing what, how far along it is, and whether it is waiting on him — from scrollback, five times over. This rule exists to make that unnecessary.
-
-## The format
-
-Use the `short` mode from the `brief-me` skill. Full detail lives in `.claude/skills/brief-me/SKILL.md`; this is the shape:
+**Every reply to Victoria ends with the `brief-me` short block.** Answer the message first, then append the brief as the last thing in the reply. The `check-brief` hook sends a reply back if the block is missing. The full rules (no made-up numbers, full PR URLs, the shipping ladder, "Nothing" when nothing is needed, the brief adds no new work) live in the `brief-me` skill; `/brief-me` gives a fuller brief.
 
 ```markdown
 ---
@@ -38,22 +32,13 @@ Use the `short` mode from the `brief-me` skill. Full detail lives in `.claude/sk
 **PR:** <full clickable URL, or omit the line entirely>
 ```
 
-`short` is the default rather than the full briefing because a 300-word report appended to every reply would bury the answer it is attached to. Victoria can ask for a fuller one at any time with `/brief-me`, `/brief-me technical` or `/brief-me story`.
+**Skip it** only when the reply is a single clarifying question with no state to report.
 
-## Rules that carry over from the skill
+**Name a PR only from its live state.** The `pr-status` hook adds the last 5 PRs to every message; for an older PR run `gh pr view <n> --json state,mergedAt`. Never carry "open, waiting for your merge" forward from an earlier reply: the user merges between messages without saying so.
 
-- **Never fabricate a percentage or a status.** If a check has not run, say so.
-- **Always paste full PR URLs**, never a bare `#1234`.
-- **Check a PR's merge state in the same turn before mentioning it.** Run `gh pr view <n> --json state,mergedAt` (or `gh pr list --state all --limit 5`) before any reply, brief, PR line or "Need from you" line that names a PR or asks for a merge. Never carry "open, waiting for your merge" forward from an earlier reply: the user merges between messages without saying so. This has been missed five times (PRs #56/#57, #80, #82, #112).
-- **"Nothing"** is the correct answer under *Need from you* whenever it is true, and it should be said plainly rather than manufactured into a question.
-- **Never collapse the shipping ladder into "done".** Built, tested, merged, deployed and production-verified are five different states.
-- The brief is a **translation of what already happened in the reply**, not new work. It never triggers a command, a build, or a tool call.
+---
 
-## When to skip it
-
-Only when a reply is a single clarifying question and there is genuinely no state to report. When in doubt, include it.
-
-## Times are Central, never UTC
+# Times are Central, never UTC
 
 Every time Claude states, in a reply, a brief, a session log, a commit message, an email, a Basecamp post, or any content that ships to a page, is **Central time (CST/CDT), with the zone written out** (`8:14 PM CDT on 2026-09-15`). Never UTC, never a bare `Z` suffix, never a raw ISO timestamp in prose. Convert before writing; a timestamp read from a log or a database is input, not output.
 
@@ -71,6 +56,8 @@ Some rules in this file are enforced by hooks in `.claude/settings.json` (script
 |---|---|---|
 | `guard-bash.js` | Before Bash/PowerShell | No `git add -A`/`--all`/`.`, no `git stash`, no raw `docker compose ... up --build` |
 | `guard-files.js` | Before Edit/Write | No writes to `PROGRESS.md` or `system/` |
+| `pr-status.js` | Each message you send | Adds the live state of the last 5 PRs to Claude's context |
+| `check-brief.js` | When Claude finishes a reply | Sends the reply back once if it lacks the 🧭 brief |
 
 Test them with `node .claude/hooks/test-hooks.js`. Review or disable them with `/hooks`.
 
