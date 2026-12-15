@@ -1,0 +1,31 @@
+// Run: node --test scripts/generateSessionChangelog.test.js
+const test = require('node:test');
+const assert = require('node:assert');
+const { parseEntries } = require('./generateSessionChangelog');
+
+test('per-entry Verification line still works', () => {
+  const [e] = parseEntries('- [x] Did a thing\n- Date: 2026-12-14\n- Verification: tests pass\n');
+  assert.equal(e.verification, 'tests pass');
+  assert.equal(e.date, '2026-12-14');
+});
+
+test('a group\'s **Evidence** block fills every entry in it, with the heading time', () => {
+  const md = [
+    '## Release 1 (8:20 PM CST)', '',
+    '- [x] First change', '- [x] Second change', '- Files (outside): `a.js`', '',
+    '**Evidence**', '- 10 tests pass', '- live check matched', '',
+    '## Release 2 (8:30 PM CST)', '', '- [x] Third change', '- Evidence: diff empty',
+  ].join('\n');
+  const [a, b, c] = parseEntries(md);
+  assert.equal(a.verification, '10 tests pass · live check matched');
+  assert.equal(b.verification, a.verification);
+  assert.equal(a.date, '8:20 PM CST');
+  assert.match(b.notes, /Files: `a\.js`/);
+  assert.equal(c.verification, 'diff empty');
+  assert.equal(c.date, '8:30 PM CST');
+});
+
+test('an entry with no evidence anywhere stays blank, so the warning still fires', () => {
+  const [e] = parseEntries('## Group (9:00 PM CST)\n- [x] Unproven change\n');
+  assert.equal(e.verification, '');
+});

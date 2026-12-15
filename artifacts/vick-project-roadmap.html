@@ -482,7 +482,7 @@ const GH = "https://github.com/vessette/Simple/blob/main/";
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const el = id => document.getElementById(id);
-const link = (label, path) => path ? `<a href="${GH}${path}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
+const link = (label, path) => path ? `<a href="${/^https:\/\//.test(path) ? path : GH + path}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
 
 // ---- capabilities: [id, theme, title, why, platform readiness, ceiling, criteria [passed,total], state, path]
 const THEMES = [
@@ -564,6 +564,7 @@ const SETUP = [
   ["Capability map", "Interactive map of all 32 capabilities along the customer journey, with ceilings, human decisions, tools and dependencies.", "Built from 32 specs", null, "artifacts/vick-capability-map.html"],
   ["Workflows", "The sales journey with its human gates, how a capability earns autonomy, and how each piece of work is built.", "8 human gates mapped", null, "artifacts/vick-workflows.html"],
   ["Project roadmap", "This page: status, timeline, architecture, governance, backlog, decisions, risks and success criteria.", "Living document", null, "artifacts/vick-project-roadmap.html"],
+  ["Session change report", "What changed in the latest working session, one card per change, each with the evidence that it works. Republished after each session.", "Latest: 14 to 15 Dec", null, "https://claude.ai/artifact/FYz8qKf43xN9DoohNNMJuh"],
 ];
 
 const DECISIONS = [
@@ -686,6 +687,7 @@ const PHASES = [
 ];
 
 const LOG = [
+  ["2026-12-15", "Added a link to the session change report, which lists each change from the latest working session with its evidence, under Delivered work."],
   ["2026-12-14", "Prepared the lead-sorting session for the sales manager: 20 made-up leads to tag, covering clear warm, cold, lost, said-no and new cases plus borderline ones her rules don't settle yet (an unpaid checkout, a webinar, a three-month-old 'maybe next quarter', warm or hot). Her calls are compared with the agent's on a tab she doesn't see, against her 8-in-10 pass mark. Also corrected one line of the demo's wording (0.57)."],
   ["2026-12-14", "Tested Demo Vick's answers question by question and fixed what was wrong, in versions 0.52 to 0.56: calls-today counts that disagreed with the call history on 43 invented leads, form-fillers shown as having no warm signal, a forecast with no already-enrolled figure, no way to ask who replied by email or text (now a lookup, with invented text replies), dates that sorted wrongly, and a payment answer that called six records belonging to someone else expected. Each fix has a test; 243 pass."],
   ["2026-12-14", "Added to After the build: the platform keeps no record of the payment notices it has handled, so repeated notices can't be spotted afterwards."],
