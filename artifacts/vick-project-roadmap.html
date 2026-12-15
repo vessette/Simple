@@ -686,6 +686,7 @@ const PHASES = [
 ];
 
 const LOG = [
+  ["2026-12-14", "Tested Demo Vick's answers question by question and fixed what was wrong, in versions 0.52 to 0.56: calls-today counts that disagreed with the call history on 43 invented leads, form-fillers shown as having no warm signal, a forecast with no already-enrolled figure, no way to ask who replied by email or text (now a lookup, with invented text replies), dates that sorted wrongly, and a payment answer that called six records belonging to someone else expected. Each fix has a test; 243 pass."],
   ["2026-12-14", "Added to After the build: the platform keeps no record of the payment notices it has handled, so repeated notices can't be spotted afterwards."],
   ["2026-12-14", "New section, After the build: possible future changes. First note: the agent predicts enrolments but cannot yet check its assumed rates against real outcomes."],
   ["2026-12-14", "Cut the coding assistant's project instructions from 902 lines to 423. Step-by-step procedures became skills that load only when needed, and seven automatic checks now enforce the most important rules, such as committing only your own files and ending every reply with a status brief. All 48 tests of those checks pass. Merged."],
