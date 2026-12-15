@@ -91,7 +91,7 @@ function parseEntries(md) {
     const header = line.match(/^- \[[x ]\]\s+(.+)$/);
     if (header) {
       if (cur) entries.push(cur);
-      cur = { title: header[1].trim(), date: '', session: '', whatChanged: '', verification: '', notes: '', files: [] };
+      cur = { title: header[1].trim(), date: '', session: '', whatChanged: '', why: '', verification: '', notes: '', files: [] };
       section.entries.push(cur);
       section.inBlock = false;
       continue;
@@ -116,6 +116,7 @@ function parseEntries(md) {
     const d = field(line, 'Date'); if (d) { cur.date = d; continue; }
     const s = field(line, 'Session'); if (s) { cur.session = s; continue; }
     const w = field(line, 'What changed'); if (w) { cur.whatChanged = w; continue; }
+    const y = field(line, 'Why'); if (y) { cur.why = y; continue; }
     const v = field(line, '(?:Verification|Evidence)'); if (v) { cur.verification = v; continue; }
     const n = field(line, 'Notes'); if (n) { cur.notes = n; continue; }
     const fl = field(line, 'Files'); if (fl) { cur.notes = cur.notes ? `${cur.notes} Files: ${fl}` : `Files: ${fl}`; continue; }
@@ -158,6 +159,7 @@ function renderHtml(sessionId, entries, opts = {}) {
         </div>
         <div class="card-body">
           <div class="row"><span class="k">What changed</span><span class="v">${escapeHtml(e.whatChanged)}</span></div>
+          ${e.why ? `<div class="row"><span class="k">Why</span><span class="v">${escapeHtml(e.why)}</span></div>` : ''}
           <div class="row"><span class="k">Verification</span><span class="v ver">${escapeHtml(e.verification)}</span></div>
           ${notesBlock}
           ${filesBlock}

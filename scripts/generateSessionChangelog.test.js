@@ -37,3 +37,10 @@ test('renderHtml takes its own heading and source line', () => {
   assert.match(html, /Sourced from <code>two logs<\/code>/);
   assert.match(html, /Central/);
 });
+
+test('a Why line is read and shown as its own row', () => {
+  const { renderHtml } = require('./generateSessionChangelog');
+  const [e] = parseEntries('- [x] A\n  - Why: it was missing\n  - Verification: ok\n');
+  assert.equal(e.why, 'it was missing');
+  assert.match(renderHtml('CC-1', [e]), /<span class="k">Why<\/span><span class="v">it was missing<\/span>/);
+});
