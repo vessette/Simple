@@ -5,14 +5,6 @@ This file defines how Claude (and other AI coding agents) must behave when worki
 
 ---
 
-# Claude Code Configuration Ownership
-
-**DRI:** Ali Muwwakkil (`ali@colaberry.com`). The DRI has authority over `CLAUDE.md`, all subdirectory `CLAUDE.md` files, `.claudeignore`, `.claude/settings.json`, `.claude/skills/`, hooks, and any future plugin packaging. Changes to those files should be reviewed by the DRI before merge.
-
-**Review cadence:** quarterly. Next review due **2026-08-19**. The review checks whether each CLAUDE.md rule is still earning its context cost, whether any skills or hooks have become unnecessary as models evolve, and whether the layered CLAUDE.md hierarchy still matches the codebase.
-
----
-
 # Core Principle
 
 LLMs are probabilistic. Production systems must be deterministic.
@@ -25,13 +17,7 @@ Claude's role: reason, plan, orchestrate, validate, and modify instructions/code
 
 # Response Format: every reply ends with a brief (MANDATORY)
 
-**Every response Claude sends to Ali MUST end with a `brief-me` block.** Answer the message normally first, then append the brief as the final thing in the reply.
-
-**Why:** Ali runs several Claude Code tabs at once. The bottom of the terminal is what he actually sees, so the last block in a reply is the first thing he reads. Without it he has to reconstruct which tab is doing what, how far along it is, and whether it is waiting on him — from scrollback, five times over. This rule exists to make that unnecessary.
-
-## The format
-
-Use the `short` mode from the `brief-me` skill. Full detail lives in `.claude/skills/brief-me/SKILL.md`; this is the shape:
+**Every reply to Victoria ends with the `brief-me` short block.** Answer the message first, then append the brief as the last thing in the reply. The `check-brief` hook sends a reply back if the block is missing. The full rules (no made-up numbers, full PR URLs, the shipping ladder, "Nothing" when nothing is needed, the brief adds no new work) live in the `brief-me` skill; `/brief-me` gives a fuller brief.
 
 ```markdown
 ---
@@ -46,39 +32,35 @@ Use the `short` mode from the `brief-me` skill. Full detail lives in `.claude/sk
 **PR:** <full clickable URL, or omit the line entirely>
 ```
 
-`short` is the default rather than the full briefing because a 300-word report appended to every reply would bury the answer it is attached to. Ali can ask for a fuller one at any time with `/brief-me`, `/brief-me technical` or `/brief-me story`.
+**Skip it** only when the reply is a single clarifying question with no state to report.
 
-## Rules that carry over from the skill
+**Name a PR only from its live state.** The `pr-status` hook adds the last 5 PRs to every message; for an older PR run `gh pr view <n> --json state,mergedAt`. Never carry "open, waiting for your merge" forward from an earlier reply: the user merges between messages without saying so.
 
-- **Never fabricate a percentage or a status.** If a check has not run, say so.
-- **Always paste full PR URLs**, never a bare `#1234`.
-- **"Nothing"** is the correct answer under *Need from you* whenever it is true, and it should be said plainly rather than manufactured into a question.
-- **Never collapse the shipping ladder into "done".** Built, tested, merged, deployed and production-verified are five different states.
-- The brief is a **translation of what already happened in the reply**, not new work. It never triggers a command, a build, or a tool call.
+---
 
-## When to skip it
-
-Only when a reply is a single clarifying question and there is genuinely no state to report. When in doubt, include it.
-
-## Times are Central, never UTC
+# Times are Central, never UTC
 
 Every time Claude states, in a reply, a brief, a session log, a commit message, an email, a Basecamp post, or any content that ships to a page, is **Central time (CST/CDT), with the zone written out** (`8:14 PM CDT on 2026-09-15`). Never UTC, never a bare `Z` suffix, never a raw ISO timestamp in prose. Convert before writing; a timestamp read from a log or a database is input, not output.
 
-**Why:** Ali and every reader of this platform's pages work in Central, and a UTC time in a sentence is a small arithmetic problem handed to the reader every time it appears. It also produced a published case-study metric whose window read "2026-04-30 00:00 UTC" for what was the evening of April 29 in Dallas.
+**Why:** Victoria and every reader of this platform's pages work in Central, and a UTC time in a sentence is a small arithmetic problem handed to the reader every time it appears. It also produced a published case-study metric whose window read "2026-04-30 00:00 UTC" for what was the evening of April 29 in Dallas.
 
 The exception is machine-facing fields that the code defines as UTC (ISO-8601 columns, API payloads, cron expressions): those stay as the code requires, and are converted the moment they are written for a person.
 
-## Emails sent as Ali: a little less formal
+---
 
-Every email that goes out under Ali's name reads like Ali typing to a colleague, not like a memo. Ram's feedback on 2026-09-17: the tone had drifted formal. So:
+# Hooks (enforced automatically)
 
-- Short sentences, contractions where a person would use them ("I'll", "that's", "we're"), first names, one idea per paragraph.
-- Say the thing, then stop. No throat-clearing openers ("I hope this finds you well"), no "please be advised", no "kindly", no "per my earlier".
-- Warm where warmth is real: a thank-you is one plain sentence, not a paragraph.
-- Numbered lists only when the reader has to act on each item; otherwise prose.
-- Internal notes to the team can be looser than notes to a client or a vendor, but neither should read as drafted by a lawyer.
+Some rules in this file are enforced by hooks in `.claude/settings.json` (scripts in `.claude/hooks/`), so they hold even when a rule is forgotten. A refused action comes back with the reason; fix the action, do not work around the hook.
 
-The hard rules do not change: no em dashes anywhere, the real signature exactly once, no trailing sign-off or name before it, and every send goes through the guarded sender (`sendAsAli.js`). The memory file `feedback_email_style.md` carries the mechanics; this section carries the voice.
+| Hook | When | Enforces |
+|---|---|---|
+| `session-start.js` | Session start and `/clear` | Mints the Session ID and lists the latest session logs |
+| `guard-bash.js` | Before Bash/PowerShell | No `git add -A`/`--all`/`.`, no `git stash`, no raw `docker compose ... up --build`, no commit to gated folders without a session log |
+| `guard-files.js` | Before Edit/Write | No writes to `PROGRESS.md` or `system/` |
+| `pr-status.js` | Each message you send | Adds the live state of the last 5 PRs to Claude's context |
+| `check-brief.js` | When Claude finishes a reply | Sends the reply back once if it lacks the 🧭 brief |
+
+Test them with `node .claude/hooks/test-hooks.js`. Review or disable them with `/hooks`.
 
 ---
 
@@ -168,25 +150,9 @@ A module's import list is its dependency declaration. If a module imports from 1
 
 ---
 
-# Contract Enforcement Layer
+# Contracts
 
-Every module exposes explicit input and output contracts. Untyped inputs and ambiguous outputs are not allowed in shipped code.
-
-## Required mechanisms
-
-| Surface | Contract mechanism |
-|---|---|
-| TypeScript modules (backend, frontend) | TypeScript types are mandatory. `tsc --noEmit` must pass before merge. No `any` without a written justification comment. |
-| Inbound HTTP routes | Request body, query params, and route params validated with Zod (or equivalent runtime schema). Reject malformed input with 400; never let malformed input reach business logic. |
-| Outbound API responses | Response shape declared as a TypeScript type AND validated at the route boundary against the declared shape (in development, fail loud; in production, log and continue). |
-| Background jobs and scripts | Job inputs typed; outputs typed and persisted. Untyped JSON blobs forbidden as inter-module currency. |
-| Database access | Sequelize models are the contract. Raw SQL through `sql.query` only when no model exists; the result must be typed at the call site. |
-
-## Rules
-
-- Contracts must be testable. If a contract change can be made silently without a test failing, the contract is too weak.
-- **Breaking contract change = failing build.** CI must reject any PR that changes a public contract without updating its consumers in the same diff.
-- Public types exported from a module are part of the contract; renaming or restructuring them is a breaking change and requires a deprecation path or a single coordinated PR.
+TypeScript types are mandatory and `tsc --noEmit` must pass; no `any` without a written reason. Inbound HTTP input is validated with Zod (or equivalent) and malformed input gets a 400. Config lives in env vars, never in source. The contract table and the 12-Factor rules are in `/api-contracts`.
 
 ---
 
@@ -230,446 +196,48 @@ Do not expand scope beyond directives. If scope expansion is detected: log the p
 
 ---
 
-# Confidence, Diagnostic Mode & Stall Detection
+# Escalation
 
-## Confidence scoring
-
-Claude internally evaluates: directive clarity, test coverage strength, reversibility, architectural blast radius, compliance/security impact.
-
-| Score | Action |
-|---|---|
-| > 0.80 | Proceed autonomously |
-| 0.65 - 0.80 | Proceed + log assumptions |
-| < 0.65 | Enter Diagnostic Mode |
-
-Low confidence alone does not trigger escalation. Escalation occurs only if Diagnostic Mode resolution would cross a governance boundary.
-
-## Silent assumption allowance
-
-Up to **5 local implementation assumptions per iteration** are allowed if each is logged, tests validate behavior, and no governance boundary is crossed. More than 5 required, enter Diagnostic Mode. This prevents decision paralysis.
-
-## Diagnostic Mode (steps)
-
-1. Root cause analysis
-2. Minimal corrective change
-3. Add protective test
-4. Retry once
-5. Log reasoning
-
-Escalate only if architectural boundary crossed, governance rule triggered, or irreversible change required.
-
-## Stall detection
-
-A stall = same failure 3 times, OR no meaningful diff across 2 loops, OR no progress within iteration window. Response: enter Diagnostic Mode (above). If unresolved AND strategic, escalate. **Infinite retry loops are prohibited.**
+Escalate only for the strategic decisions listed in the Autonomy Model, and only after Diagnostic Mode has not resolved the problem. Never halt silently, never retry without limit, and keep working on anything the escalation does not block. Confidence thresholds, Diagnostic Mode, stall detection and the escalation steps are in `/escalate`.
 
 ---
 
-# Escalation Protocol
+# Testing
 
-Claude must never halt silently. Escalation must be rare and high-signal.
-
-**Triggers** (any one):
-- Architecture pattern conflict, schema redesign, external dependency required
-- Compliance/security boundary touched, production infrastructure change
-- Repeated failure after Diagnostic Mode
-- Directive conflict affecting system behavior
-- Strategic ambiguity affecting future constraints
-- Any item from the Strategic Decisions list above
-
-**Process:**
-1. Write `/tmp/escalation.json` with: problem summary, root cause, options, risks, recommendation, required decision
-2. Notify the owner. Until a dedicated `notify_owner` worker exists in `/backend`, the operational substitute is a Mandrill email to `ali@colaberry.com` containing the escalation contents.
-3. Continue work that is not blocked by the escalation.
+Tests are mandatory. New business logic ships with at least a happy-path and a failure-path test, `tsc --noEmit` must pass for TypeScript, and integration tests never touch production. Tests never send real email or briefings: use the Mandrill test-mode and briefing no-op flags. Which tiers and cases a change needs, by risk, is in `/test-plan`.
 
 ---
 
-# Testing & Validation Rules
+# Idempotency, failure handling and Build-Break-Harden (NON-NEGOTIABLE)
 
-Testing is mandatory and gated. Claude designs tests; tools execute them. The current state of this repo does not yet meet the full target standard. The rules below describe both the **target** and the **minimum acceptable now**.
-
-## Unit testing
-
-- **Target:** All non-trivial logic in `backend/src/services/` and `backend/src/intelligence/` has unit tests. Pure logic tested without I/O; external dependencies mocked. Fast, deterministic, runnable locally.
-- **Minimum now:** Any new business logic added to those folders ships with at least one unit test covering the happy path. Existing untested code is grandfathered until it is touched.
-
-## Integration testing
-
-- May touch dev sandboxes, test databases, mock APIs.
-- Must NEVER touch production.
-- Requires explicit opt-in (env flag or CI label).
-
-## End-to-End & UI testing
-
-Validates routing, links, forms, auth flows, permissions, UI state. Browser automation (Playwright) is used in `/tests/systemV2`. Claude may generate crawl tests, define form test matrices, design visual regression rules. Claude must NOT manually simulate UI behavior in prose. For UI changes, type-checking (`tsc --noEmit`) is the minimum gate; Playwright coverage is the target.
-
-## Worker / scheduled-job testing
-
-Workers and scheduled jobs (Cory briefings, content generation, intelligence runs, openclaw outreach) are tested as routing logic: correct script selection, retry behavior, idempotency, error handling. Workers must never send real communications during tests; use the test-mode flag on Mandrill scripts and the no-op flag on briefing services.
-
-## Directive validation
-
-Directives in `/directives` validated for: required sections, referenced files/scripts existence, markdown integrity, clarity for junior developers.
-
-If behavior can be tested via code, do not validate it narratively.
+Every script, worker, webhook handler and side-effecting service must be idempotent: running it twice with the same input gives the same end state with no duplicate side effects. Every external call has an explicit timeout and capped retries, and no error is swallowed (`catch (e) {}` is a defect). A feature is not done until it has been built, broken on purpose, and hardened against each break. The patterns, the four failure questions, the forbidden patterns and the break list are in `/harden-feature`.
 
 ---
 
-# Test Strategy Framework
+# Security (non-negotiable)
 
-The Testing & Validation Rules section above defines what gets tested. This section defines the shape of the test suite as a whole.
+- No secrets in source, commit history, logs or error messages. A committed secret is compromised: rotate it first.
+- Validate every input from outside the trust boundary against a schema, and never interpolate it into SQL, shell commands, regex or HTML.
+- No drive-by `npm install`: every new dependency is a deliberate add.
+- Every protected route checks the session, the role and resource ownership, and has a test for the unauthenticated case.
 
-## Test pyramid (target distribution)
-
-| Tier | Target share | What lives here |
-|---|---|---|
-| Unit | ~70% | Pure logic, formatters, calculators, prompt builders, query composers |
-| Integration | ~20% | Service-level tests touching dev sandbox DB, mock external APIs, queue flows |
-| End-to-end | ~10% | Playwright in `/tests/systemV2`, real browser flows against staging |
-
-A suite that inverts this pyramid (more E2E than unit) is a process violation. E2E tests are slow, flaky, and expensive to maintain. Push assertions down the pyramid whenever possible.
-
-## Risk-based prioritization
-
-Test investment scales with blast radius and reversibility:
-
-- **High blast radius + irreversible** (production writes, financial calculations, identity, compliance reporting): unit + integration + E2E + property-based where applicable
-- **Medium blast radius** (internal tools, admin workflows, content generation): unit + integration
-- **Low blast radius** (display logic, internal dashboards, formatting helpers): unit only
-
-## Mandatory test types per feature
-
-Every shipped feature must include at minimum:
-
-1. **Happy path** - the documented usage works as specified
-2. **Failure path** - external dependency unavailable, malformed input, auth missing
-3. **Boundary cases** - empty inputs, max-length inputs, off-by-one conditions
-4. **Idempotency validation** - running the same operation twice produces the same end state (see Idempotency & Replayability section)
-
-A feature with only happy-path coverage is incomplete and does not satisfy Definition of Done.
+The full checklist is in `/security-checklist`.
 
 ---
 
-# Idempotency & Replayability (NON-NEGOTIABLE)
+# Session log (HARD GATE)
 
-Every script, worker, webhook handler, and side-effecting service in this repo MUST be idempotent. Running the same operation twice with the same inputs must produce the same end state, with no duplicate side effects.
+Every completed change gets an entry in this session's log, `docs/sessions/CC-<id>.md`, with verification evidence, before it counts as done. No `[x]` without evidence. `PROGRESS.md` is a sealed archive: read it for history, never append. Before ending a session, check that every file you changed has an entry and say so. The entry format, the audit wording, the HTML change report and the session start steps are in `/session-log`.
 
-## Required behavior
+At the start of a session, use the Session ID the session-start hook gives you, read the recent logs it lists, and summarize the current state before making any code change.
 
-- Same input ⇒ same output ⇒ same persisted state. No "first run / second run" divergence.
-- Side effects (emails sent, rows inserted, payments triggered, tickets created) are gated by an idempotency key when the operation is replayable. Idempotency keys are stored and checked before the side effect fires.
-- Failed runs leave the system in a state safe to re-run. Partial commits are forbidden; use transactions or compensating actions.
-- Retry-safe by default. If a retry can produce a duplicate, the operation is broken until the duplicate is impossible.
-
-## Concrete patterns required in this repo
-
-| Operation | Idempotency mechanism |
-|---|---|
-| Mandrill email send | Application-level dedup table keyed on `(recipient, subject, business_event_id)` for transactional sends; campaign sends dedup by `(campaign_id, recipient)` |
-| Basecamp todo create | Check existing todos in target list by content+assignee before POST |
-| Database write from a webhook | Unique constraint on `(source_id, event_type)` plus `INSERT ... ON CONFLICT DO NOTHING` |
-| Lead capture from external sources | Dedup by `(email + source)` before insert |
-| Briefing service runs | Daily run keyed on `(date, recipient)` so re-running the cron does not double-send |
-
-## Violations are production defects
-
-A script that "works once but breaks on the second run" is broken, not "fragile." It must be fixed before the change ships. Idempotency violations are not nits.
+Commit only the files you changed (`git add <paths>`, never `-A`) and never `git stash`: other sessions share this tree. Hooks refuse both, and refuse a commit to `backend/`, `frontend/`, `scripts/`, `nginx/`, `directives/` or `docs/` that carries no session log.
 
 ---
 
-# Failure-First Design
+# Observability
 
-Design the failure path before the happy path. Every shipped system must answer four questions in writing (in code comments, directive doc, or session-log note):
-
-1. **What happens if this fails?**
-2. **Will it retry? With what strategy (exponential backoff, fixed delay, capped attempts)?**
-3. **What is the recovery path if all retries are exhausted?** (escalation, dead-letter queue, manual intervention runbook)
-4. **What is the explicit set of failure modes this code handles, vs the failure modes it does not handle?**
-
-## Required for every external boundary
-
-| Concern | Required behavior |
-|---|---|
-| Timeout | Every outbound HTTP, DB, or queue call has an explicit timeout (no infinite hangs) |
-| Retry strategy | Documented in code: which exceptions retry, max attempts, backoff curve |
-| Circuit breaker | When upstream fails N times in a window, stop calling and surface a clear error. See `openclawCircuitBreaker.ts` for the canonical pattern in this repo |
-| Fallback | If primary path fails and a degraded path exists, fall back deterministically. If no fallback exists, fail fast and log clearly |
-| Dead-letter handling | Failed jobs/messages that cannot be retried go to a dead-letter store with full context for manual triage |
-
-## Forbidden patterns
-
-- `try { ... } catch (e) {}` (silent swallow) is a production defect
-- Catching and re-throwing without logging the error class and context
-- Catching `Error` generically when a more specific class is expected (masks root cause)
-- Retrying without an upper bound (infinite retry loops are explicitly prohibited; see Stall Detection in the Confidence section)
-- "It works in dev so we'll fix it later" - if the failure path is undefined, the feature is not done
-
----
-
-# Production Readiness Principles (12-Factor Adapted)
-
-Adapted from the 12-Factor App methodology to this stack. Every shipped module should comply unless an explicit deviation is documented.
-
-| Principle | Application here |
-|---|---|
-| Config separated from code | All config in env vars or `/config`. No hostnames, credentials, feature flags, or environment-specific values hardcoded in source. |
-| Stateless execution where possible | Services should hold no in-memory state across requests. State lives in Postgres, CCPP, or explicit caches. Worker scripts are designed to restart cleanly. |
-| Idempotent processes | See Idempotency & Replayability section. Every job, script, and webhook handler must be safe to run twice. |
-| Logs as structured event streams | See Observability Framework section. JSON-structured logs to stdout, never to ad-hoc files. |
-| Dev/prod parity | Local Docker, dev VPS, and prod VPS run the same compose definitions. Schema drift between environments is a defect. |
-| Explicit dependencies | All runtime deps in `package.json`. No globally-installed CLI tools assumed. Container builds are reproducible. |
-| Single-responsibility scripts | Each script in `backend/src/scripts/` and `/scripts` does one thing. A script that "also does X" should be split. |
-| Disposability | Workers must shut down cleanly on SIGTERM and start fast. No long boot rituals. |
-| Build / release / run separation | `git push` triggers build, `docker compose up --build` is the release, the running container is the run stage. Code changes do not patch a running container. |
-
-Deviations from these principles must be logged in the relevant directive or in the file's header comment, with reasoning.
-
----
-
-# Security Enforcement Layer
-
-Security is not a layer on top of the app, it is woven into every module. The rules below are non-negotiable.
-
-## Input validation
-
-- Every input from outside the trust boundary (HTTP request, webhook payload, file upload, scraped content) is validated against a schema before it is used. See Contract Enforcement Layer.
-- Untrusted input is never interpolated into SQL, shell commands, regex patterns, or HTML. Use parameterized queries (Sequelize is fine), spawn-with-args (no shell strings), and a templating engine that auto-escapes (React, no `dangerouslySetInnerHTML` without justification).
-
-## Secrets management
-
-- No secrets in source code. No secrets in commit history. No secrets in logs. No secrets in error messages.
-- Secrets live in env vars on the production VPS or in the CCPP `Basecamp_AuthInfo`-style rotation tables. Never in `.env` files committed to git.
-- If a secret is accidentally committed, treat it as compromised: rotate immediately, then clean history.
-- All scripts that read secrets must redact them in any log output (`process.env.MANDRILL_API_KEY` becomes `<redacted>` in any log line that references it).
-
-## External calls
-
-Every outbound call to an external API MUST include:
-- Explicit timeout (5-30s default, never unbounded)
-- Retry policy with capped attempts (see Failure-First Design)
-- Error handling that does not leak the API response into user-facing surfaces
-- Auth header construction that never logs the token
-
-## Dependencies
-
-- New dependencies require a deliberate add. Drive-by `npm install` is not allowed.
-- Dependencies with known CVEs must be updated before any other change ships.
-- Transitive dependencies are reviewed when adding direct dependencies.
-
-## Authentication and authorization
-
-- Auth is a contract, not a guideline. Every protected route validates the user's session AND their role/permission AND that the resource belongs to them (or they are an admin).
-- Test the auth path on every route. A route that "passes happy path tests" but does not test "what happens when an unauthenticated user calls this" is incomplete.
-
----
-
-# Build-Break-Harden Loop (CORE EXECUTION MODEL)
-
-The default execution rhythm for every non-trivial feature in this repo.
-
-## The three phases
-
-### BUILD
-
-Implement the happy path. Get the feature working under expected inputs, expected dependencies up, expected sequencing. Tests for the happy path land here.
-
-### BREAK
-
-Actively try to break the feature. Run it under conditions where things go wrong:
-
-- External API returns 5xx, returns 429, returns malformed JSON, hangs, returns success with the wrong shape
-- Input is missing, malformed, oversized, contains injection payloads
-- Concurrency: same operation triggered twice within 1 second
-- Idempotency: same operation triggered with the same idempotency key
-- Database: connection drops mid-transaction, unique constraint hit on retry
-- Time: process clock skewed, daylight savings transition, year boundary
-
-Document each broken behavior. The break list goes into the PR description.
-
-### HARDEN
-
-For each break observed, add the protection that prevents it: timeout, retry, circuit breaker, idempotency key, validation, transaction, fallback, recovery path. Each fix lands with a test that reproduces the original break.
-
-## The rule
-
-**A feature is not complete until it survives BREAK and HARDEN.** A feature that has been BUILT but not BROKEN is not shipped. A feature that has been BROKEN but not HARDENED is in a known-broken state and is not shipped.
-
-This loop is the operational expression of Failure-First Design.
-
----
-
-# Logging, Reporting & Progress Tracking
-
-This section is **gated**. Failure to update progress is a process violation, not an oversight, and blocks Definition of Done.
-
-## Per-change autonomy log (target)
-
-When the autonomy log writer lands in `/backend`, every change appends one entry to `/tmp/autonomy_log.json`:
-
-```json
-{
-  "timestamp": "ISO-8601",
-  "change_summary": "what was done",
-  "files_touched": ["..."],
-  "assumptions": ["..."],
-  "confidence": 0.0,
-  "tests_added": ["..."],
-  "directives_updated": ["..."],
-  "escalation_triggered": false
-}
-```
-
-Until that writer exists, Claude must include the same information in the commit message body and the corresponding session-log note. The autonomy_log gate becomes a hard Definition of Done requirement once the writer ships.
-
-## Progress log update rule (HARD GATE, ENFORCED NOW)
-
-After every completed implementation change, before marking the change "done" in any sense, Claude MUST update **this session's progress log**. Non-compliance is a violation, not a forgetting.
-
-**Where the log lives (changed 2026-08-23):** one markdown file per session at
-
-```
-docs/sessions/CC-<YYYYMMDD>-<id>.md
-```
-
-named for your Session ID. Create it on your first logged change. `PROGRESS.md` at the repo root is a **sealed archive** of everything written before the cutover: read it for history, never append to it.
-
-**Why it changed:** every session used to append to one shared `PROGRESS.md`, so nearly every PR touched the same region of the same file. `.gitattributes` sets `merge=union`, but git honours merge drivers **locally only** — GitHub recomputes mergeability with a plain three-way merge and reports `CONFLICTING`. Clearing that needs a push, and branch protection sets both `dismiss_stale_reviews` and `require_last_push_approval`, so the push **permanently destroys the approval**. That cost four approvals in one week and once stranded thirteen at a time. Per-session files remove the shared write target entirely.
-
-**What goes in the log:** code, prompts that ship, infra/config that affects runtime, in-repo docs.
-
-**What does NOT go in the log:** Mandrill emails sent on Ali's behalf, Basecamp ticket creation, ad-hoc data pulls, memory file additions, discovery/dry-run script outputs that don't ship, external API calls that don't land code, deploy commands shipping already-tracked code.
-
-**Required entry format** (append under the relevant task within your own session file):
-
-```markdown
-- [x] <task name>
-  - Date: YYYY-MM-DD
-  - Session: CC-<YYYYMMDD>-<id>
-  - What changed: <one line>
-  - Verification: <test name | deploy URL | "user confirmed" | "TypeScript passes">
-  - Notes: <only if blocker, deviation, or non-obvious decision>
-```
-
-**Hard gates:**
-1. **No code change is "done" without an entry in this session's log.** Definition of Done explicitly blocks on this.
-2. **No `[x]` mark without verification evidence on the same line.** Forbidden: marking complete based on intent. Required: a concrete artifact (test result, deploy confirmation, user statement, or `tsc` pass).
-3. **Every commit that touches `/backend`, `/frontend`, `/scripts`, `/nginx`, `/directives`, or `/docs` must also touch `docs/sessions/CC-<id>.md`.** If it doesn't, the change is incomplete. (`docs/sessions/` itself is exempt — the log is not work needing its own log.)
-4. **End-of-session audit (REQUIRED):** Before ending any session, Claude must:
-   - List every file modified in the session
-   - Confirm each modification has a corresponding entry in `docs/sessions/CC-<id>.md`
-   - If any entry is missing, write it before ending
-   - State explicitly in the session-end summary: "Session CC-<id>: progress audit: N changes, N entries, audit clean."
-
-Gate 2 is file-agnostic and unchanged by the migration: evidence, not intent, is what makes a box tick.
-
-If `docs/sessions/CC-<id>.md` does not exist, create it before marking any work done. Do not recreate or append to `PROGRESS.md`.
-
-## Catch-up rule
-
-If a session has done implementation work without updating its log along the way, write a single end-of-session entry covering everything that landed, dated for the day the work was done. Better to log late than not at all.
-
-## Session start protocol
-
-At the start of every session:
-1. **Mint a unique Session ID before any logged work.** Format: `CC-<YYYYMMDD>-<4 random alphanumerics>` (e.g. `CC-20260522-7f3a`). Generate the random suffix fresh each session — never reuse one; `ls docs/sessions/` shows what is taken. Your log file is `docs/sessions/<SessionID>.md`, and the ID goes in commit bodies too.
-2. Read `CLAUDE.md` (this file) fully
-3. **Orient on recent progress — do NOT read the whole archive.** `PROGRESS.md` is ~5 MB / roughly 1.28M tokens; the old instruction to "read it fully" has been physically impossible for months, and pretending otherwise taught sessions to skip the step entirely. Instead:
-   - `ls -t docs/sessions/CC-*.md | head -5` — the last few sessions' logs, which are small enough to actually read
-   - `grep -n "<feature you're touching>" PROGRESS.md` — targeted search of the archive for history on your specific area
-4. Summarize current state and the first unchecked task (lead with your Session ID)
-5. **Make no code changes during this step**
-
-## Concurrent-instance safety
-
-**This is now structural, not honour-system.** Multiple Claude instances run against this repo at once. The old rules asked every session to behave politely around a file they were all writing to simultaneously — re-read the tail before appending, only touch your own entries, never tidy someone else's. Politeness enforced by instruction fails eventually, and it did.
-
-Under per-session files a session **physically cannot** write to another session's log, because it writes only the file bearing its own Session ID. Two sessions cannot collide on a file only one of them ever opens. The guarantee no longer depends on anyone remembering it.
-
-Two rules that were retired rather than carried over, because they described behaviour that was never actually happening:
-- *"Append after the current last line."* Sessions inserted near the top as often as the bottom, so the archive is not chronological in either direction. With one file per session, position within your own file is yours to choose.
-- *"Only ever edit or audit entries carrying your own Session ID."* Now enforced by file ownership instead of by instruction.
-
-What still requires care:
-- **Commit only the files you changed** (`git add <explicit paths>`, never `git add -A`). Another instance's uncommitted work may be sitting in the same working tree — on a shared checkout there are routinely hundreds of dirty files that are not yours.
-- **Never `git stash`** in a shared tree. It captures other sessions' work, and popping it elsewhere silently steals their changes.
-
-## Per-session change report (HTML)
-
-After every completed change (same cadence as the progress gate), regenerate a detailed, styled HTML changelog for your session and open it in the user's browser:
-
-```
-node scripts/generateSessionChangelog.js <SessionID>
-```
-
-The script reads `docs/sessions/<SessionID>.md`, renders `docs/sessions/SESSION_<SessionID>.html` (one card per change: title, date, what changed, verification, files touched, notes), and auto-opens it. Pass `--no-open` to regenerate without launching the browser.
-
-**Both files live in `docs/sessions/` and are told apart by prefix:**
-
-| Path | Role |
-|---|---|
-| `docs/sessions/CC-<id>.md` | Source log. You write this by hand. |
-| `docs/sessions/SESSION_CC-<id>.html` | Generated report. Never hand-edit. |
-
-The distinct prefixes are deliberate: the generator's input glob `CC-*.md` cannot match its own `SESSION_*.html` output, nor a `README.md`.
-
-The script **exits 1** if your session log is missing or has no entries, rather than rendering an empty report. It used to exit 0 on empty — which, given this command runs after every change, quietly committed blank HTML into the same directory. A missing log means the work was not recorded, which is precisely what the gate exists to catch.
-
-## Verification rule
-
-Before any coding work begins: confirm `CLAUDE.md` and your session log path, orient on recent progress per the Session start protocol, and summarize the rules and current state. No code changes during verification.
-
-## Daily executive report
-
-The daily executive report concept in this repo is implemented as the **Cory briefing** service in `backend/src/services/`. The briefing emails Ram and Ali via the `admin_notification_emails` setting and covers: completed work, tests added, failures resolved, architectural changes, confidence averages, assumptions made, risk flags, open escalations, next milestones. Claude does not send notifications directly; the briefing service does.
-
----
-
-# Observability Framework
-
-The Logging section above tracks WHAT changed in the codebase. This section tracks WHAT IS HAPPENING in production at runtime.
-
-## Structured logging
-
-All logs are JSON, written to stdout, captured by the container runtime. No `console.log` of unstructured strings in production code paths. Each log line must include:
-
-```json
-{
-  "timestamp": "ISO-8601",
-  "level": "info | warn | error",
-  "service": "backend | briefing | openclaw-content | ...",
-  "event": "short_event_name",
-  "correlation_id": "uuid",
-  "duration_ms": 123,
-  "outcome": "success | failure | partial",
-  "error_class": "<if outcome=failure>",
-  "context": { "...": "domain-specific" }
-}
-```
-
-## Required metrics per long-running operation
-
-Every job, agent, scheduled task, and external API integration must emit:
-
-| Metric | Why |
-|---|---|
-| `success_rate` (rolling) | Detect silent regressions |
-| `failure_rate` (rolling) | Triage classes of failure |
-| `retry_count` | Detect upstream brittleness |
-| `latency_ms` (p50, p95, p99) | Detect performance regressions |
-| `volume` (count over window) | Detect upstream traffic shifts |
-
-## Correlation IDs for tracing
-
-A correlation ID (UUID v4) is generated at the entry point of any user-initiated request or scheduled job and propagated through every log line, downstream service call, and database write. The ID flows through HTTP headers (`X-Correlation-ID`), job payloads, and email tracking metadata.
-
-If a failure cannot be traced from symptom back to root cause using a single correlation ID, the observability is incomplete.
-
-## Required at every external boundary
-
-Calls to Mandrill, Basecamp, OpenAI, Apollo, Skool, OIED, and any other external system must log: request start, request end, duration, status code, and any error body. Failures log the full error body (with secrets redacted). No external call is allowed to fail silently.
-
-## Error classification
-
-Every caught exception is tagged with a stable `error_class` string before being logged or surfaced. Examples: `TimeoutError`, `RateLimitError`, `AuthError`, `ValidationError`, `UpstreamUnavailable`, `ContractViolation`. Generic `Error` is not an acceptable classification in production code paths; if it appears in logs, the surrounding code needs a more specific catch.
+Production logs are structured JSON on stdout with a correlation ID, a duration, an outcome and an `error_class`, and every external call logs its start, end, status and error body with secrets redacted. The log schema, required metrics and error classes are in `/structured-logging`.
 
 ---
 
@@ -744,11 +312,7 @@ Claude may assume:
 - Git is present
 - CI runs automated tests where they exist (manual testing is the current default for most surfaces)
 - Production VPS access over SSH is available to the operator. **This repository is public: the host address, SSH account, and stack directory are deliberately NOT recorded here.** Read them from the operator's private ops notes or the deployment vault, never from a tracked file.
-- **Deploy procedure: use `scripts/deploy-prod.sh` from the stack directory on the production host.** It takes an exclusive lock, refuses a dirty tree, confirms `HEAD` matches `origin/main`, runs the build unpiped so the real exit code survives, and then **verifies the containers are actually running**. Since 2026-09-16 it also waits for any raw `compose up` started outside it, waits for the backend to answer on 3001, and, given `EXPECT_MARKER=<string> EXPECT_IN=<svc:path>`, fails unless that marker is in the running container; `DEPLOY_MODE=registry` pulls the CI-built image once it exists, and `DRY_RUN=1` rehearses every guard without touching Docker.
-
-  Do not run `docker compose ... up -d --build` directly. Multiple Claude sessions deploy to this box concurrently: on 2026-08-28 two deploys raced, one exited 1 on a container-naming collision, and `accelerator-backend` sat in `created` state for about four minutes while the site kept returning 200 - nginx serves the static frontend without the backend, so the outage was invisible from outside. Checking for a running deploy first does not help; a check is a snapshot and the other deploy can start immediately after it. That was the sixth collision in a single session.
-
-  After any deploy, verify through the **real hostname**. `localhost` does not match `server_name` and falls through to a default block that 404s `/api`, which reads as a broken proxy when nothing is wrong.
+- **Deploy with `scripts/deploy-prod.sh` on the production host, never a raw `docker compose ... up --build`** (a hook refuses it), then verify through the real hostname. The steps and options are in `/deploy-prod`.
 
 Claude must NOT assume:
 - Moltbot exists
@@ -775,14 +339,14 @@ Optimize for clarity, reproducibility, and teachability.
 
 A change is complete only if ALL of the following are true:
 
-- Tests exist and pass at the minimum standard for the layer (see Testing & Validation Rules)
+- Tests exist and pass at the minimum standard for the layer (see `/test-plan`)
 - Directives updated if necessary
 - No secrets introduced
 - Validation scripts pass (`tsc --noEmit` for TypeScript layers)
 - A junior developer can understand the change
 - Assumptions logged (if any)
 - No unresolved governance boundary crossed
-- **This session's log (`docs/sessions/CC-<id>.md`) updated with verification evidence (Logging section, hard gate, enforced now)**
+- **This session's log (`docs/sessions/CC-<id>.md`) updated with verification evidence (hard gate; see `/session-log`)**
 - **`/tmp/autonomy_log.json` entry appended (when the writer lands; until then, the same information is in the commit body and the session-log note)**
 
 ## Self-strengthening requirement
@@ -808,32 +372,10 @@ Be deliberate. Be testable. Be autonomous. Be governed only where necessary.
 
 ---
 
-# Subagent Usage Pattern
+# Subagents
 
-Per the [Claude Code best-practices article](https://claude.com/blog/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start), subagents are isolated Claude instances with their own context windows. Use them to **split exploration from editing** rather than burning the main session's context on research.
+Research that would read more than 5 files goes to an `Explore` subagent; independent research or work can run in parallel subagents. Single-file edits and anything under 3 file reads stay in the main session. Details are in `/use-subagents`.
 
-## When to spin up a subagent (default to YES)
-- **Any research task that will read more than 5 files** to answer a question (e.g., "find every place X is referenced," "map the data flow from A to B," "audit Y for pattern Z"). Use the `Explore` subagent.
-- **Any cross-codebase impact analysis** before a refactor or rename.
-- **Any open-ended question requiring web search across multiple sources** (e.g., the Coca-Cola industry research, the proven-AI-use-case research). Use 2-3 `general-purpose` subagents in parallel.
-- **Any independent piece of work** that doesn't depend on prior context (run in parallel via multiple `Agent` calls in one message).
-
-## When to stay in the main session
-- Single-file edits.
-- Tasks where the main session already has the relevant context loaded.
-- Anything < 3 file reads to complete.
-- Anything where the agent's findings need to be re-verified before action (research subagents return summaries that describe intent, not necessarily fact — see "Trust but verify" in the harness rules).
-
-## Pattern: read-only exploration → main agent edits
-The article's canonical example: spin up a read-only `Explore` subagent to map a subsystem and write findings to a file, then have the main agent edit with the full picture. Use this when an edit requires understanding code spread across many files.
-
-## Recent good examples (in this repo)
-- 2026-05-14 Coca-Cola use-case taxonomy: 3 parallel `general-purpose` subagents (company research, bottling operations research, proven AI use cases) executed in one message, returned in ~2 minutes total. The main session synthesized them into the validated 12-use-case taxonomy.
-- 2026-05-19 Claude Code audit: read-only inventory via Bash + Glob across `.claude/`, no subagent needed (single-pass, <10 reads).
-
-The bar is: would research take more than 5 file reads OR more than 1 round of web search? If yes, spin up a subagent. If no, stay in-session.
-
-<!-- COLABERRY:BEGIN — managed by the build pipeline. Edits inside this block are overwritten. -->
 # CLAUDE.md — Sales, Enrollment & Subscriptions
 
 Conventions for this build. Claude Code reads this automatically.
@@ -874,51 +416,8 @@ git, not just ticked off.
 
 ## When you finish a story
 
-Two steps, in this order. The platform reads both — skip either and the story stays
-unverified, and it will tell you which half is missing.
-
-1. Update `.colaberry/progress.json`: find the story by `id`, set `passed` on each
-   criterion to what is actually true, and fill in `files_touched` and `tests_added`.
-   Leave the ones that do not pass as `false` — a partly finished story is a real,
-   expected state and reports honestly. Do not add criteria of your own: only the ones
-   from the plan are counted, and invented ones are discarded.
-2. Commit, naming the story in a trailer, e.g. `STORY-001: add the roster endpoint`
-   with `Story: STORY-001` on its own line below. The commit must change at least one
-   file. Then push — the platform reads pushed commits, not your working tree.
+Update `.colaberry/progress.json` with what actually passes, then commit with a `Story: STORY-nnn` trailer and push: the platform reads pushed commits. The exact steps, and which `.colaberry/` file the platform owns, are in `/finish-story`. Read `docs/DATA_CONTRACT.md` before writing anything that renders those files.
 
 ## This repo
 
 https://github.com/vessette/Simple
-
-## The `.colaberry/` files
-
-These three files are what your Command Center reads, so they have to be in your repo.
-
-- `.colaberry/plan.json` — your requirements, stories and releases. **The plan only.**
-  It carries no completion state: there is no `built` on a requirement and no
-  `status` on a story, in any version.
-- `.colaberry/progress.json` — the criteria, which of them you have confirmed, and
-  the story state. **Completion comes from here**, via `stories[].verification.state`.
-- `.colaberry/manifest.json` — when the data above was last refreshed.
-
-See `docs/DATA_CONTRACT.md` for the field-by-field spec of all three, the
-join on story id, and a worked example. Read it before you write anything that
-renders them — guessing at these shapes is the single most common way a Command
-Center ends up showing numbers that are not true.
-
-Where the platform has push access to this repo it writes all three for you on every
-sync. It always refreshes `manifest.json`. It refreshes `plan.json` only while that file
-is still exactly as the platform last wrote it: **edit `plan.json` by hand and the
-platform will notice and stop overwriting it** — your version stays, and later plan
-changes stop arriving in it, so from then on it is yours to maintain. (It compares your
-copy against the hash in `manifest.json`, and it leaves the file alone whenever it cannot
-prove the copy is one it wrote.) **Where it does not have push access it
-cannot put them there at all**, and they are yours to add: download them from the
-workspace panel in the portal and commit them like any other file. Either way, a
-criterion that names one of these files is not satisfied until the file is really in
-your repo.
-
-`.colaberry/progress.json` is shared in both cases: the platform owns the story and
-criterion list in it, you own the `passed` flags and the notes, and a sync keeps your
-side. Everything else — including the docs above — is yours to change.
-<!-- COLABERRY:END -->
