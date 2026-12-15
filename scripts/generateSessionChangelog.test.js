@@ -29,3 +29,11 @@ test('an entry with no evidence anywhere stays blank, so the warning still fires
   const [e] = parseEntries('## Group (9:00 PM CST)\n- [x] Unproven change\n');
   assert.equal(e.verification, '');
 });
+
+test('renderHtml takes its own heading and source line', () => {
+  const { renderHtml } = require('./generateSessionChangelog');
+  const html = renderHtml('CC-1', parseEntries('- [x] A\n- Verification: ok\n'), { heading: 'Instruction changes', source: 'two logs' });
+  assert.match(html, /<h1>Instruction changes<\/h1>/);
+  assert.match(html, /Sourced from <code>two logs<\/code>/);
+  assert.match(html, /Central/);
+});

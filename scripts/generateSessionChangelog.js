@@ -133,8 +133,12 @@ function parseEntries(md) {
   return entries;
 }
 
-function renderHtml(sessionId, entries) {
-  const generated = new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
+// opts lets a caller render entries gathered from several logs (for example
+// only the CLAUDE.md and skill changes) under its own heading and source line.
+function renderHtml(sessionId, entries, opts = {}) {
+  const heading = opts.heading || 'What changed this session';
+  const source = opts.source || `docs/sessions/${sessionId}.md`;
+  const generated = new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short', timeZone: 'America/Chicago' }) + ' Central';
   const cards = entries.map((e, i) => {
     const fileRows = e.files.map(f => `
           <tr><td class="path">${escapeHtml(f.file)}</td><td>${escapeHtml(f.change)}</td></tr>`).join('');
@@ -219,7 +223,7 @@ function renderHtml(sessionId, entries) {
 <body>
   <header>
     <div class="eyebrow">Colaberry Accelerator · Session Change Report</div>
-    <h1>What changed this session</h1>
+    <h1>${escapeHtml(heading)}</h1>
     <div class="meta">Generated ${escapeHtml(generated)}</div>
     <div><span class="sid">${escapeHtml(sessionId)}</span><span class="count">${entries.length} change${entries.length === 1 ? '' : 's'}</span></div>
   </header>
@@ -227,7 +231,7 @@ function renderHtml(sessionId, entries) {
     ${cards}
   </main>
   <footer>
-    Sourced from <code>docs/sessions/${escapeHtml(sessionId)}.md</code>.
+    Sourced from <code>${escapeHtml(source)}</code>.
     Regenerated after each change per <code>CLAUDE.md</code> → Per-session change report.
   </footer>
 </body>
@@ -287,4 +291,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { parseEntries };
+module.exports = { parseEntries, renderHtml };
