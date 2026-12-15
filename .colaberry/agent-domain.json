@@ -1224,9 +1224,9 @@
         "id": "6f942dff-6c35-4b46-bf57-5eeef15c5971",
         "kind": "change",
         "title": "Builder needs read access to Campaigns to do ICP prospect scoring by hand",
-        "status": "submitted",
+        "status": "approved",
         "requested_at": "2026-12-14T07:54:32.991Z",
-        "approved_at": null,
+        "approved_at": "2026-12-15T13:45:25.598Z",
         "declined_reason": null
       },
       {
