@@ -121,6 +121,48 @@ t('H6 empty list', 'pr-status.js', prompt,
   (r) => r.code === 0 && /No pull requests/.test(ctx(r)),
   { HOOK_GH_FIXTURE: (fs.writeFileSync(path.join(TMP, 'empty.json'), '[]'), path.join(TMP, 'empty.json')) });
 
+// H3: session log in every gated commit (runs against a throwaway git repo)
+const REPO = path.join(TMP, 'repo');
+const sh = (args) => spawnSync('git', args, { cwd: REPO, encoding: 'utf8' });
+fs.mkdirSync(path.join(REPO, 'scripts'), { recursive: true });
+fs.mkdirSync(path.join(REPO, 'docs', 'sessions'), { recursive: true });
+sh(['init', '-q']);
+for (const f of ['scripts/a.js', 'scripts/b.js', 'docs/sessions/CC-1.md', 'docs/guide.md', 'CLAUDE.md']) {
+  fs.writeFileSync(path.join(REPO, f), 'x\n');
+}
+const inRepo = { CLAUDE_PROJECT_DIR: REPO };
+sh(['add', 'scripts/a.js']);
+t('H3 blocks staged script without log', 'guard-bash.js', bash('git commit -m "x"'), 'deny', inRepo);
+t('H3 allows when add stages the log in the same command', 'guard-bash.js',
+  bash('git add docs/sessions/CC-1.md && git commit -m "x"'), 'allow', inRepo);
+t('H3 blocks when add stages only gated files', 'guard-bash.js',
+  bash('git add scripts/b.js docs/guide.md && git commit -m x'), 'deny', inRepo);
+t('H3 ignores non-commit commands', 'guard-bash.js', bash('git status'), 'allow', inRepo);
+t('H3 commit text in heredoc does not matter', 'guard-bash.js',
+  bash("git add \"docs/sessions/CC-1.md\" && git commit -F - <<'EOF'\nscripts/x\nEOF"), 'allow', inRepo);
+const REPO2 = path.join(TMP, 'repo2');
+fs.mkdirSync(REPO2);
+spawnSync('git', ['init', '-q'], { cwd: REPO2 });
+fs.writeFileSync(path.join(REPO2, 'CLAUDE.md'), 'x\n');
+spawnSync('git', ['add', 'CLAUDE.md'], { cwd: REPO2 });
+t('H3 allows commits outside gated folders', 'guard-bash.js', bash('git commit -m x'), 'allow', { CLAUDE_PROJECT_DIR: REPO2 });
+t('H3 allows nothing staged', 'guard-bash.js', bash('git commit -m x'), 'allow',
+  { CLAUDE_PROJECT_DIR: (fs.mkdirSync(path.join(TMP, 'repo3')), spawnSync('git', ['init', '-q'], { cwd: path.join(TMP, 'repo3') }), path.join(TMP, 'repo3')) });
+
+// H7: session ID minted at startup
+const sessCtx = (r) => (r.out && r.out.hookSpecificOutput && r.out.hookSpecificOutput.additionalContext) || '';
+t('H7 mints an ID and lists recent logs', 'session-start.js', { hook_event_name: 'SessionStart', source: 'startup' },
+  (r) => r.code === 0 && /Session ID for this session: CC-\d{8}-[a-z0-9]{4}\b/.test(sessCtx(r)) && /docs\/sessions\/CC-1\.md/.test(sessCtx(r)),
+  inRepo);
+t('H7 works with no sessions folder', 'session-start.js', { hook_event_name: 'SessionStart', source: 'startup' },
+  (r) => r.code === 0 && /No session logs yet/.test(sessCtx(r)), { CLAUDE_PROJECT_DIR: REPO2 });
+const { mintId } = require(path.join(HOOKS, 'session-start.js'));
+t('H7 never reuses a taken ID', 'session-start.js', {}, () => {
+  const seen = new Set();
+  for (let i = 0; i < 200; i += 1) { const id = mintId(seen, '20261214'); if (seen.has(`${id}.md`)) return false; seen.add(`${id}.md`); }
+  return true;
+});
+
 let failed = 0;
 for (const c of cases) {
   const r = runHook(c.script, c.payload, c.env);
