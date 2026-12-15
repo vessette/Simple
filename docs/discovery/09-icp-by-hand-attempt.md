@@ -135,3 +135,9 @@ The page shows no ROI estimate, so only the fit-score half of the outcome can be
 
 The run log is `10-icp-by-hand-run-log.md`. It starts once the PR is deployed and the Lead Queue
 section is granted.
+
+Victoria posted a comment on the change request's Tab Board card at about 11:00 AM CST on
+2026-12-15. It thanks Ali for the page and names the failing check: Frontend unit tests, 1 of
+12,770, because `admissionsOpsRoutes.test.tsx` caps `adminRoutes.tsx` at 500 lines and the PR
+brings it to 502. It also asks for the "Lead Queue (read-only, prospect names)" grant once the
+page is deployed. It suggests no fix, since the PR is Ali's to change. No reply yet.
