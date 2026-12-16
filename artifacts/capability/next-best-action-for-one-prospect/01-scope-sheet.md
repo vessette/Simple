@@ -19,6 +19,27 @@ The app cannot do this today. *Check the app first* answered that on 2026-12-13.
 **Roselen Flores**, sales manager. She reads the suggestion before contacting the prospect, and
 decides whether to use it, change it or ignore it.
 
+## What is checked before the action is suggested
+
+How Roselen prepares for a lead today, as confirmed by her on 2026-12-16. A suggestion has to
+take the same things into account.
+
+1. **Has the lead already had a call** with Roselen, Taiwo or Cora (the AI agent)?
+2. **If the call was with Cora**, read the summary note Cora wrote on the call record. If the note
+   is unclear, listen to the call.
+3. **What email or text has already gone to the lead**, so the same thing isn't sent twice.
+
+She then calls the lead, and the response decides the tag. A new lead is unknown until then, and
+Roselen or Taiwo add the tag:
+
+| Response | Tag |
+|---|---|
+| Truly interested | Warm, continues down the pipeline |
+| "I'll try", "I'll think about it" or "not interested at the moment" | Cold |
+| No response | Cold |
+| No response after 5 attempts (each a call, a text and an email, 2 to 3 days apart) | Lost |
+| Really not interested, or doesn't have the money for it now | Closed, which counts the same as lost |
+
 ## What number decides it worked
 
 **Roselen would use both the action and the opening line as written for at least 16 of 20
