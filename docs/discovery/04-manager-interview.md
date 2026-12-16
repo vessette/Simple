@@ -149,7 +149,7 @@ Ask only whether she wants the login. Granting it is Ali's decision.
 
 **Q3 (human forever):** "Enrollment walkthrough, any support issues, anything payment related." (18 Nov.) Clarified 9 Dec: it means payment **actions** only (no charges, refunds, cancellations or free seats). "He can answer payment related questions", so Vick may answer from payment records and these capabilities are not capped at a person looking things up.
 
-**Q4 (cold-lead rule):** "When it does not respond to emails, text, or calls. It's considered lost if they haven't responded within 5 attempts." (9 Dec.) Clarified by Victoria, 13 Dec: cold is not the same as lost; a lead is only lost after 5 attempts. *To confirm: the time window for the 5 attempts.*
+**Q4 (cold-lead rule):** "When it does not respond to emails, text, or calls. It's considered lost if they haven't responded within 5 attempts." (9 Dec.) Clarified by Victoria, 13 Dec: cold is not the same as lost; a lead is only lost after 5 attempts. **Confirmed by Roselen, 16 Dec** (relayed by Victoria): one attempt is a call, a text and an email, with 2 to 3 days between attempts, so a lead is lost after 5 such attempts with no response. A lead who answers that they will try, will think about it, or aren't interested at the moment is **cold**. A lead who says they really aren't interested, or don't have the money for it now, is **closed**, which counts the same as lost (and the same as said no). A new lead's temperature is unknown until Roselen or Taiwo contacts them and adds the tag. Her steps before the call are in `artifacts/capability/next-best-action-for-one-prospect/01-scope-sheet.md`. *Still open: whether "considering joining" (warm on 9 Dec) differs from "I'll think about it" (cold), and where hot ends and warm begins.*
 
 **Q5 (pass mark for lead sorting):** **8 out of 10** (9 Dec): Vick's warm/cold call must match hers 8 times in 10 before it moves up a step. Her 18 Nov answer, "A maximum of two call attempts in day per lead.", stays recorded as a contact limit, separate from the pass mark.
 
@@ -194,7 +194,7 @@ Saved between 9:05 and 10:13 AM CST. Quoted exactly; "choice" is the option she 
 | Question | Her answer | What happened |
 |---|---|---|
 | Pass mark for trusting Vick | Choice: 8 out of 10 | Used as the lead-sorting pass mark (Q5) |
-| What makes a lead cold | "When it does not respond to emails, text, or calls. It's considered lost if they haven't responded within 5 attempts." | Cold rule recorded (Q4). Time window still to confirm |
+| What makes a lead cold | "When it does not respond to emails, text, or calls. It's considered lost if they haven't responded within 5 attempts." | Cold rule recorded (Q4). Attempts and closed leads confirmed 16 Dec |
 | How far "payment related" reaches | Choice: only payment actions; "He can answer payment related questions" | Q3 clarified: answering questions from records is allowed |
 | Old $4,500 price: which copies first | Choice: yes, fix what people see first, list archived copies separately | Confirms the 18 Nov reading. Live copies first; archived listed separately, not counted as live |
 | What makes a lead hot | "Considered a thot [hot] lead if they respond or consider to set up an appointment with an advisor (Roselen). They are contacted within 2-3 days." | Hot rule recorded. Overlaps her warm rule (booking an appointment); to confirm the line between them |

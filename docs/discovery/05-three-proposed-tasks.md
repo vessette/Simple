@@ -79,12 +79,16 @@ It reads each lead's stage, temperature and activity, and **proposes** a tempera
 - Call a lead with no activity "cold". It must say unknown.
 - Mark a lead lost. It can say a lead is considered lost; a person marks it.
 
-### Roselen's lead rules (9 December)
+### Roselen's lead rules (9 and 16 December)
 
 - **Cold:** "When it does not respond to emails, text, or calls." **Considered lost:** no response within 5 attempts.
 - **Cold is not the same as lost:** a lead is only lost after 5 attempts (13 December).
+- **One attempt is a call, a text and an email**, 2 to 3 days apart (16 December).
+- **"I'll think about it" or "not interested at the moment" is cold**, not a no (16 December).
+- **Closed counts the same as lost:** they really aren't interested, or don't have the money now (16 December).
+- **A new lead is unknown** until Roselen or Taiwo contacts them and adds the tag (16 December).
 - **Hot:** they "respond or consider to set up an appointment with an advisor", and are contacted within 2 to 3 days.
-- **Still to confirm:** the time window for the 5 attempts, and where warm ends and hot begins.
+- **Still to confirm:** where warm ends and hot begins, and whether "considering joining" is warm or cold.
 - Report the forecast as revenue.
 - Contact any lead.
 
