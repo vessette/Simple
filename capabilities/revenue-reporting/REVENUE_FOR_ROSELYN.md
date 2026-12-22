@@ -93,4 +93,4 @@ Read from the platform code at commit `109820a`. This is what the code does, not
 
 **3. Credits:**
 
-**4. Period figures:**
+**4. Period figures:** "Neither" (Answered by Roselen in the Word document returned on 22 Dec 2026.) No monthly or quarterly figures are built for now.

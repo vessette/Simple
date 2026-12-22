@@ -2,7 +2,7 @@
 
 **Story:** `sales.CAP.icp_prospect_discovery_and_fit_scoring.L0-SCOPE-SHEET` (step 0.2)
 **Prepared by:** Victoria Spencer-Auber · **Date:** 2026-12-13
-**Status:** draft. The pass mark below is proposed and Roselen has not confirmed it.
+**Status:** confirmed by Roselen on 2026-12-22 in writing: "Yes, that's how we'd use it" and "Yes, 16 of 20."
 
 ## What it is
 
@@ -49,7 +49,7 @@ prospects.**
   miss.
 - She marks each one before she sees how the contact turned out.
 - The 16 of 20 is the same rate as the 8 out of 10 she set on 2026-12-09 for warm or cold lead
-  sorting. She set that for a different task, so it needs her yes for this one.
+  sorting. She confirmed it for this task on 2026-12-22.
 
 ## What records would produce that number
 
@@ -81,6 +81,7 @@ suggestion made without the last contact will be wrong.
 
 ## Before anything is built
 
-1. Ali asked Roselen on 2026-12-04 to reply if this isn't how her team would use it.
-2. Roselen confirms the pass mark, or gives another.
+1. Ali asked Roselen on 2026-12-04 to reply if this isn't how her team would use it. She answered
+   on 2026-12-22 that it is.
+2. Roselen confirmed the pass mark of 16 of 20 on 2026-12-22.
 3. The step after this one is doing it by hand once.
