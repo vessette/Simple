@@ -86,9 +86,9 @@ Read from the platform code at commit `109820a`. This is what the code does, not
 
 **Date:**
 
-**1. Skipped gateway step:**
+**1. Skipped gateway step:** "Admissions supervisor and program lead, as I don't have access to payment details." (Answered by Roselen in the Word document returned on 22 Dec 2026.)
 
-**2. Past-due cancels:**
+**2. Past-due cancels:** "When a payment becomes overdue, the membership is automatically canceled. However, if there are any remaining scheduled payments that need to be stopped, the member must contact the Support Team or Taiwo for assistance." (Answered by Roselen in the Word document returned on 22 Dec 2026.) Not yet checked against point 3 above, which found that a past-due member can't cancel from the portal.
 
 **3. Reason field:**
 

@@ -78,9 +78,9 @@ The grant and revoke flow, with these decisions marked where they fall and the d
 
 **Date:**
 
-**1. Comp on a paying member:**
+**1. Comp on a paying member:** "Ali should provide clarification on this question." (Answered by Roselen in the Word document returned on 22 Dec 2026.) Passed to Ali.
 
-**2. Recording the grant:**
+**2. Recording the grant:** "Yes, it requires a reason and who approved it." (Answered by Roselen in the Word document returned on 22 Dec 2026.) The audit-entry part is still Ali's or Kes's call.
 
 **3. Revoked comps on the revenue page:**
 

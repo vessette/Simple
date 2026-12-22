@@ -55,9 +55,9 @@ Each stays **exactly as it is today** until its question is answered.
 
 | Record | The single question that resolves it | Who can answer | Why it's unresolved |
 |---|---|---|---|
-| `CampaignEvolutionEngine` | Does Marketing own generating and A/B-testing outbound message variants? | **Roselyn and Sohail Syed** (Marketing Intelligence & Brand) | It's outbound content optimisation, whose natural owner is Marketing (brief) |
+| `CampaignEvolutionEngine` | Does Marketing own generating and A/B-testing outbound message variants? | **Roselyn and Sohail Syed** (Marketing Intelligence & Brand). Roselen answered 22 Dec 2026: "The Admissions & Marketing team should own both agents." | It's outbound content optimisation, whose natural owner is Marketing (brief) |
 | `CampaignOpsSuperAgent` | Who owns the Campaign Operations department report, now that its inputs are moving into a sales capability? | **Ali** | Its department is Campaign Operations, not Sales, and that department has no owner here (brief; category `dept_super`, `:2231`) |
-| `ConversationOptimizationAgent` | Should reply-rate drop detection become a sales capability, **with the rewriting of its own instructions removed**? | **Roselyn and Sohail Syed** | The rewriting is forbidden either way: an agent may not edit the instructions that govern itself (brief, citing the learner-success charter) |
+| `ConversationOptimizationAgent` | Should reply-rate drop detection become a sales capability, **with the rewriting of its own instructions removed**? | **Roselyn and Sohail Syed**. Roselen answered 22 Dec 2026: the Admissions & Marketing team owns it (same answer as above). | The rewriting is forbidden either way: an agent may not edit the instructions that govern itself (brief, citing the learner-success charter) |
 | `MandrillOpenClickPoll` | Does Marketing or Platform claim email open/click attribution, including its dedup rule `(lead, outcome, subject, day)`? | **Sohail Syed** (Marketing) or **Kes** (Platform). Ali decides if neither claims it. | It's marketing measurement, not selling (brief). Its matching rule fixed 40% of rows being mis-attributed before 2026-09-11 (`:258`), so it must not be lost. |
 
 ---

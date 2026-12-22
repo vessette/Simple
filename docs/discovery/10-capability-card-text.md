@@ -46,7 +46,7 @@ Tools and data: reads every place a price is stated (the pricing page, the sales
 
 What it must NOT do: never edit a price anywhere, never decide which price is right, never message a prospect. A merge tag is checked after it resolves. Live pages come first; an archived page is listed separately, not as drift.
 
-Proof it worked (proposed, Roselen to confirm): the first run finds every live place the old Data Analytics price still appears, and Roselen agrees with at least 9 of 10 findings it reports.
+Proof it worked (confirmed by Roselen, 22 Dec 2026): the first run finds every live place the old Data Analytics price still appears, and Roselen agrees with at least 9 of 10 findings it reports.
 
 Rungs: starts at R0 (a report to Roselen, nothing changed). Ceiling R6: it only reads and reports. Changing a price is forbidden to it at any rung.
 
@@ -66,7 +66,7 @@ Tools and data: reads enrolment payment status and the latest subscription per e
 
 What it must NOT do: never contact anyone on the list, never change an enrolment or payment, never list a former member with a pending renewal or a free Explorer signup. Someone who later pays leaves the list.
 
-Proof it worked (proposed, Roselen to confirm): on a list Roselen checks by hand, it includes every real abandoned checkout and no former members or free signups. Two of seven on an earlier hand-pulled list were former members, so this case matters.
+Proof it worked (confirmed by Roselen, 22 Dec 2026): on a list Roselen checks by hand, it includes every real abandoned checkout and no former members or free signups. Two of seven on an earlier hand-pulled list were former members, so this case matters.
 
 Rungs: starts at R0 (a list for Roselen, nothing sent). Ceiling R6 for making the list only. Contacting people needs live email, which is denied by default, so it never works the list.
 
